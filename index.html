@@ -427,26 +427,26 @@
         <div class="flex flex-col gap-2">
           <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Jenis Pelaporan">
-            <button type="button" id="btnJenisPencairan" data-jenis="pencairan" class="jenis-toggle flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary text-left transition-colors">
+            <button type="button" id="btnJenisPencairan" data-jenis="pencairan" class="jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-teal-700 text-white border-2 border-teal-900 shadow-sm ring-2 ring-teal-500/30 text-left transition-all">
               <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">payments</span>
                 <div class="flex flex-col">
                   <span class="font-label font-bold text-sm">Pencairan Dana</span>
-                  <span class="font-body text-xs">Sudah menarik dana bantuan</span>
+                  <span class="jenis-sub font-body text-xs text-teal-100">Sudah menarik dana bantuan</span>
                 </div>
               </div>
-              <span class="material-symbols-outlined text-lg jenis-check" aria-hidden="true">check_circle</span>
+              <span class="material-symbols-outlined text-xl text-white jenis-check" aria-hidden="true">check_circle</span>
             </button>
 
-            <button type="button" id="btnJenisAktivasi" data-jenis="aktivasi" class="jenis-toggle flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-surface-container-low text-light-on-surface border-2 border-transparent hover:border-light-outline-variant text-left transition-colors">
+            <button type="button" id="btnJenisAktivasi" data-jenis="aktivasi" class="jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-slate-200 text-slate-800 border-2 border-slate-300 hover:bg-cyan-700/15 text-left transition-all">
               <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">credit_card</span>
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">credit_card</span>
                 <div class="flex flex-col">
                   <span class="font-label font-bold text-sm">Aktivasi Rekening</span>
-                  <span class="font-body text-xs text-light-on-surface-variant">Baru mengaktifkan buku SimPel</span>
+                  <span class="jenis-sub font-body text-xs text-slate-600">Baru mengaktifkan buku SimPel</span>
                 </div>
               </div>
-              <span class="material-symbols-outlined text-lg text-light-outline jenis-check" aria-hidden="true">radio_button_unchecked</span>
+              <span class="material-symbols-outlined text-xl text-slate-500 jenis-check" aria-hidden="true">radio_button_unchecked</span>
             </button>
           </div>
         </div>
@@ -952,17 +952,31 @@
       function setJenis(jenis) {
         state.jenis = jenis;
         const isP = jenis === 'pencairan';
-        [btnJenisPencairan, btnJenisAktivasi].forEach(btn => {
-          const active = btn.getAttribute('data-jenis') === jenis;
-          btn.classList.toggle('bg-light-secondary-container', active);
-          btn.classList.toggle('text-light-on-secondary-container', active);
-          btn.classList.toggle('border-light-primary', active);
-          btn.classList.toggle('bg-light-surface-container-low', !active);
-          btn.classList.toggle('text-light-on-surface', !active);
-          btn.classList.toggle('border-transparent', !active);
-          const icon = btn.querySelector('.jenis-check');
-          if (icon) icon.textContent = active ? 'check_circle' : 'radio_button_unchecked';
-        });
+
+        // Pencairan Dana (Solid Teal saat aktif)
+        btnJenisPencairan.className = isP
+          ? 'jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-teal-700 text-white border-2 border-teal-900 shadow-sm ring-2 ring-teal-500/30 text-left transition-all'
+          : 'jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-slate-200 text-slate-800 border-2 border-slate-300 hover:bg-teal-700/15 text-left transition-all';
+        const subP = btnJenisPencairan.querySelector('.jenis-sub');
+        const chkP = btnJenisPencairan.querySelector('.jenis-check');
+        if (subP) subP.className = 'jenis-sub font-body text-xs ' + (isP ? 'text-teal-100' : 'text-slate-600');
+        if (chkP) {
+          chkP.textContent = isP ? 'check_circle' : 'radio_button_unchecked';
+          chkP.className = 'material-symbols-outlined text-xl jenis-check ' + (isP ? 'text-white' : 'text-slate-500');
+        }
+
+        // Aktivasi Rekening (Solid Cyan saat aktif)
+        btnJenisAktivasi.className = !isP
+          ? 'jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-cyan-700 text-white border-2 border-cyan-900 shadow-sm ring-2 ring-cyan-500/30 text-left transition-all'
+          : 'jenis-toggle flex items-center justify-between gap-3 p-4 rounded-lg bg-slate-200 text-slate-800 border-2 border-slate-300 hover:bg-cyan-700/15 text-left transition-all';
+        const subA = btnJenisAktivasi.querySelector('.jenis-sub');
+        const chkA = btnJenisAktivasi.querySelector('.jenis-check');
+        if (subA) subA.className = 'jenis-sub font-body text-xs ' + (!isP ? 'text-cyan-100' : 'text-slate-600');
+        if (chkA) {
+          chkA.textContent = !isP ? 'check_circle' : 'radio_button_unchecked';
+          chkA.className = 'material-symbols-outlined text-xl jenis-check ' + (!isP ? 'text-white' : 'text-slate-500');
+        }
+
         labelTanggal.innerHTML = (isP ? 'Tanggal Pencairan Dana' : 'Tanggal Aktivasi Rekening') + ' <span class="text-light-error">*</span>';
         nominalGroup.classList.toggle('hidden', !isP);
         uploadPencairanGroup.classList.toggle('hidden', !isP);
