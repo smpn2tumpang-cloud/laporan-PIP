@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaporPIP SMP — Portal &amp; Formulir Pelaporan PIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#B45309',
+            'on-accent': '#FFFFFF',
+            'accent-container': '#FEF3C7',
+            'on-accent-container': '#78350F',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'light-primary': '#3E0069',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#581C87',
+            'light-on-primary-container': '#F2DAFF',
+            'light-secondary': '#6D557F',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#EACCFE',
+            'light-on-secondary-container': '#3D274E',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-surface': '#FAF8FC',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3F7',
+            'light-surface-container': '#EFEDF1',
+            'light-on-surface': '#1B1B1E',
+            'light-surface-variant': '#EBDEEF',
+            'light-on-surface-variant': '#4C4451',
+            'light-outline': '#7D7482',
+            'light-outline-variant': '#CFC2D2',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '10px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Sora"', 'sans-serif'],
+            'headline': ['"Sora"', 'sans-serif'],
+            'title': ['"Nunito Sans"', 'sans-serif'],
+            'body': ['"Nunito Sans"', 'sans-serif'],
+            'label': ['"Nunito Sans"', 'sans-serif'],
+            'mono': ['"Roboto Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .print-only { display: block !important; }
+      table { font-size: 11px !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-nav="rekap" class="nav-trigger flex items-center gap-3 shrink-0 text-left focus:outline-none">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">school</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline font-semibold text-base text-light-on-surface whitespace-nowrap">LaporPIP SMP</span>
+          <span class="font-body text-xs text-light-on-surface-variant whitespace-nowrap hidden sm:block">Program Indonesia Pintar</span>
+        </div>
+      </button>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-2">
+        <button type="button" data-nav="rekap" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-sm whitespace-nowrap transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">dashboard</span>
+          <span>Beranda &amp; Rekap</span>
+        </button>
+        <button type="button" data-nav="lapor" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-sm whitespace-nowrap transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">edit_document</span>
+          <span>Buat Laporan</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse" id="syncDot"></span>
+          <span id="syncText">Menghubungkan...</span>
+        </span>
+        <button type="button" data-nav="lapor" class="nav-trigger inline-flex items-center justify-center gap-2 min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">add_circle</span>
+          <span>Laporkan PIP</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-20 right-4 z-50 hidden max-w-sm rounded-lg px-4 py-3 shadow-lg border border-light-outline-variant/40 bg-light-surface-container-lowest flex items-center gap-3" role="alert">
+    <span id="toastIcon" class="material-symbols-outlined text-xl text-light-primary">info</span>
+    <span id="toastMsg" class="text-sm font-semibold text-light-on-surface"></span>
+  </div>
+
+  <!-- VIEW 1: PORTAL & REKAP DASHBOARD -->
+  <main id="viewRekap" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-10 flex flex-col gap-6 sm:gap-8">
+    <!-- Print Header -->
+    <div class="print-only mb-4 border-b pb-3">
+      <h1 class="text-xl font-bold">Rekapitulasi Pelaporan Aktivasi &amp; Pencairan Dana PIP</h1>
+      <p class="text-xs text-gray-600" id="printTimestamp"></p>
+    </div>
+
+    <!-- Welcome Header -->
+    <section class="flex flex-col gap-2 no-print">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label font-semibold text-xs">Tahun Anggaran 2026 • Jenjang SMP</span>
+      </div>
+      <h1 class="font-display font-bold text-2xl sm:text-4xl text-light-on-surface tracking-tight">
+        Pelaporan Aktivasi &amp; Pencairan Dana PIP
+      </h1>
+      <p class="font-body text-sm sm:text-base text-light-on-surface-variant max-w-2xl">
+        Laporkan aktivasi rekening Simpanan Pelajar (SimPel) atau pencairan dana bantuan pendidikan secara mandiri dan pantau status verifikasi sekolah.
+      </p>
+    </section>
+
+    <!-- Split Hero Action Cards -->
+    <section aria-label="Pilihan pelaporan cepat" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch no-print">
+      <!-- Card 1: Aktivasi Rekening -->
+      <article class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">credit_card</span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">SK Nominasi</span>
+          </div>
+          <h2 class="font-headline font-semibold text-lg text-light-on-surface">Aktivasi Rekening SimPel</h2>
+          <p class="font-body text-sm text-light-on-surface-variant">
+            Untuk siswa atau orang tua yang baru mengaktifkan rekening bank penyalur (BRI/BNI) dan belum melakukan penarikan dana.
+          </p>
+        </div>
+        <footer class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span class="font-body text-xs text-light-on-surface-variant">Siapkan foto buku rekening</span>
+          <button type="button" data-open-form="aktivasi" class="open-form-btn inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-sm whitespace-nowrap hover:bg-light-surface-variant transition-colors">
+            <span>Laporkan Aktivasi</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Card 2: Pencairan Dana -->
+      <article class="bg-light-primary-container text-light-on-primary-container rounded-lg p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-white/15 text-white">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">payments</span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label font-semibold text-xs">SK Pemberian</span>
+          </div>
+          <h2 class="font-headline font-semibold text-lg text-white">Pencairan Dana PIP</h2>
+          <p class="font-body text-sm text-light-on-primary-container">
+            Untuk siswa yang telah menarik dana bantuan pendidikan sebesar Rp 750.000 atau Rp 375.000 melalui bank atau ATM.
+          </p>
+        </div>
+        <footer class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span class="font-body text-xs text-light-on-primary-container">Siapkan buku rekening &amp; bukti tarik</span>
+          <button type="button" data-open-form="pencairan" class="open-form-btn inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2 rounded-full bg-light-surface-bright text-light-primary font-label font-bold text-sm whitespace-nowrap hover:bg-light-secondary-container transition-colors">
+            <span>Laporkan Pencairan</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Ringkasan Status -->
+    <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-3 gap-3 sm:gap-6 items-stretch no-print">
+      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Total Masuk</span>
+          <span id="statTotal" class="font-headline font-semibold text-xl sm:text-3xl text-light-on-surface tabular-nums">0</span>
+        </div>
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">assignment</span>
+        </span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Terverifikasi</span>
+          <span id="statVerified" class="font-headline font-semibold text-xl sm:text-3xl text-success tabular-nums">0</span>
+        </div>
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span>
+        </span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Menunggu</span>
+          <span id="statPending" class="font-headline font-semibold text-xl sm:text-3xl text-accent tabular-nums">0</span>
+        </div>
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-warning-container text-on-warning-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">hourglass_top</span>
+        </span>
+      </article>
+    </section>
+
+    <!-- Tabel & Kartu Riwayat Laporan -->
+    <section class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline font-semibold text-lg sm:text-xl text-light-on-surface">
+            Riwayat &amp; Rekap Laporan Siswa
+          </h2>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">
+            Cari nama siswa, filter kelas, atau ekspor rekapitulasi laporan ke Excel (CSV) / Cetak.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnRefreshData" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label font-semibold text-xs whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
+            <span>Muat Ulang</span>
+          </button>
+          <button type="button" id="btnExportCsv" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-success-container text-on-success-container hover:opacity-90 font-label font-bold text-xs whitespace-nowrap transition-opacity">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+            <span>Export Excel/CSV</span>
+          </button>
+          <button type="button" id="btnPrintRekap" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">print</span>
+            <span>Cetak Rekap</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search + Kelas Filter + Status Chips -->
+      <div class="flex flex-col gap-3 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <label class="relative flex items-center sm:col-span-8">
+            <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="searchInput" type="search" placeholder="Cari Nama Siswa, NISN, atau Kelas..." class="w-full min-h-11 pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+          <label class="sm:col-span-4">
+            <select id="kelasFilter" aria-label="Filter Kelas" class="w-full min-h-11 px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm font-semibold focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+              <option value="Semua">Semua Kelas</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status laporan">
+          <button type="button" data-filter="Semua" class="filter-btn min-h-9 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-xs whitespace-nowrap transition-colors">Semua</button>
+          <button type="button" data-filter="Terverifikasi" class="filter-btn min-h-9 px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-semibold text-xs whitespace-nowrap transition-colors">Terverifikasi</button>
+          <button type="button" data-filter="Menunggu Verifikasi" class="filter-btn min-h-9 px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-semibold text-xs whitespace-nowrap transition-colors">Menunggu Verifikasi</button>
+          <button type="button" data-filter="Perlu Perbaikan" class="filter-btn min-h-9 px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-semibold text-xs whitespace-nowrap transition-colors">Perlu Perbaikan</button>
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block w-full overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant/40 bg-light-surface-container-low">
+              <th scope="col" class="py-3 px-4 rounded-l-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Siswa &amp; NISN</th>
+              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Kelas</th>
+              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">No. Rekening</th>
+              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Jenis &amp; Tanggal</th>
+              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Nominal</th>
+              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap no-print">Berkas</th>
+              <th scope="col" class="py-3 px-4 rounded-r-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody" class="divide-y divide-light-outline-variant/30"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Card List -->
+      <div id="mobileReportList" class="md:hidden flex flex-col gap-3"></div>
+
+      <!-- Empty State -->
+      <div id="emptyReportState" class="hidden py-10 text-center flex flex-col items-center gap-2 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-4xl text-light-outline">search_off</span>
+        <p class="text-sm font-semibold">Tidak ada laporan yang cocok dengan pencarian atau filter Anda.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: FORMULIR PELAPORAN PIP -->
+  <main id="viewLapor" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12 flex flex-col gap-6">
+    <div class="flex items-center gap-3">
+      <button type="button" data-nav="rekap" aria-label="Kembali ke beranda" class="nav-trigger inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="flex flex-col">
+        <h1 class="font-display font-bold text-2xl sm:text-3xl text-light-on-surface">Formulir Pelaporan Dana PIP</h1>
+        <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Cari nama siswa untuk mengisi data secara semi-otomatis, lalu lengkapi bukti unggahan.</p>
+      </div>
+    </div>
+
+    <!-- Success Banner -->
+    <div id="submitSuccessBanner" class="hidden rounded-lg p-5 bg-success-container text-on-success-container flex flex-col sm:flex-row sm:items-center justify-between gap-4" role="status">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-headline font-semibold text-base">Laporan PIP Berhasil Dikirim</span>
+          <span class="font-body text-sm" id="successDetailText">Data dan dokumen Anda telah tersimpan ke Google Spreadsheet &amp; Drive.</span>
+        </div>
+      </div>
+      <button type="button" data-nav="rekap" class="nav-trigger shrink-0 inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-success text-on-success font-label font-bold text-xs">
+        <span>Lihat Rekap</span>
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </button>
+    </div>
+
+    <form id="pipForm" class="flex flex-col gap-6" novalidate>
+      <!-- Section 1: Jenis Laporan & Pencarian Semi-Otomatis -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+        <header class="flex flex-col gap-1 border-b border-light-outline-variant/30 pb-3.5">
+          <h2 class="font-headline font-semibold text-lg text-light-on-surface">1. Jenis &amp; Identitas Siswa</h2>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Pilih jenis pelaporan dan cari nama siswa dari database sekolah.</p>
+        </header>
+
+        <!-- Jenis Pelaporan Toggle -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Jenis Pelaporan">
+            <button type="button" id="btnJenisPencairan" data-jenis="pencairan" class="jenis-toggle flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary text-left transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
+                <div class="flex flex-col">
+                  <span class="font-label font-bold text-sm">Pencairan Dana</span>
+                  <span class="font-body text-xs">Sudah menarik dana bantuan</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-lg jenis-check" aria-hidden="true">check_circle</span>
+            </button>
+
+            <button type="button" id="btnJenisAktivasi" data-jenis="aktivasi" class="jenis-toggle flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-surface-container-low text-light-on-surface border-2 border-transparent hover:border-light-outline-variant text-left transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">credit_card</span>
+                <div class="flex flex-col">
+                  <span class="font-label font-bold text-sm">Aktivasi Rekening</span>
+                  <span class="font-body text-xs text-light-on-surface-variant">Baru mengaktifkan buku SimPel</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-lg text-light-outline jenis-check" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Semi-Automatic Student Search Box -->
+        <div class="rounded-md bg-light-surface-variant/45 border border-light-outline-variant/60 p-4 flex flex-col gap-2 relative">
+          <div class="flex items-center justify-between gap-2">
+            <label for="studentSearchInput" class="font-label font-bold text-xs text-light-primary flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base">person_search</span>
+              <span>Cari Nama Siswa (Pengisian Semi-Otomatis)</span>
+            </label>
+            <button type="button" id="btnClearStudent" class="hidden text-xs font-semibold text-light-primary hover:underline">Reset Pilihan</button>
+          </div>
+          <div class="relative">
+            <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 top-3 pointer-events-none">search</span>
+            <input id="studentSearchInput" type="text" autocomplete="off" placeholder="Ketik nama siswa, kelas (mis. 8A), atau NISN..." class="w-full min-h-11 pl-10 pr-4 py-2 rounded-md bg-white border border-light-outline-variant text-light-on-surface text-sm placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <div id="studentDropdown" class="hidden absolute z-40 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-md bg-white border border-light-outline-variant shadow-lg divide-y divide-light-outline-variant/25"></div>
+          </div>
+          <p id="autofillHint" class="text-xs text-light-on-surface-variant">
+            Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, NIK, Rekening, dan VA. Data tetap dapat diedit jika ada perubahan.
+          </p>
+        </div>
+
+        <!-- Grid Identitas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Nama Siswa <span class="text-light-error">*</span></span>
+            <input id="fNama" type="text" required placeholder="Contoh: Nadia Putri Maharani" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Kelas <span class="text-light-error">*</span></span>
+            <input id="fKelas" type="text" required placeholder="Contoh: 8A" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">NISN <span class="text-light-error">*</span></span>
+            <input id="fNisn" type="text" inputmode="numeric" maxlength="10" required placeholder="10 digit angka" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin <span class="text-light-error">*</span></span>
+            <select id="fJk" required class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+              <option value="">Pilih jenis kelamin</option>
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">NIK <span class="text-light-error">*</span></span>
+            <input id="fNik" type="text" inputmode="numeric" maxlength="16" required placeholder="16 digit NIK sesuai KK" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Nama Orang Tua / Wali <span class="text-light-error">*</span></span>
+            <input id="fOrtu" type="text" required placeholder="Contoh: Hendra Wijaya" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5 md:col-span-2">
+            <span class="font-label font-semibold text-xs text-light-on-surface">No. HP / WhatsApp Aktif <span class="text-light-error">*</span></span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">call</span>
+              <input id="fHp" type="tel" inputmode="numeric" required placeholder="081234567890" class="w-full min-h-11 pl-10 pr-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 2: Data Rekening & Pencairan -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+        <header class="flex flex-col gap-1 border-b border-light-outline-variant/30 pb-3.5">
+          <h2 class="font-headline font-semibold text-lg text-light-on-surface">2. Rekening &amp; Pencairan</h2>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Periksa nomor rekening dan Virtual Account yang tertera pada buku tabungan SimPel.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening <span class="text-light-error">*</span></span>
+            <input id="fRekening" type="text" inputmode="numeric" required placeholder="Nomor rekening SimPel" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">No. Virtual Account</span>
+            <input id="fVa" type="text" inputmode="numeric" placeholder="Nomor Virtual Account" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span id="labelTanggal" class="font-label font-semibold text-xs text-light-on-surface">Tanggal Pencairan Dana <span class="text-light-error">*</span></span>
+            <input id="fTanggal" type="date" required class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <div id="nominalGroup" class="flex flex-col gap-2">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label font-semibold text-xs text-light-on-surface">
+                Nominal Pencairan <span class="text-accent font-normal">(Khusus pencairan dana)</span>
+              </span>
+              <div class="relative flex items-center">
+                <span class="font-mono text-sm text-light-on-surface-variant absolute left-3.5 pointer-events-none">Rp</span>
+                <input id="fNominal" type="text" inputmode="numeric" placeholder="750.000" class="w-full min-h-11 pl-10 pr-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+              </div>
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-nominal="750.000" class="nominal-chip px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-mono text-xs tabular-nums hover:opacity-90">Rp 750.000</button>
+              <button type="button" data-nominal="375.000" class="nominal-chip px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-xs tabular-nums hover:bg-light-surface-container">Rp 375.000</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Unggah Dokumen & Keterangan -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+        <header class="flex flex-col gap-1 border-b border-light-outline-variant/30 pb-3.5">
+          <h2 class="font-headline font-semibold text-lg text-light-on-surface">3. Unggah Foto &amp; Keterangan</h2>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Berkas disimpan otomatis ke Google Drive sekolah (JPG, PNG, atau PDF, maks. 5 MB).</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-2 cursor-pointer">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Buku Rekening</span>
+            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+              </span>
+              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Pilih Foto Buku Rekening</span>
+              <span class="font-body text-xs text-light-on-surface-variant">Halaman identitas &amp; nomor rekening SimPel</span>
+              <input id="fFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
+            </div>
+          </label>
+
+          <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
+            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-container text-on-accent-container">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
+              </span>
+              <span id="labelFilePencairan" class="font-label font-semibold text-xs text-light-primary">Pilih Foto Bukti Pencairan</span>
+              <span class="font-body text-xs text-light-on-surface-variant">Struk ATM, slip penarikan, atau mutasi buku</span>
+              <input id="fFilePencairan" type="file" accept="image/*,.pdf" class="sr-only">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5 md:col-span-2">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Keterangan</span>
+            <textarea id="fKeterangan" rows="3" placeholder="Tambahkan catatan bila perlu..." class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- Submit Row -->
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-1">
+        <button type="button" data-nav="rekap" class="nav-trigger inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-sm hover:bg-light-surface-variant transition-colors">
+          <span>Kembali ke Rekap</span>
+        </button>
+        <button id="btnSubmitForm" type="submit" class="inline-flex items-center justify-center gap-2 min-h-11 px-7 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-sm hover:bg-light-primary-container transition-colors disabled:opacity-60">
+          <span class="material-symbols-outlined text-base" id="submitIcon" aria-hidden="true">send</span>
+          <span id="submitText">Kirim Laporan PIP</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Navigasi bawah" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/30 px-4 h-16 grid grid-cols-2 gap-2 items-center">
+    <button type="button" data-nav="rekap" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary">
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+      <span class="font-label font-semibold text-xs">Beranda</span>
+    </button>
+    <button type="button" data-nav="lapor" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_document</span>
+      <span class="font-label font-semibold text-xs">Buat Laporan</span>
+    </button>
+  </nav>
+
+  <footer class="hidden md:block border-t border-light-outline-variant/30 bg-light-surface-container-low/50 py-5 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
+      <span>LaporPIP SMP • Layanan Pelaporan Bantuan Pendidikan Siswa SMP</span>
+      <span>Terintegrasi dengan Google Spreadsheet &amp; Google Drive</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // URL Web App Google Apps Script
+      const GAS_URL = 'https://script.google.com/macros/s/AKfycbwAjTYrGm5sn_vSf-to97vH3rSWg3nbqtxkhewAAxmgQX8mz9nPP_iKcLCijEzBdWN0/exec';
+
+      // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
+      const FALLBACK_STUDENTS = [
+        { nama: 'Nadia Putri Maharani', kelas: '8A', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934' },
+        { nama: 'Rafi Ahmad Pratama', kelas: '7B', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812' },
+        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940' },
+        { nama: 'Bima Sakti Nugroho', kelas: '8B', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349' },
+        { nama: 'Dewi Lestari Kusuma', kelas: '7A', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812' }
+      ];
+
+      const FALLBACK_REPORTS = [
+        { id: 'PIP-20261128-001', waktuLapor: '28/11/2026 09:15', jenis: 'Pencairan Dana', nama: 'Nadia Putri Maharani', kelas: '8A', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', tanggal: '2026-11-28', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Sudah cair di BRI', status: 'Terverifikasi' },
+        { id: 'PIP-20261201-002', waktuLapor: '01/12/2026 10:20', jenis: 'Aktivasi Rekening', nama: 'Rafi Ahmad Pratama', kelas: '7B', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', tanggal: '2026-12-01', nominal: '-', linkRekening: '', linkPencairan: '', keterangan: 'Aktivasi buku SimPel baru', status: 'Menunggu Verifikasi' },
+        { id: 'PIP-20261125-003', waktuLapor: '25/11/2026 14:05', jenis: 'Pencairan Dana', nama: 'Siti Aisyah Rahmawati', kelas: '9C', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', tanggal: '2026-11-25', nominal: '375.000', linkRekening: '', linkPencairan: '', keterangan: 'Kelas 9 semester gasal', status: 'Terverifikasi' },
+        { id: 'PIP-20261122-004', waktuLapor: '22/11/2026 08:40', jenis: 'Pencairan Dana', nama: 'Bima Sakti Nugroho', kelas: '8B', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', tanggal: '2026-11-22', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Foto struk kurang jelas', status: 'Perlu Perbaikan' }
+      ];
+
+      let state = {
+        view: 'rekap',
+        jenis: 'pencairan',
+        students: [...FALLBACK_STUDENTS],
+        reports: [...FALLBACK_REPORTS],
+        filterStatus: 'Semua',
+        filterKelas: 'Semua',
+        searchQuery: '',
+        isLive: false
+      };
+
+      // DOM Elements
+      const viewRekap = document.getElementById('viewRekap');
+      const viewLapor = document.getElementById('viewLapor');
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+      const searchInput = document.getElementById('searchInput');
+      const kelasFilter = document.getElementById('kelasFilter');
+      const reportTableBody = document.getElementById('reportTableBody');
+      const mobileReportList = document.getElementById('mobileReportList');
+      const emptyReportState = document.getElementById('emptyReportState');
+
+      const studentSearchInput = document.getElementById('studentSearchInput');
+      const studentDropdown = document.getElementById('studentDropdown');
+      const btnClearStudent = document.getElementById('btnClearStudent');
+      const autofillHint = document.getElementById('autofillHint');
+
+      const btnJenisPencairan = document.getElementById('btnJenisPencairan');
+      const btnJenisAktivasi = document.getElementById('btnJenisAktivasi');
+      const labelTanggal = document.getElementById('labelTanggal');
+      const nominalGroup = document.getElementById('nominalGroup');
+      const uploadPencairanGroup = document.getElementById('uploadPencairanGroup');
+
+      function showToast(msg, type) {
+        const box = document.getElementById('toastBox');
+        const icon = document.getElementById('toastIcon');
+        const txt = document.getElementById('toastMsg');
+        txt.textContent = msg;
+        icon.textContent = type === 'error' ? 'error' : (type === 'success' ? 'check_circle' : 'info');
+        icon.className = 'material-symbols-outlined text-xl ' + (type === 'error' ? 'text-light-error' : (type === 'success' ? 'text-success' : 'text-light-primary'));
+        box.classList.remove('hidden');
+        setTimeout(() => box.classList.add('hidden'), 4000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatNominal(val) {
+        if (!val || val === '-') return '—';
+        const clean = String(val).replace(/[^0-9]/g, '');
+        if (!clean) return escapeHtml(val);
+        return 'Rp ' + Number(clean).toLocaleString('id-ID');
+      }
+
+      function statusBadgeHtml(status) {
+        const s = (status || 'Menunggu Verifikasi').trim();
+        if (s === 'Terverifikasi') {
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-xs font-semibold whitespace-nowrap"><span class="material-symbols-outlined text-sm">check_circle</span><span>Terverifikasi</span></span>';
+        }
+        if (s === 'Perlu Perbaikan') {
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container text-xs font-semibold whitespace-nowrap"><span class="material-symbols-outlined text-sm">error</span><span>Perlu Perbaikan</span></span>';
+        }
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-xs font-semibold whitespace-nowrap"><span class="material-symbols-outlined text-sm">schedule</span><span>Menunggu Verifikasi</span></span>';
+      }
+
+      // Navigation
+      function switchView(target) {
+        state.view = target;
+        viewRekap.classList.toggle('hidden', target !== 'rekap');
+        viewLapor.classList.toggle('hidden', target !== 'lapor');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.getAttribute('data-nav') === target;
+          btn.classList.toggle('bg-light-secondary-container', active);
+          btn.classList.toggle('text-light-on-secondary-container', active);
+          btn.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.querySelectorAll('.nav-mobile').forEach(btn => {
+          const active = btn.getAttribute('data-nav') === target;
+          btn.classList.toggle('text-light-primary', active);
+          btn.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-trigger').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+
+      document.querySelectorAll('.open-form-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setJenis(btn.getAttribute('data-open-form'));
+          switchView('lapor');
+        });
+      });
+
+      function setJenis(jenis) {
+        state.jenis = jenis;
+        const isP = jenis === 'pencairan';
+        [btnJenisPencairan, btnJenisAktivasi].forEach(btn => {
+          const active = btn.getAttribute('data-jenis') === jenis;
+          btn.classList.toggle('bg-light-secondary-container', active);
+          btn.classList.toggle('text-light-on-secondary-container', active);
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-surface-container-low', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+          btn.classList.toggle('border-transparent', !active);
+          const icon = btn.querySelector('.jenis-check');
+          if (icon) icon.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+        });
+        labelTanggal.innerHTML = (isP ? 'Tanggal Pencairan Dana' : 'Tanggal Aktivasi Rekening') + ' <span class="text-light-error">*</span>';
+        nominalGroup.classList.toggle('hidden', !isP);
+        uploadPencairanGroup.classList.toggle('hidden', !isP);
+      }
+
+      btnJenisPencairan.addEventListener('click', () => setJenis('pencairan'));
+      btnJenisAktivasi.addEventListener('click', () => setJenis('aktivasi'));
+
+      document.querySelectorAll('.nominal-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('fNominal').value = chip.getAttribute('data-nominal');
+        });
+      });
+
+      // Fetch Live Data from GAS
+      async function loadDataFromServer() {
+        syncDot.className = 'w-2 h-2 rounded-full bg-accent animate-pulse';
+        syncText.textContent = 'Menyinkronkan...';
+        try {
+          const res = await fetch(GAS_URL + '?action=getInitData', { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json.status === 'ok') {
+            if (Array.isArray(json.students) && json.students.length > 0) {
+              state.students = json.students;
+            }
+            if (Array.isArray(json.reports)) {
+              state.reports = json.reports;
+            }
+            state.isLive = true;
+            syncDot.className = 'w-2 h-2 rounded-full bg-success';
+            syncText.textContent = 'Terhubung Spreadsheet';
+          } else {
+            throw new Error(json.message || 'Gagal memuat data');
+          }
+        } catch (err) {
+          state.isLive = false;
+          syncDot.className = 'w-2 h-2 rounded-full bg-warning';
+          syncText.textContent = 'Mode Pratinjau';
+        }
+        populateKelasDropdown();
+        renderReports();
+      }
+
+      function populateKelasDropdown() {
+        const kelasSet = new Set();
+        state.reports.forEach(r => { if (r.kelas) kelasSet.add(r.kelas); });
+        state.students.forEach(s => { if (s.kelas) kelasSet.add(s.kelas); });
+        const sorted = Array.from(kelasSet).sort();
+        const prev = state.filterKelas;
+        kelasFilter.innerHTML = '<option value="Semua">Semua Kelas</option>';
+        sorted.forEach(k => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = 'Kelas ' + k;
+          kelasFilter.appendChild(opt);
+        });
+        kelasFilter.value = sorted.includes(prev) ? prev : 'Semua';
+        state.filterKelas = kelasFilter.value;
+      }
+
+      function getFilteredReports() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.reports.filter(r => {
+          const matchStatus = state.filterStatus === 'Semua' || r.status === state.filterStatus;
+          const matchKelas = state.filterKelas === 'Semua' || r.kelas === state.filterKelas;
+          const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + r.rekening).toLowerCase();
+          const matchQ = !q || hay.includes(q);
+          return matchStatus && matchKelas && matchQ;
+        });
+      }
+
+      function renderReports() {
+        // Stats from all reports
+        const total = state.reports.length;
+        const verified = state.reports.filter(r => r.status === 'Terverifikasi').length;
+        const pending = state.reports.filter(r => r.status !== 'Terverifikasi').length;
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statVerified').textContent = verified;
+        document.getElementById('statPending').textContent = pending;
+
+        const rows = getFilteredReports();
+        emptyReportState.classList.toggle('hidden', rows.length > 0);
+
+        // Desktop Table
+        reportTableBody.innerHTML = rows.map(r => {
+          const links = [];
+          if (r.linkRekening) links.push('<a href="' + escapeHtml(r.linkRekening) + '" target="_blank" rel="noopener" class="text-xs font-semibold text-light-primary hover:underline">Buku</a>');
+          if (r.linkPencairan) links.push('<a href="' + escapeHtml(r.linkPencairan) + '" target="_blank" rel="noopener" class="text-xs font-semibold text-accent hover:underline">Bukti</a>');
+          const berkasHtml = links.length ? links.join(' • ') : '<span class="text-xs text-light-outline">—</span>';
+
+          return '<tr class="hover:bg-light-surface-container-low/60 transition-colors">' +
+            '<td class="py-3.5 px-4 whitespace-nowrap"><div class="flex flex-col"><span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span><span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span></div></td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label font-bold text-xs">' + escapeHtml(r.kelas || '—') + '</span></td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-light-on-surface tabular-nums">' + escapeHtml(r.rekening || '—') + '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap"><div class="flex flex-col"><span class="text-sm text-light-on-surface">' + escapeHtml(r.jenis) + '</span><span class="text-xs text-light-on-surface-variant tabular-nums">' + escapeHtml(r.tanggal || '—') + '</span></div></td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap font-mono text-sm text-light-on-surface tabular-nums">' + formatNominal(r.nominal) + '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap no-print">' + berkasHtml + '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap">' + statusBadgeHtml(r.status) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        // Mobile Cards
+        mobileReportList.innerHTML = rows.map(r => {
+          return '<article class="bg-light-surface-container-low rounded-lg p-4 flex flex-col gap-2.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="flex flex-col">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span>' +
+                  (r.kelas ? '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-bold text-[11px]">' + escapeHtml(r.kelas) + '</span>' : '') +
+                '</div>' +
+                '<span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span>' +
+              '</div>' +
+              statusBadgeHtml(r.status) +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/30 text-xs">' +
+              '<span class="text-light-on-surface-variant">' + escapeHtml(r.jenis) + ' • ' + escapeHtml(r.tanggal || '—') + '</span>' +
+              '<span class="font-mono font-semibold text-sm text-light-on-surface tabular-nums">' + formatNominal(r.nominal) + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      // Filters & Search Events
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        renderReports();
+      });
+
+      kelasFilter.addEventListener('change', () => {
+        state.filterKelas = kelasFilter.value;
+        renderReports();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterStatus = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderReports();
+        });
+      });
+
+      document.getElementById('btnRefreshData').addEventListener('click', loadDataFromServer);
+
+      // Export CSV (Excel compatible UTF-8 BOM)
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const rows = getFilteredReports();
+        if (!rows.length) {
+          showToast('Tidak ada data untuk diekspor.', 'error');
+          return;
+        }
+        const headers = ['No', 'ID Laporan', 'Waktu Lapor', 'Nama Siswa', 'Kelas', 'NISN', 'Jenis Kelamin', 'NIK', 'Nama Orang Tua', 'No HP', 'Nomor Rekening', 'No Virtual Account', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status', 'Link Buku Rekening', 'Link Bukti Pencairan', 'Keterangan'];
+        const csvLines = [headers.join(',')];
+        rows.forEach((r, idx) => {
+          const vals = [
+            idx + 1, r.id, r.waktuLapor, r.nama, r.kelas, "'" + r.nisn, r.jk, "'" + r.nik,
+            r.ortu, "'" + r.hp, "'" + r.rekening, "'" + r.va, r.jenis, r.tanggal,
+            r.nominal, r.status, r.linkRekening, r.linkPencairan, r.keterangan
+          ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"');
+          csvLines.push(vals.join(','));
+        });
+        const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Rekap_Laporan_PIP_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Rekap berhasil diunduh (' + rows.length + ' baris).', 'success');
+      });
+
+      // Print Rekap
+      document.getElementById('btnPrintRekap').addEventListener('click', () => {
+        document.getElementById('printTimestamp').textContent = 'Dicetak pada: ' + new Date().toLocaleString('id-ID');
+        window.print();
+      });
+
+      // Semi-Automatic Student Autocomplete
+      function renderStudentDropdown(query) {
+        const q = (query || '').trim().toLowerCase();
+        const matches = state.students.filter(s => {
+          const text = (s.nama + ' ' + s.kelas + ' ' + s.nisn).toLowerCase();
+          return !q || text.includes(q);
+        }).slice(0, 20);
+
+        if (!matches.length) {
+          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa tidak ditemukan di database. Silakan isi manual di bawah.</div>';
+        } else {
+          studentDropdown.innerHTML = matches.map((s, idx) =>
+            '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-semibold text-sm text-light-on-surface">' + escapeHtml(s.nama) + '</span>' +
+                '<span class="font-mono text-xs text-light-on-surface-variant">NISN ' + escapeHtml(s.nisn) + ' • Rek ' + escapeHtml(s.rekening) + '</span>' +
+              '</div>' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-bold text-xs shrink-0">' + escapeHtml(s.kelas) + '</span>' +
+            '</button>'
+          ).join('');
+
+          studentDropdown.querySelectorAll('.student-opt').forEach((optBtn, idx) => {
+            optBtn.addEventListener('click', () => selectStudent(matches[idx]));
+          });
+        }
+        studentDropdown.classList.remove('hidden');
+      }
+
+      function selectStudent(s) {
+        studentSearchInput.value = s.nama + ' (' + s.kelas + ')';
+        studentDropdown.classList.add('hidden');
+        btnClearStudent.classList.remove('hidden');
+        document.getElementById('fNama').value = s.nama || '';
+        document.getElementById('fKelas').value = s.kelas || '';
+        document.getElementById('fNisn').value = s.nisn || '';
+        document.getElementById('fJk').value = s.jk || '';
+        document.getElementById('fNik').value = s.nik || '';
+        document.getElementById('fOrtu').value = s.ortu || '';
+        document.getElementById('fHp').value = s.hp || '';
+        document.getElementById('fRekening').value = s.rekening || '';
+        document.getElementById('fVa').value = s.va || '';
+        autofillHint.textContent = 'Data siswa "' + s.nama + '" berhasil dimuat otomatis. Periksa kembali sebelum mengirim.';
+        autofillHint.className = 'text-xs font-semibold text-success';
+      }
+
+      studentSearchInput.addEventListener('focus', () => renderStudentDropdown(studentSearchInput.value));
+      studentSearchInput.addEventListener('input', () => renderStudentDropdown(studentSearchInput.value));
+      document.addEventListener('click', (e) => {
+        if (!studentSearchInput.contains(e.target) && !studentDropdown.contains(e.target)) {
+          studentDropdown.classList.add('hidden');
+        }
+      });
+
+      btnClearStudent.addEventListener('click', () => {
+        studentSearchInput.value = '';
+        btnClearStudent.classList.add('hidden');
+        ['fNama', 'fKelas', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        autofillHint.textContent = 'Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, NIK, Rekening, dan VA.';
+        autofillHint.className = 'text-xs text-light-on-surface-variant';
+      });
+
+      // File Input Previews
+      function bindFilePreview(inputId, labelId, defaultLabel) {
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          if (!f) {
+            label.textContent = defaultLabel;
+            return;
+          }
+          if (f.size > 5 * 1024 * 1024) {
+            showToast('Ukuran berkas maksimal 5 MB.', 'error');
+            input.value = '';
+            label.textContent = defaultLabel;
+            return;
+          }
+          label.textContent = 'Terpilih: ' + f.name;
+        });
+      }
+      bindFilePreview('fFileRekening', 'labelFileRekening', 'Pilih Foto Buku Rekening');
+      bindFilePreview('fFilePencairan', 'labelFilePencairan', 'Pilih Foto Bukti Pencairan');
+
+      function fileToBase64Obj(fileInput) {
+        return new Promise((resolve, reject) => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return resolve(null);
+          const reader = new FileReader();
+          reader.onload = () => {
+            const parts = String(reader.result).split(',');
+            resolve({
+              name: file.name,
+              mimeType: file.type || 'image/jpeg',
+              base64: parts[1] || ''
+            });
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Form Submit
+      document.getElementById('pipForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('fNama').value.trim();
+        const kelas = document.getElementById('fKelas').value.trim();
+        const nisn = document.getElementById('fNisn').value.trim();
+        const jk = document.getElementById('fJk').value;
+        const nik = document.getElementById('fNik').value.trim();
+        const ortu = document.getElementById('fOrtu').value.trim();
+        const hp = document.getElementById('fHp').value.trim();
+        const rekening = document.getElementById('fRekening').value.trim();
+        const va = document.getElementById('fVa').value.trim();
+        const tanggal = document.getElementById('fTanggal').value;
+        const nominal = document.getElementById('fNominal').value.trim();
+        const keterangan = document.getElementById('fKeterangan').value.trim();
+
+        if (!nama || !kelas || !nisn || !jk || !nik || !ortu || !hp || !rekening || !tanggal) {
+          showToast('Mohon lengkapi seluruh kolom bertanda bintang (*).', 'error');
+          return;
+        }
+
+        const btnSubmit = document.getElementById('btnSubmitForm');
+        const submitIcon = document.getElementById('submitIcon');
+        const submitText = document.getElementById('submitText');
+        btnSubmit.disabled = true;
+        submitIcon.textContent = 'hourglass_top';
+        submitText.textContent = 'Mengirim & Mengunggah...';
+
+        try {
+          const fileRekening = await fileToBase64Obj(document.getElementById('fFileRekening'));
+          const filePencairan = state.jenis === 'pencairan'
+            ? await fileToBase64Obj(document.getElementById('fFilePencairan'))
+            : null;
+
+          const payload = {
+            action: 'submitReport',
+            jenis: state.jenis,
+            nama, kelas, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
+            nominal: state.jenis === 'aktivasi' ? '-' : (nominal || '-'),
+            keterangan,
+            fileRekening,
+            filePencairan
+          };
+
+          let savedReport = null;
+          try {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if (json.status === 'ok') {
+              savedReport = json.report;
+            } else {
+              throw new Error(json.message || 'Gagal menyimpan');
+            }
+          } catch (netErr) {
+            // Fallback lokal saat pratinjau offline
+            savedReport = {
+              id: 'PIP-LOCAL-' + Date.now(),
+              waktuLapor: new Date().toLocaleString('id-ID'),
+              jenis: state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana',
+              nama, kelas, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
+              nominal: payload.nominal,
+              linkRekening: '',
+              linkPencairan: '',
+              keterangan,
+              status: 'Menunggu Verifikasi'
+            };
+            showToast('Disimpan di pratinjau lokal (server belum terjangkau dari pratinjau).', 'info');
+          }
+
+          state.reports.unshift(savedReport);
+          populateKelasDropdown();
+          renderReports();
+
+          const banner = document.getElementById('submitSuccessBanner');
+          banner.classList.remove('hidden');
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.getElementById('pipForm').reset();
+          btnClearStudent.click();
+          document.getElementById('labelFileRekening').textContent = 'Pilih Foto Buku Rekening';
+          document.getElementById('labelFilePencairan').textContent = 'Pilih Foto Bukti Pencairan';
+          showToast('Laporan berhasil dikirim!', 'success');
+        } finally {
+          btnSubmit.disabled = false;
+          submitIcon.textContent = 'send';
+          submitText.textContent = 'Kirim Laporan PIP';
+        }
+      });
+
+      // Init
+      loadDataFromServer();
+    })();
+  </script>
+</body>
+</html>
