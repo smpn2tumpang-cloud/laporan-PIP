@@ -68,6 +68,8 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="icon" type="image/png" href="icon_pip.png" />
+  <link rel="apple-touch-icon" href="icon_pip.png" />
   <style>
     .material-symbols-outlined {
       display: inline-block;
@@ -92,7 +94,7 @@
 
   <!-- Top Navigation Shell -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <button type="button" data-nav="rekap" class="nav-trigger flex items-center gap-3 shrink-0 text-left focus:outline-none">
         <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">school</span>
@@ -138,7 +140,7 @@
   </div>
 
   <!-- VIEW 1: PORTAL & REKAP DASHBOARD -->
-  <main id="viewRekap" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6 sm:gap-8">
+  <main id="viewRekap" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6 sm:gap-8">
     <!-- Print Header -->
     <div class="print-only mb-4 border-b pb-3">
       <h1 class="text-xl font-bold">Rekapitulasi Pelaporan Aktivasi &amp; Pencairan Dana PIP</h1>
@@ -301,14 +303,14 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-light-outline-variant/40 bg-light-surface-container-low">
-              <th scope="col" class="py-3 px-4 rounded-l-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Siswa &amp; NISN</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Kelas</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Tahap</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">No. Rekening</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Jenis &amp; Tanggal</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Nominal</th>
-              <th scope="col" class="py-3 px-4 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap no-print">Berkas</th>
-              <th scope="col" class="py-3 px-4 rounded-r-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Status</th>
+              <th scope="col" class="py-3 px-3 rounded-l-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Siswa &amp; NISN</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Kelas</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Tahap</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">No. Rekening</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Jenis &amp; Tanggal</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Nominal</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap no-print">Berkas</th>
+              <th scope="col" class="py-3 px-3 rounded-r-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Status</th>
             </tr>
           </thead>
           <tbody id="reportTableBody" class="divide-y divide-light-outline-variant/30"></tbody>
@@ -325,9 +327,9 @@
       </div>
 
       <!-- Pagination Controls -->
-      <div id="rekapPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/30 no-print">
-        <span id="paginationInfo" class="text-xs text-light-on-surface-variant font-medium"></span>
-        <div class="flex items-center gap-1.5" id="paginationButtons"></div>
+      <div id="rekapPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-light-outline-variant/30 no-print">
+        <span id="paginationInfo" class="text-xs text-light-on-surface-variant font-medium whitespace-nowrap"></span>
+        <div class="flex flex-wrap items-center justify-center gap-1.5" id="paginationButtons"></div>
       </div>
     </section>
   </main>
@@ -560,7 +562,7 @@
   </main>
 
   <!-- VIEW 3: MENU ADMIN VERIFIKASI -->
-  <main id="viewAdmin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+  <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
     <!-- Login Card -->
     <section id="adminLoginCard" class="max-w-md w-full mx-auto bg-light-surface-container-lowest rounded-lg p-6 sm:p-8 shadow-sm border border-light-outline-variant/30 flex flex-col gap-5 my-4">
       <div class="flex flex-col items-center text-center gap-2">
@@ -617,13 +619,38 @@
         </div>
       </div>
 
+      <!-- Admin Bulk Action Bar -->
+      <div id="adminBulkBar" class="bg-light-surface-container-lowest rounded-lg px-4 py-3 shadow-sm border border-light-outline-variant/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="adminSelectAll" type="checkbox" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Pilih Semua</span>
+          </label>
+          <span id="adminSelectedCount" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">0 dipilih</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="adminBulkNote" type="text" placeholder="Catatan massal (opsional)..." class="min-h-9 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none w-full sm:w-52">
+          <button type="button" data-bulk-status="Terverifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-success text-on-success font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+            <span class="material-symbols-outlined text-sm">done_all</span>
+            <span>Verifikasi Terpilih</span>
+          </button>
+          <button type="button" data-bulk-status="Perlu Perbaikan" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+            <span class="material-symbols-outlined text-sm">edit_note</span>
+            <span>Perlu Perbaikan</span>
+          </button>
+          <button type="button" data-bulk-status="Menunggu Verifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Admin Report Cards -->
       <div id="adminReportList" class="flex flex-col gap-4"></div>
     </section>
   </main>
 
   <!-- Contact Person Pengelola PIP -->
-  <section aria-label="Contact Person Pengelola PIP" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 md:pb-8 no-print">
+  <section aria-label="Contact Person Pengelola PIP" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-24 md:pb-8 no-print">
     <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
@@ -665,7 +692,7 @@
   </nav>
 
   <footer class="hidden md:block border-t border-light-outline-variant/30 bg-light-surface-container-low/50 py-5 mt-auto">
-    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
       <span>LaporPIP SMP • Layanan Pelaporan Bantuan Pendidikan Siswa SMP</span>
       <span>Terintegrasi dengan Google Spreadsheet &amp; Google Drive</span>
     </div>
@@ -707,7 +734,8 @@
         adminFilterStatus: 'Semua',
         adminSearchQuery: '',
         currentPage: 1,
-        pageSize: 10
+        pageSize: 10,
+        adminSelectedIds: new Set()
       };
 
       // DOM Elements
@@ -946,14 +974,14 @@
           const berkasHtml = links.length ? links.join(' • ') : '<span class="text-xs text-light-outline">—</span>';
 
           return '<tr class="hover:bg-light-surface-container-low/60 transition-colors">' +
-            '<td class="py-3.5 px-4 whitespace-nowrap"><div class="flex flex-col"><span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span><span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span></div></td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label font-bold text-xs">' + escapeHtml(r.kelas || '—') + '</span></td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label font-semibold text-xs">' + escapeHtml(r.tahap || '—') + '</span></td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-light-on-surface tabular-nums">' + escapeHtml(r.rekening || '—') + '</td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap"><div class="flex flex-col items-start gap-1">' + jenisBadgeHtml(r.jenis) + '<span class="text-xs text-light-on-surface-variant tabular-nums">' + escapeHtml(r.tanggal || '—') + '</span></div></td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap font-mono text-sm text-light-on-surface tabular-nums">' + formatNominal(r.nominal) + '</td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap no-print">' + berkasHtml + '</td>' +
-            '<td class="py-3.5 px-4 whitespace-nowrap">' + statusBadgeHtml(r.status) + '</td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap"><div class="flex flex-col"><span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span><span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span></div></td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label font-bold text-xs">' + escapeHtml(r.kelas || '—') + '</span></td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label font-semibold text-xs">' + escapeHtml(r.tahap || '—') + '</span></td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap font-mono text-xs text-light-on-surface tabular-nums">' + escapeHtml(r.rekening || '—') + '</td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap"><div class="flex flex-col items-start gap-1">' + jenisBadgeHtml(r.jenis) + '<span class="text-xs text-light-on-surface-variant tabular-nums">' + escapeHtml(r.tanggal || '—') + '</span></div></td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap font-mono text-sm text-light-on-surface tabular-nums">' + formatNominal(r.nominal) + '</td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap no-print">' + berkasHtml + '</td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap">' + statusBadgeHtml(r.status) + '</td>' +
           '</tr>';
         }).join('');
 
@@ -978,17 +1006,39 @@
           '</article>';
         }).join('');
 
-        // Render Pagination Controls
+        // Render Smart Ellipsis Pagination Controls
         if (totalItems > 0) {
           document.getElementById('paginationInfo').textContent =
             'Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + totalItems + ' laporan (Hal. ' + state.currentPage + '/' + totalPages + ')';
-          const btns = [];
-          btns.push('<button type="button" data-page="' + (state.currentPage - 1) + '" ' + (state.currentPage <= 1 ? 'disabled' : '') + ' class="pag-btn inline-flex items-center justify-center min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none">Sebelumnya</button>');
-          for (let p = 1; p <= totalPages; p++) {
-            const active = p === state.currentPage;
-            btns.push('<button type="button" data-page="' + p + '" class="pag-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold transition-colors ' + (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container') + '">' + p + '</button>');
+
+          const pagesToShow = [];
+          if (totalPages <= 7) {
+            for (let p = 1; p <= totalPages; p++) pagesToShow.push(p);
+          } else {
+            const set = new Set([1, totalPages, state.currentPage - 1, state.currentPage, state.currentPage + 1]);
+            if (state.currentPage <= 3) { set.add(2); set.add(3); set.add(4); }
+            if (state.currentPage >= totalPages - 2) { set.add(totalPages - 1); set.add(totalPages - 2); set.add(totalPages - 3); }
+            const sorted = Array.from(set).filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+            for (let i = 0; i < sorted.length; i++) {
+              if (i > 0 && sorted[i] - sorted[i - 1] > 1) pagesToShow.push('...');
+              pagesToShow.push(sorted[i]);
+            }
           }
-          btns.push('<button type="button" data-page="' + (state.currentPage + 1) + '" ' + (state.currentPage >= totalPages ? 'disabled' : '') + ' class="pag-btn inline-flex items-center justify-center min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none">Berikutnya</button>');
+
+          const btns = [];
+          btns.push('<button type="button" data-page="' + (state.currentPage - 1) + '" ' + (state.currentPage <= 1 ? 'disabled' : '') + ' aria-label="Halaman sebelumnya" class="pag-btn inline-flex items-center gap-1 min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none"><span class="material-symbols-outlined text-base">chevron_left</span><span class="hidden sm:inline">Sebelumnya</span></button>');
+
+          pagesToShow.forEach(item => {
+            if (item === '...') {
+              btns.push('<span class="inline-flex items-center justify-center w-7 h-9 text-xs text-light-outline font-bold select-none">…</span>');
+            } else {
+              const active = item === state.currentPage;
+              btns.push('<button type="button" data-page="' + item + '" class="pag-btn inline-flex items-center justify-center min-w-[36px] h-9 px-2.5 rounded-full text-xs font-bold transition-colors ' + (active ? 'bg-light-primary text-light-on-primary shadow-sm' : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container') + '">' + item + '</button>');
+            }
+          });
+
+          btns.push('<button type="button" data-page="' + (state.currentPage + 1) + '" ' + (state.currentPage >= totalPages ? 'disabled' : '') + ' aria-label="Halaman berikutnya" class="pag-btn inline-flex items-center gap-1 min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none"><span class="hidden sm:inline">Berikutnya</span><span class="material-symbols-outlined text-base">chevron_right</span></button>');
+
           const pagBtnsEl = document.getElementById('paginationButtons');
           pagBtnsEl.innerHTML = btns.join('');
           pagBtnsEl.querySelectorAll('.pag-btn').forEach(b => {
@@ -1326,6 +1376,7 @@
       document.getElementById('btnAdminLogout').addEventListener('click', () => {
         state.adminUnlocked = false;
         state.adminPin = '';
+        state.adminSelectedIds.clear();
         adminPanel.classList.add('hidden');
         adminLoginCard.classList.remove('hidden');
         showToast('Keluar dari Panel Admin.', 'info');
@@ -1350,13 +1401,50 @@
         });
       });
 
-      function renderAdminList() {
+      function getAdminFilteredItems() {
         const q = state.adminSearchQuery.trim().toLowerCase();
-        const items = state.reports.filter(r => {
+        return state.reports.filter(r => {
           const matchStatus = state.adminFilterStatus === 'Semua' || r.status === state.adminFilterStatus;
           const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + (r.tahap || '')).toLowerCase();
           return matchStatus && (!q || hay.includes(q));
         });
+      }
+
+      function syncAdminSelectionUI(visibleItems) {
+        const items = visibleItems || getAdminFilteredItems();
+        const selectAllEl = document.getElementById('adminSelectAll');
+        const countEl = document.getElementById('adminSelectedCount');
+        const visibleSelected = items.filter(r => state.adminSelectedIds.has(r.id)).length;
+
+        countEl.textContent = state.adminSelectedIds.size + ' dipilih';
+        selectAllEl.checked = items.length > 0 && visibleSelected === items.length;
+        selectAllEl.indeterminate = visibleSelected > 0 && visibleSelected < items.length;
+
+        document.querySelectorAll('.admin-bulk-btn').forEach(btn => {
+          btn.disabled = state.adminSelectedIds.size === 0;
+        });
+      }
+
+      document.getElementById('adminSelectAll').addEventListener('change', (e) => {
+        const items = getAdminFilteredItems();
+        if (e.target.checked) {
+          items.forEach(r => state.adminSelectedIds.add(r.id));
+        } else {
+          items.forEach(r => state.adminSelectedIds.delete(r.id));
+        }
+        renderAdminList();
+      });
+
+      document.querySelectorAll('.admin-bulk-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newStatus = btn.getAttribute('data-bulk-status');
+          handleAdminBulkUpdate(newStatus, btn);
+        });
+      });
+
+      function renderAdminList() {
+        const items = getAdminFilteredItems();
+        syncAdminSelectionUI(items);
 
         if (!items.length) {
           adminReportList.innerHTML = '<div class="bg-light-surface-container-lowest rounded-lg p-8 text-center text-sm text-light-on-surface-variant">Tidak ada laporan pada kategori ini.</div>';
@@ -1364,24 +1452,28 @@
         }
 
         adminReportList.innerHTML = items.map(r => {
+          const checked = state.adminSelectedIds.has(r.id);
           const links = [];
           if (r.linkRekening) links.push('<a href="' + escapeHtml(r.linkRekening) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-xs font-bold hover:opacity-90"><span class="material-symbols-outlined text-sm">menu_book</span><span>Foto Buku Rekening</span></a>');
           if (r.linkPencairan) links.push('<a href="' + escapeHtml(r.linkPencairan) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent-container text-on-accent-container text-xs font-bold hover:opacity-90"><span class="material-symbols-outlined text-sm">receipt_long</span><span>Foto Bukti Pencairan</span></a>');
           const berkasRow = links.length ? links.join(' ') : '<span class="text-xs text-light-outline">Tidak ada berkas terlampir</span>';
 
-          return '<article class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-4">' +
+          return '<article class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border transition-colors ' + (checked ? 'border-light-primary ring-2 ring-light-primary/20' : 'border-light-outline-variant/30') + ' flex flex-col gap-4">' +
             '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">' +
-              '<div class="flex flex-col gap-1">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="font-headline font-semibold text-base text-light-on-surface">' + escapeHtml(r.nama) + '</span>' +
-                  '<span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-bold text-xs">' + escapeHtml(r.kelas || '—') + '</span>' +
-                  (r.tahap ? '<span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold text-xs">' + escapeHtml(r.tahap) + '</span>' : '') +
-                '</div>' +
-                '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-light-on-surface-variant font-mono">' +
-                  '<span>NISN: ' + escapeHtml(r.nisn) + '</span>' +
-                  '<span>Rek: ' + escapeHtml(r.rekening || '—') + '</span>' +
-                  jenisBadgeHtml(r.jenis) +
-                  '<span>' + escapeHtml(r.tanggal || '—') + ' • ' + formatNominal(r.nominal) + '</span>' +
+              '<div class="flex items-start gap-3">' +
+                '<input type="checkbox" data-cb-id="' + escapeHtml(r.id) + '" ' + (checked ? 'checked' : '') + ' aria-label="Pilih ' + escapeHtml(r.nama) + '" class="admin-item-cb mt-1 w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer shrink-0">' +
+                '<div class="flex flex-col gap-1">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-headline font-semibold text-base text-light-on-surface">' + escapeHtml(r.nama) + '</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-bold text-xs">' + escapeHtml(r.kelas || '—') + '</span>' +
+                    (r.tahap ? '<span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold text-xs">' + escapeHtml(r.tahap) + '</span>' : '') +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-light-on-surface-variant font-mono">' +
+                    '<span>NISN: ' + escapeHtml(r.nisn) + '</span>' +
+                    '<span>Rek: ' + escapeHtml(r.rekening || '—') + '</span>' +
+                    jenisBadgeHtml(r.jenis) +
+                    '<span>' + escapeHtml(r.tanggal || '—') + ' • ' + formatNominal(r.nominal) + '</span>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
               statusBadgeHtml(r.status) +
@@ -1398,6 +1490,22 @@
           '</article>';
         }).join('');
 
+        adminReportList.querySelectorAll('.admin-item-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.getAttribute('data-cb-id');
+            if (cb.checked) state.adminSelectedIds.add(id);
+            else state.adminSelectedIds.delete(id);
+            const card = cb.closest('article');
+            if (card) {
+              card.classList.toggle('border-light-primary', cb.checked);
+              card.classList.toggle('ring-2', cb.checked);
+              card.classList.toggle('ring-light-primary/20', cb.checked);
+              card.classList.toggle('border-light-outline-variant/30', !cb.checked);
+            }
+            syncAdminSelectionUI(items);
+          });
+        });
+
         adminReportList.querySelectorAll('.admin-action-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-verify-id');
@@ -1407,6 +1515,54 @@
             handleAdminUpdateStatus(id, newStatus, catatan, btn);
           });
         });
+      }
+
+      async function handleAdminBulkUpdate(newStatus, btn) {
+        const ids = Array.from(state.adminSelectedIds);
+        if (!ids.length) return;
+        const catatan = document.getElementById('adminBulkNote').value.trim();
+
+        document.querySelectorAll('.admin-bulk-btn').forEach(b => { b.disabled = true; });
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined text-sm">hourglass_top</span><span>Memproses...</span>';
+
+        try {
+          try {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'batchUpdateStatus',
+                pin: state.adminPin,
+                ids: ids,
+                newStatus: newStatus,
+                catatan: catatan
+              })
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal memperbarui massal');
+          } catch (netErr) {
+            if (state.isLive) throw netErr;
+          }
+
+          const idSet = new Set(ids);
+          state.reports.forEach(r => {
+            if (idSet.has(r.id)) {
+              r.status = newStatus;
+              if (catatan) r.keterangan = catatan;
+            }
+          });
+          state.adminSelectedIds.clear();
+          document.getElementById('adminBulkNote').value = '';
+          renderReports();
+          renderAdminList();
+          showToast(ids.length + ' laporan berhasil diubah menjadi ' + newStatus + '.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal memperbarui status massal.', 'error');
+        } finally {
+          btn.innerHTML = origHtml;
+          syncAdminSelectionUI();
+        }
       }
 
       async function handleAdminUpdateStatus(id, newStatus, catatan, btn) {
