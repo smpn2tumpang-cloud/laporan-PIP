@@ -244,35 +244,55 @@
       </article>
     </section>
 
-    <!-- Ringkasan Status -->
-    <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-3 gap-2 sm:gap-6 items-stretch no-print">
-      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+    <!-- Ringkasan Status & Statistik Aktivasi / Pencairan -->
+    <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 items-stretch no-print">
+      <article class="bg-light-surface-container-lowest rounded-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-2 min-w-0">
         <div class="flex flex-col gap-0.5 min-w-0">
           <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Total Masuk</span>
-          <span id="statTotal" class="font-headline font-semibold text-lg sm:text-3xl text-light-on-surface tabular-nums">0</span>
+          <span id="statTotal" class="font-headline font-semibold text-xl sm:text-2xl text-light-on-surface tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">assignment</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">assignment</span>
         </span>
       </article>
 
-      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+      <article class="bg-light-surface-container-lowest rounded-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-2 min-w-0 border-l-4 border-cyan-600">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Sudah Aktivasi</span>
+          <span id="statAktivasi" class="font-headline font-semibold text-xl sm:text-2xl text-cyan-700 tabular-nums">0</span>
+        </div>
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cyan-100 text-cyan-800 shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">credit_card</span>
+        </span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest rounded-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-2 min-w-0 border-l-4 border-teal-600">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Sudah Pencairan</span>
+          <span id="statPencairan" class="font-headline font-semibold text-xl sm:text-2xl text-teal-700 tabular-nums">0</span>
+        </div>
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-teal-100 text-teal-800 shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">payments</span>
+        </span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest rounded-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-2 min-w-0">
         <div class="flex flex-col gap-0.5 min-w-0">
           <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Terverifikasi</span>
-          <span id="statVerified" class="font-headline font-semibold text-lg sm:text-3xl text-success tabular-nums">0</span>
+          <span id="statVerified" class="font-headline font-semibold text-xl sm:text-2xl text-success tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-success-container text-on-success-container shrink-0">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-success-container text-on-success-container shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">verified</span>
         </span>
       </article>
 
-      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+      <article class="col-span-2 sm:col-span-1 bg-light-surface-container-lowest rounded-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-2 min-w-0">
         <div class="flex flex-col gap-0.5 min-w-0">
           <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Menunggu</span>
-          <span id="statPending" class="font-headline font-semibold text-lg sm:text-3xl text-accent tabular-nums">0</span>
+          <span id="statPending" class="font-headline font-semibold text-xl sm:text-2xl text-accent tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-warning-container text-on-warning-container shrink-0">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">hourglass_top</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-warning-container text-on-warning-container shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">hourglass_top</span>
         </span>
       </article>
     </section>
@@ -446,7 +466,7 @@
             <div id="studentDropdown" class="hidden absolute z-40 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-md bg-white border border-light-outline-variant shadow-lg divide-y divide-light-outline-variant/25"></div>
           </div>
           <p id="autofillHint" class="text-xs text-light-on-surface-variant">
-            Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, NIK, Rekening, dan VA. Data tetap dapat diedit jika ada perubahan.
+            Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, SK Penetapan, Pengusul, NIK, Rekening, dan VA. Data tetap dapat diedit jika ada perubahan.
           </p>
         </div>
 
@@ -467,6 +487,16 @@
               <input id="fTahap" type="text" required placeholder="Contoh: Tahap 1" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
             </label>
           </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
+            <input id="fSkPenetapan" type="text" placeholder="Otomatis terisi sesuai SK siswa" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
+            <input id="fPengusul" type="text" placeholder="Otomatis terisi sesuai data pengusul" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+          </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">NISN <span class="text-light-error">*</span></span>
@@ -680,6 +710,12 @@
 
       <!-- Admin Report Cards -->
       <div id="adminReportList" class="flex flex-col gap-4"></div>
+
+      <!-- Admin Pagination Controls -->
+      <div id="adminPagination" class="hidden bg-light-surface-container-lowest rounded-lg p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 border border-light-outline-variant/30">
+        <span id="adminPaginationInfo" class="text-xs text-light-on-surface-variant font-medium text-center sm:text-left"></span>
+        <div class="flex flex-wrap items-center justify-center gap-1.5" id="adminPaginationButtons"></div>
+      </div>
     </section>
   </main>
 
@@ -774,18 +810,18 @@
 
       // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
       const FALLBACK_STUDENTS = [
-        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934' },
-        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812' },
-        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940' },
-        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349' },
-        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812' }
+        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
+        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan' },
+        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
+        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
+        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812', skPenetapan: '1705/J5/LP.01.00/2026', pengusul: 'Kemendikdasmen' }
       ];
 
       const FALLBACK_REPORTS = [
-        { id: 'PIP-20261128-001', waktuLapor: '28/11/2026 09:15', jenis: 'Pencairan Dana', nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', tanggal: '2026-11-28', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Sudah cair di BRI', status: 'Terverifikasi' },
-        { id: 'PIP-20261201-002', waktuLapor: '01/12/2026 10:20', jenis: 'Aktivasi Rekening', nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', tanggal: '2026-12-01', nominal: '-', linkRekening: '', linkPencairan: '', keterangan: 'Aktivasi buku SimPel baru', status: 'Menunggu Verifikasi' },
-        { id: 'PIP-20261125-003', waktuLapor: '25/11/2026 14:05', jenis: 'Pencairan Dana', nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', tanggal: '2026-11-25', nominal: '375.000', linkRekening: '', linkPencairan: '', keterangan: 'Kelas 9 semester gasal', status: 'Terverifikasi' },
-        { id: 'PIP-20261122-004', waktuLapor: '22/11/2026 08:40', jenis: 'Pencairan Dana', nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', tanggal: '2026-11-22', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Foto struk kurang jelas', status: 'Perlu Perbaikan' }
+        { id: 'PIP-20261128-001', waktuLapor: '28/11/2026 09:15', jenis: 'Pencairan Dana', nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', tanggal: '2026-11-28', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Sudah cair di BRI', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
+        { id: 'PIP-20261201-002', waktuLapor: '01/12/2026 10:20', jenis: 'Aktivasi Rekening', nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', tanggal: '2026-12-01', nominal: '-', linkRekening: '', linkPencairan: '', keterangan: 'Aktivasi buku SimPel baru', status: 'Menunggu Verifikasi', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan' },
+        { id: 'PIP-20261125-003', waktuLapor: '25/11/2026 14:05', jenis: 'Pencairan Dana', nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', tanggal: '2026-11-25', nominal: '375.000', linkRekening: '', linkPencairan: '', keterangan: 'Kelas 9 semester gasal', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
+        { id: 'PIP-20261122-004', waktuLapor: '22/11/2026 08:40', jenis: 'Pencairan Dana', nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', tanggal: '2026-11-22', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Foto struk kurang jelas', status: 'Perlu Perbaikan', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' }
       ];
 
       let state = {
@@ -804,6 +840,8 @@
         adminSearchQuery: '',
         currentPage: 1,
         pageSize: 10,
+        adminPage: 1,
+        adminPageSize: 10,
         adminSelectedIds: new Set()
       };
 
@@ -1013,11 +1051,15 @@
       }
 
       function renderReports() {
-        // Stats from all reports
+        // Stats from all reports (termasuk jumlah siswa Aktivasi & Pencairan)
         const total = state.reports.length;
+        const aktivasiCount = state.reports.filter(r => String(r.jenis || '').toLowerCase().includes('aktivasi')).length;
+        const pencairanCount = state.reports.filter(r => String(r.jenis || '').toLowerCase().includes('pencairan')).length;
         const verified = state.reports.filter(r => r.status === 'Terverifikasi').length;
         const pending = state.reports.filter(r => r.status !== 'Terverifikasi').length;
         document.getElementById('statTotal').textContent = total;
+        document.getElementById('statAktivasi').textContent = aktivasiCount;
+        document.getElementById('statPencairan').textContent = pencairanCount;
         document.getElementById('statVerified').textContent = verified;
         document.getElementById('statPending').textContent = pending;
 
@@ -1165,11 +1207,11 @@
           showToast('Tidak ada data untuk diekspor.', 'error');
           return;
         }
-        const headers = ['No', 'ID Laporan', 'Waktu Lapor', 'Nama Siswa', 'Kelas', 'Tahap', 'NISN', 'Jenis Kelamin', 'NIK', 'Nama Orang Tua', 'No HP', 'Nomor Rekening', 'No Virtual Account', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status', 'Link Buku Rekening', 'Link Bukti Pencairan', 'Keterangan'];
+        const headers = ['No', 'ID Laporan', 'Waktu Lapor', 'Nama Siswa', 'Kelas', 'Tahap', 'Nomor SK Penetapan', 'Nama Pengusul', 'NISN', 'Jenis Kelamin', 'NIK', 'Nama Orang Tua', 'No HP', 'Nomor Rekening', 'No Virtual Account', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status', 'Link Buku Rekening', 'Link Bukti Pencairan', 'Keterangan'];
         const csvLines = [headers.join(',')];
         rows.forEach((r, idx) => {
           const vals = [
-            idx + 1, r.id, r.waktuLapor, r.nama, r.kelas, r.tahap, "'" + r.nisn, r.jk, "'" + r.nik,
+            idx + 1, r.id, r.waktuLapor, r.nama, r.kelas, r.tahap, "'" + (r.skPenetapan || ''), r.pengusul || '', "'" + r.nisn, r.jk, "'" + r.nik,
             r.ortu, "'" + r.hp, "'" + r.rekening, "'" + r.va, r.jenis, r.tanggal,
             r.nominal, r.status, r.linkRekening, r.linkPencairan, r.keterangan
           ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"');
@@ -1465,6 +1507,8 @@
         document.getElementById('fNama').value = s.nama || '';
         document.getElementById('fKelas').value = s.kelas || '';
         document.getElementById('fTahap').value = s.tahap || '';
+        document.getElementById('fSkPenetapan').value = s.skPenetapan || '';
+        document.getElementById('fPengusul').value = s.pengusul || '';
         document.getElementById('fNisn').value = s.nisn || '';
         document.getElementById('fJk').value = s.jk || '';
         document.getElementById('fNik').value = s.nik || '';
@@ -1487,10 +1531,10 @@
       btnClearStudent.addEventListener('click', () => {
         studentSearchInput.value = '';
         btnClearStudent.classList.add('hidden');
-        ['fNama', 'fKelas', 'fTahap', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
+        ['fNama', 'fKelas', 'fTahap', 'fSkPenetapan', 'fPengusul', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
           document.getElementById(id).value = '';
         });
-        autofillHint.textContent = 'Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, NIK, Rekening, dan VA.';
+        autofillHint.textContent = 'Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, SK Penetapan, Pengusul, NIK, Rekening, dan VA.';
         autofillHint.className = 'text-xs text-light-on-surface-variant';
       });
 
@@ -1540,6 +1584,8 @@
         const nama = document.getElementById('fNama').value.trim();
         const kelas = document.getElementById('fKelas').value.trim();
         const tahap = document.getElementById('fTahap').value.trim();
+        const skPenetapan = document.getElementById('fSkPenetapan').value.trim();
+        const pengusul = document.getElementById('fPengusul').value.trim();
         const nisn = document.getElementById('fNisn').value.trim();
         const jk = document.getElementById('fJk').value;
         const nik = document.getElementById('fNik').value.trim();
@@ -1572,7 +1618,7 @@
           const payload = {
             action: 'submitReport',
             jenis: state.jenis,
-            nama, kelas, tahap, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
+            nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
             nominal: state.jenis === 'aktivasi' ? '-' : (nominal || '-'),
             keterangan,
             fileRekening,
@@ -1598,7 +1644,7 @@
               id: 'PIP-LOCAL-' + Date.now(),
               waktuLapor: new Date().toLocaleString('id-ID'),
               jenis: state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana',
-              nama, kelas, tahap, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
+              nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
               nominal: payload.nominal,
               linkRekening: '',
               linkPencairan: '',
@@ -1690,12 +1736,14 @@
 
       adminSearchInput.addEventListener('input', () => {
         state.adminSearchQuery = adminSearchInput.value;
+        state.adminPage = 1;
         renderAdminList();
       });
 
       document.querySelectorAll('.admin-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.adminFilterStatus = btn.getAttribute('data-admin-filter');
+          state.adminPage = 1;
           document.querySelectorAll('.admin-filter-btn').forEach(b => {
             const active = b === btn;
             b.classList.toggle('bg-light-primary', active);
@@ -1711,7 +1759,7 @@
         const q = state.adminSearchQuery.trim().toLowerCase();
         return state.reports.filter(r => {
           const matchStatus = state.adminFilterStatus === 'Semua' || r.status === state.adminFilterStatus;
-          const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + (r.tahap || '')).toLowerCase();
+          const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + (r.tahap || '') + ' ' + (r.skPenetapan || '') + ' ' + (r.pengusul || '')).toLowerCase();
           return matchStatus && (!q || hay.includes(q));
         });
       }
@@ -1749,8 +1797,20 @@
       });
 
       function renderAdminList() {
-        const items = getAdminFilteredItems();
+        const allItems = getAdminFilteredItems();
+        const totalItems = allItems.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.adminPageSize));
+        if (state.adminPage > totalPages) state.adminPage = totalPages;
+        if (state.adminPage < 1) state.adminPage = 1;
+
+        const startIdx = (state.adminPage - 1) * state.adminPageSize;
+        const endIdx = Math.min(startIdx + state.adminPageSize, totalItems);
+        const items = allItems.slice(startIdx, endIdx);
+
         syncAdminSelectionUI(items);
+
+        const adminPagEl = document.getElementById('adminPagination');
+        adminPagEl.classList.toggle('hidden', totalItems === 0);
 
         if (!items.length) {
           adminReportList.innerHTML = '<div class="bg-light-surface-container-lowest rounded-lg p-8 text-center text-sm text-light-on-surface-variant">Tidak ada laporan pada kategori ini.</div>';
@@ -1780,6 +1840,10 @@
                     jenisBadgeHtml(r.jenis) +
                     '<span>' + escapeHtml(r.tanggal || '—') + ' • ' + formatNominal(r.nominal) + '</span>' +
                   '</div>' +
+                  ((r.skPenetapan || r.pengusul) ? '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-light-on-surface-variant">' +
+                    (r.skPenetapan ? '<span>SK: <strong class="font-mono text-light-on-surface">' + escapeHtml(r.skPenetapan) + '</strong></span>' : '') +
+                    (r.pengusul ? '<span>Pengusul: <strong class="text-light-on-surface">' + escapeHtml(r.pengusul) + '</strong></span>' : '') +
+                  '</div>' : '') +
                 '</div>' +
               '</div>' +
               statusBadgeHtml(r.status) +
@@ -1819,6 +1883,51 @@
             const noteInput = adminReportList.querySelector('.admin-note-input[data-note-id="' + CSS.escape(id) + '"]');
             const catatan = noteInput ? noteInput.value.trim() : '';
             handleAdminUpdateStatus(id, newStatus, catatan, btn);
+          });
+        });
+
+        // Render Admin Smart Ellipsis Pagination
+        document.getElementById('adminPaginationInfo').textContent =
+          'Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + totalItems + ' laporan (Hal. ' + state.adminPage + '/' + totalPages + ')';
+
+        const adminPagesToShow = [];
+        if (totalPages <= 7) {
+          for (let p = 1; p <= totalPages; p++) adminPagesToShow.push(p);
+        } else {
+          const set = new Set([1, totalPages, state.adminPage - 1, state.adminPage, state.adminPage + 1]);
+          if (state.adminPage <= 3) { set.add(2); set.add(3); set.add(4); }
+          if (state.adminPage >= totalPages - 2) { set.add(totalPages - 1); set.add(totalPages - 2); set.add(totalPages - 3); }
+          const sorted = Array.from(set).filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+          for (let i = 0; i < sorted.length; i++) {
+            if (i > 0 && sorted[i] - sorted[i - 1] > 1) adminPagesToShow.push('...');
+            adminPagesToShow.push(sorted[i]);
+          }
+        }
+
+        const adminBtns = [];
+        adminBtns.push('<button type="button" data-admin-page="' + (state.adminPage - 1) + '" ' + (state.adminPage <= 1 ? 'disabled' : '') + ' aria-label="Halaman sebelumnya" class="admin-pag-btn inline-flex items-center gap-1 min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none"><span class="material-symbols-outlined text-base">chevron_left</span><span class="hidden sm:inline">Sebelumnya</span></button>');
+
+        adminPagesToShow.forEach(item => {
+          if (item === '...') {
+            adminBtns.push('<span class="inline-flex items-center justify-center w-7 h-9 text-xs text-light-outline font-bold select-none">…</span>');
+          } else {
+            const active = item === state.adminPage;
+            adminBtns.push('<button type="button" data-admin-page="' + item + '" class="admin-pag-btn inline-flex items-center justify-center min-w-[36px] h-9 px-2.5 rounded-full text-xs font-bold transition-colors ' + (active ? 'bg-light-primary text-light-on-primary shadow-sm' : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container') + '">' + item + '</button>');
+          }
+        });
+
+        adminBtns.push('<button type="button" data-admin-page="' + (state.adminPage + 1) + '" ' + (state.adminPage >= totalPages ? 'disabled' : '') + ' aria-label="Halaman berikutnya" class="admin-pag-btn inline-flex items-center gap-1 min-h-9 px-3 rounded-full bg-light-surface-container-low text-light-on-surface text-xs font-semibold hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none"><span class="hidden sm:inline">Berikutnya</span><span class="material-symbols-outlined text-base">chevron_right</span></button>');
+
+        const adminPagBtnsEl = document.getElementById('adminPaginationButtons');
+        adminPagBtnsEl.innerHTML = adminBtns.join('');
+        adminPagBtnsEl.querySelectorAll('.admin-pag-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const targetPage = Number(b.getAttribute('data-admin-page'));
+            if (targetPage >= 1 && targetPage <= totalPages) {
+              state.adminPage = targetPage;
+              renderAdminList();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           });
         });
       }
