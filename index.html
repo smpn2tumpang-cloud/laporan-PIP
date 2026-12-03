@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LaporPIP SMP Negeri 2 Tumpang</title>
+  <title>LaporPIP SMPN 2 TUMPANG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -90,20 +90,21 @@
       table { font-size: 11px !important; }
     }
     .print-only { display: none; }
+    html, body { max-width: 100%; overflow-x: hidden; }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Top Navigation Shell -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button type="button" data-nav="rekap" class="nav-trigger flex items-center gap-3 shrink-0 text-left focus:outline-none">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">school</span>
+      <button type="button" data-nav="rekap" class="nav-trigger flex items-center gap-2.5 sm:gap-3 min-w-0 text-left focus:outline-none">
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">school</span>
         </span>
-        <div class="flex flex-col">
-          <span class="font-headline font-semibold text-base text-light-on-surface whitespace-nowrap">LaporPIP SMP Negeri 2 Tumpang</span>
-          <span class="font-body text-xs text-light-on-surface-variant whitespace-nowrap hidden sm:block">Program Indonesia Pintar</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline font-semibold text-sm sm:text-base text-light-on-surface truncate">LaporPIP SMP</span>
+          <span class="font-body text-xs text-light-on-surface-variant truncate hidden sm:block">SMP Negeri 2 Tumpang</span>
         </div>
       </button>
 
@@ -127,9 +128,10 @@
           <span class="w-2 h-2 rounded-full bg-accent animate-pulse" id="syncDot"></span>
           <span id="syncText">Menghubungkan...</span>
         </span>
-        <button type="button" data-nav="lapor" class="nav-trigger inline-flex items-center justify-center gap-2 min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 hover:bg-light-primary-container transition-colors">
+        <button type="button" data-nav="lapor" class="nav-trigger inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-9 sm:min-h-11 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 hover:bg-light-primary-container transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">add_circle</span>
-          <span>Laporkan PIP</span>
+          <span class="sm:hidden">Lapor</span>
+          <span class="hidden sm:inline">Laporkan PIP</span>
         </button>
       </div>
     </div>
@@ -152,12 +154,13 @@
     <!-- Hero Banner dengan Ilustrasi Siswa PIP -->
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/80 border border-light-outline-variant/40 p-5 sm:p-8 shadow-sm no-print">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 flex flex-col gap-3.5">
-          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-accent-container text-on-accent-container">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">account_balance_wallet</span>
-            <span class="font-label font-bold text-xs">Tahun Anggaran 2026 • SMP Negeri 2 Tumpang</span>
+        <div class="lg:col-span-7 min-w-0 flex flex-col gap-3">
+          <div class="inline-flex items-center gap-1.5 self-start max-w-full px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
+            <span class="material-symbols-outlined text-sm shrink-0" aria-hidden="true">account_balance_wallet</span>
+            <span class="font-label font-bold text-[11px] sm:text-xs sm:hidden truncate">PIP 2026 • SMPN 2 Tumpang</span>
+            <span class="font-label font-bold text-xs hidden sm:inline">Tahun Anggaran 2026 • SMP Negeri 2 Tumpang</span>
           </div>
-          <h1 class="font-display font-bold text-2xl sm:text-4xl text-light-on-surface tracking-tight leading-tight">
+          <h1 class="font-display font-bold text-xl sm:text-4xl text-light-on-surface tracking-tight leading-snug break-words">
             Pelaporan Aktivasi &amp; Pencairan Dana PIP
           </h1>
           <p class="font-body text-sm sm:text-base text-light-on-surface-variant max-w-xl leading-relaxed">
@@ -175,7 +178,7 @@
           </div>
         </div>
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <img src="./hero-pip.webp" alt="Ilustrasi Siswa SMP Penerima PIP" class="w-full max-w-xs sm:max-w-sm rounded-xl shadow-md border-4 border-white object-cover" onerror="this.style.display='none'">
+          <img src="./hero-pip.jpg" alt="Ilustrasi Siswa SMP Penerima PIP" class="w-full max-w-xs sm:max-w-sm rounded-xl shadow-md border-4 border-white object-cover" onerror="this.style.display='none'">
         </div>
       </div>
     </section>
@@ -197,7 +200,7 @@
               Untuk siswa atau orang tua yang baru mengaktifkan rekening bank penyalur (BRI) dan belum melakukan penarikan dana.
             </p>
           </div>
-          <img src="./aktivasi-simpel.webp" alt="Ilustrasi Aktivasi Rekening SimPel" class="hidden sm:block w-24 h-24 rounded-xl bg-white/95 p-1 shadow-md object-cover shrink-0" onerror="this.style.display='none'">
+          <img src="./aktivasi-simpel.jpg" alt="Ilustrasi Aktivasi Rekening SimPel" class="hidden sm:block w-24 h-24 rounded-xl bg-white/95 p-1 shadow-md object-cover shrink-0" onerror="this.style.display='none'">
         </div>
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/15">
           <span class="font-body text-xs text-cyan-100 flex items-center gap-1.5">
@@ -226,7 +229,7 @@
               Untuk siswa yang telah menarik dana bantuan pendidikan sebesar Rp 750.000 atau Rp 375.000 melalui bank atau ATM.
             </p>
           </div>
-          <img src="./pencairan-pip.webp" alt="Ilustrasi Pencairan Dana PIP" class="hidden sm:block w-24 h-24 rounded-xl bg-white/95 p-1 shadow-md object-cover shrink-0" onerror="this.style.display='none'">
+          <img src="./pencairan-pip.jpg" alt="Ilustrasi Pencairan Dana PIP" class="hidden sm:block w-24 h-24 rounded-xl bg-white/95 p-1 shadow-md object-cover shrink-0" onerror="this.style.display='none'">
         </div>
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/15">
           <span class="font-body text-xs text-teal-100 flex items-center gap-1.5">
@@ -242,33 +245,33 @@
     </section>
 
     <!-- Ringkasan Status -->
-    <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-3 gap-3 sm:gap-6 items-stretch no-print">
-      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Total Masuk</span>
-          <span id="statTotal" class="font-headline font-semibold text-xl sm:text-3xl text-light-on-surface tabular-nums">0</span>
+    <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-3 gap-2 sm:gap-6 items-stretch no-print">
+      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Total Masuk</span>
+          <span id="statTotal" class="font-headline font-semibold text-lg sm:text-3xl text-light-on-surface tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary">
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">assignment</span>
         </span>
       </article>
 
-      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Terverifikasi</span>
-          <span id="statVerified" class="font-headline font-semibold text-xl sm:text-3xl text-success tabular-nums">0</span>
+      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Terverifikasi</span>
+          <span id="statVerified" class="font-headline font-semibold text-lg sm:text-3xl text-success tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-success-container text-on-success-container">
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-success-container text-on-success-container shrink-0">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span>
         </span>
       </article>
 
-      <article class="bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex items-center justify-between gap-2">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-label font-semibold text-xs text-light-on-surface-variant">Menunggu</span>
-          <span id="statPending" class="font-headline font-semibold text-xl sm:text-3xl text-accent tabular-nums">0</span>
+      <article class="bg-light-surface-container-lowest rounded-lg p-2.5 sm:p-5 shadow-sm flex items-center justify-between gap-2 min-w-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant truncate">Menunggu</span>
+          <span id="statPending" class="font-headline font-semibold text-lg sm:text-3xl text-accent tabular-nums">0</span>
         </div>
-        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-warning-container text-on-warning-container">
+        <span class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-warning-container text-on-warning-container shrink-0">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">hourglass_top</span>
         </span>
       </article>
@@ -359,7 +362,7 @@
 
       <!-- Pagination Controls -->
       <div id="rekapPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-light-outline-variant/30 no-print">
-        <span id="paginationInfo" class="text-xs text-light-on-surface-variant font-medium whitespace-nowrap"></span>
+        <span id="paginationInfo" class="text-xs text-light-on-surface-variant font-medium text-center sm:text-left sm:whitespace-nowrap"></span>
         <div class="flex flex-wrap items-center justify-center gap-1.5" id="paginationButtons"></div>
       </div>
     </section>
@@ -688,7 +691,7 @@
           <span class="material-symbols-outlined text-xl" aria-hidden="true">support_agent</span>
         </span>
         <div class="flex flex-col">
-          <span class="font-label font-bold text-xs text-accent uppercase tracking-wide">Kontak Pengelola PIP</span>
+          <span class="font-label font-bold text-xs text-accent uppercase tracking-wide">Contact Person Pengelola PIP</span>
           <span class="font-headline font-semibold text-base text-light-on-surface">Fitri Yulianto</span>
           <span class="font-body text-xs text-light-on-surface-variant">Hubungi untuk kendala aktivasi rekening atau pencairan dana PIP</span>
         </div>
@@ -1522,7 +1525,7 @@
             const parts = String(reader.result).split(',');
             resolve({
               name: file.name,
-              mimeType: file.type || 'image/webp',
+              mimeType: file.type || 'image/jpeg',
               base64: parts[1] || ''
             });
           };
