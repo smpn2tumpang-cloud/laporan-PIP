@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LaporPIP SMP — Portal &amp; Formulir Pelaporan PIP</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <script>
     globalThis.tailwind = globalThis.tailwind || {};
     globalThis.tailwind.config = {
@@ -68,8 +70,6 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="icon" type="image/png" href="icon_pip.png" />
-  <link rel="apple-touch-icon" href="icon_pip.png" />
   <style>
     .material-symbols-outlined {
       display: inline-block;
@@ -177,7 +177,42 @@
             Untuk siswa atau orang tua yang baru mengaktifkan rekening bank penyalur (BRI) dan belum melakukan penarikan dana.
           </p>
         </div>
-        <footer class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <!-- Export Resmi Modal (PDF / Word dengan Kop Surat) -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="bg-light-surface-container-lowest w-full sm:max-w-md rounded-t-xl sm:rounded-lg p-5 sm:p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant/30 pb-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label font-bold text-xs text-light-primary">Dokumen Resmi Berkop Sekolah</span>
+          <h3 id="exportModalTitle" class="font-headline font-semibold text-lg text-light-on-surface">Export Laporan PIP</h3>
+        </div>
+        <button type="button" id="btnCloseExportModal" aria-label="Tutup" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">
+        Mengekspor <strong id="exportCountLabel">0</strong> data laporan sesuai filter aktif (bukan tangkapan layar) lengkap dengan Kop Surat <strong>SMP Negeri 2 Tumpang</strong> dan kolom tanda tangan Kepala Sekolah.
+      </p>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label font-semibold text-xs text-light-on-surface">Bulan Laporan</span>
+        <input id="exportBulanInput" type="text" placeholder="Contoh: Desember 2026 (kosongkan untuk ........................)" class="w-full min-h-10 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button type="button" id="btnDownloadPdf" class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+          <span>Unduh PDF (.pdf)</span>
+        </button>
+        <button type="button" id="btnDownloadWord" class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">article</span>
+          <span>Unduh Word (.doc)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <span class="font-body text-xs text-cyan-100">Siapkan foto buku rekening</span>
           <button type="button" data-open-form="aktivasi" class="open-form-btn inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2 rounded-full bg-white text-cyan-800 font-label font-bold text-sm whitespace-nowrap hover:bg-cyan-50 transition-colors">
             <span>Laporkan Aktivasi</span>
@@ -264,9 +299,9 @@
             <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
             <span>Export Excel/CSV</span>
           </button>
-          <button type="button" id="btnPrintRekap" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs whitespace-nowrap transition-colors">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">print</span>
-            <span>Cetak Rekap</span>
+          <button type="button" id="btnExportResmi" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+            <span>Export PDF / Word</span>
           </button>
         </div>
       </div>
@@ -1118,10 +1153,247 @@
         showToast('Rekap berhasil diunduh (' + rows.length + ' baris).', 'success');
       });
 
-      // Print Rekap
-      document.getElementById('btnPrintRekap').addEventListener('click', () => {
-        document.getElementById('printTimestamp').textContent = 'Dicetak pada: ' + new Date().toLocaleString('id-ID');
-        window.print();
+      // Export Resmi (PDF via jsPDF + AutoTable & Word .doc — Bukan Tangkapan Layar)
+      const exportModal = document.getElementById('exportModal');
+      const exportBulanInput = document.getElementById('exportBulanInput');
+
+      document.getElementById('btnExportResmi').addEventListener('click', () => {
+        const rows = getFilteredReports();
+        if (!rows.length) {
+          showToast('Tidak ada data laporan untuk diekspor.', 'error');
+          return;
+        }
+        document.getElementById('exportCountLabel').textContent = rows.length;
+        exportModal.classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseExportModal').addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+      });
+
+      exportModal.addEventListener('click', (e) => {
+        if (e.target === exportModal) exportModal.classList.add('hidden');
+      });
+
+      function getBulanExportText() {
+        const v = (exportBulanInput.value || '').trim();
+        return v ? v : '........................';
+      }
+
+      document.getElementById('btnDownloadPdf').addEventListener('click', () => {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Library PDF sedang dimuat, coba sesaat lagi.', 'error');
+          return;
+        }
+        const rows = getFilteredReports();
+        if (!rows.length) return;
+
+        const bulanText = getBulanExportText();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const margin = 15;
+
+        // Kop Surat Resmi
+        doc.setFont('times', 'normal');
+        doc.setFontSize(11);
+        doc.text('PEMERINTAH KABUPATEN MALANG', pageWidth / 2, 14, { align: 'center' });
+        doc.setFont('times', 'bold');
+        doc.setFontSize(12);
+        doc.text('DINAS PENDIDIKAN', pageWidth / 2, 19.5, { align: 'center' });
+        doc.setFontSize(14);
+        doc.text('SMP NEGERI 2 TUMPANG', pageWidth / 2, 25.5, { align: 'center' });
+        doc.setFont('times', 'normal');
+        doc.setFontSize(10);
+        doc.text('Jl. Pulungdowo Kecamatan Tumpang Kabupaten Malang', pageWidth / 2, 30.5, { align: 'center' });
+        doc.text('Pos El: espero_tumpang@yahoo.co.id', pageWidth / 2, 35, { align: 'center' });
+
+        // Garis Pembatas Kop Surat
+        doc.setLineWidth(0.8);
+        doc.line(margin, 38, pageWidth - margin, 38);
+        doc.setLineWidth(0.3);
+        doc.line(margin, 39.2, pageWidth - margin, 39.2);
+
+        // Judul Laporan
+        doc.setFont('times', 'bold');
+        doc.setFontSize(11);
+        doc.text('LAPORAN AKTIVASI SIMPANAN PELAJAR (SimPel) /PENCAIRAN DANA PIP', pageWidth / 2, 46, { align: 'center' });
+        doc.setFont('times', 'normal');
+        doc.setFontSize(11);
+        doc.text('Bulan ' + bulanText, pageWidth / 2, 51.5, { align: 'center' });
+
+        let totalNominal = 0;
+        const bodyRows = rows.map((r, idx) => {
+          const cleanNum = Number(String(r.nominal || '').replace(/[^0-9]/g, '')) || 0;
+          totalNominal += cleanNum;
+          return [
+            String(idx + 1),
+            r.nama || '-',
+            r.kelas || '-',
+            r.tahap || '-',
+            r.nisn || '-',
+            r.rekening || '-',
+            r.jenis || '-',
+            r.tanggal || '-',
+            formatNominal(r.nominal),
+            r.status || '-'
+          ];
+        });
+
+        bodyRows.push([
+          { content: 'Total (' + rows.length + ' Laporan)', colSpan: 8, styles: { halign: 'right', fontStyle: 'bold' } },
+          { content: 'Rp ' + totalNominal.toLocaleString('id-ID'), styles: { halign: 'right', fontStyle: 'bold' } },
+          { content: '', styles: {} }
+        ]);
+
+        doc.autoTable({
+          startY: 56,
+          margin: { left: margin, right: margin },
+          head: [['No', 'Nama Siswa', 'Kelas', 'Tahap', 'NISN', 'No. Rekening', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status']],
+          body: bodyRows,
+          theme: 'grid',
+          styles: {
+            font: 'times',
+            fontSize: 9,
+            cellPadding: 2.2,
+            textColor: [20, 20, 20],
+            lineColor: [60, 60, 60],
+            lineWidth: 0.2
+          },
+          headStyles: {
+            fillColor: [240, 240, 240],
+            textColor: [0, 0, 0],
+            fontStyle: 'bold',
+            halign: 'center',
+            valign: 'middle'
+          },
+          columnStyles: {
+            0: { halign: 'center', cellWidth: 10 },
+            2: { halign: 'center', cellWidth: 15 },
+            3: { halign: 'center', cellWidth: 18 },
+            4: { halign: 'center', cellWidth: 24 },
+            5: { halign: 'center', cellWidth: 32 },
+            7: { halign: 'center', cellWidth: 23 },
+            8: { halign: 'right', cellWidth: 25 },
+            9: { halign: 'center', cellWidth: 28 }
+          }
+        });
+
+        // Bagian Bawah: Tanda Tangan Kepala Sekolah
+        let signY = doc.lastAutoTable.finalY + 12;
+        if (signY + 34 > pageHeight - 10) {
+          doc.addPage();
+          signY = 20;
+        }
+
+        const signX = pageWidth - margin - 65;
+        doc.setFont('times', 'normal');
+        doc.setFontSize(10.5);
+        doc.text('Kepala Sekolah', signX, signY);
+        doc.text('......................................', signX, signY + 24);
+        doc.text('NIP. ', signX, signY + 29.5);
+
+        const suffix = bulanText.replace(/[^a-zA-Z0-9]/g, '_') || 'Semua';
+        doc.save('Laporan_PIP_SMPN2_Tumpang_' + suffix + '.pdf');
+        exportModal.classList.add('hidden');
+        showToast('File PDF resmi berhasil diunduh.', 'success');
+      });
+
+      document.getElementById('btnDownloadWord').addEventListener('click', () => {
+        const rows = getFilteredReports();
+        if (!rows.length) return;
+
+        const bulanText = getBulanExportText();
+        let totalNominal = 0;
+
+        const rowsHtml = rows.map((r, idx) => {
+          const cleanNum = Number(String(r.nominal || '').replace(/[^0-9]/g, '')) || 0;
+          totalNominal += cleanNum;
+          return '<tr>' +
+            '<td style="text-align:center;">' + (idx + 1) + '</td>' +
+            '<td>' + escapeHtml(r.nama) + '</td>' +
+            '<td style="text-align:center;">' + escapeHtml(r.kelas || '-') + '</td>' +
+            '<td style="text-align:center;">' + escapeHtml(r.tahap || '-') + '</td>' +
+            '<td style="text-align:center;mso-number-format:\"\\@\";">' + escapeHtml(r.nisn) + '</td>' +
+            '<td style="text-align:center;mso-number-format:\"\\@\";">' + escapeHtml(r.rekening || '-') + '</td>' +
+            '<td>' + escapeHtml(r.jenis) + '</td>' +
+            '<td style="text-align:center;">' + escapeHtml(r.tanggal || '-') + '</td>' +
+            '<td style="text-align:right;">' + formatNominal(r.nominal) + '</td>' +
+            '<td style="text-align:center;">' + escapeHtml(r.status) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        const docHtml =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="utf-8"><title>Laporan PIP SMP Negeri 2 Tumpang</title>' +
+          '<style>' +
+            '@page { size: A4 landscape; margin: 1.5cm; }' +
+            'body { font-family: "Times New Roman", serif; font-size: 11pt; color: #000; }' +
+            '.kop { text-align: center; line-height: 1.25; }' +
+            '.kop-line { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 2px; margin: 8px 0 14px 0; }' +
+            '.judul { text-align: center; font-weight: bold; font-size: 11pt; margin-bottom: 2px; }' +
+            '.subjudul { text-align: center; font-size: 11pt; margin-bottom: 14px; }' +
+            'table.data { width: 100%; border-collapse: collapse; font-size: 10pt; }' +
+            'table.data th, table.data td { border: 1px solid #000; padding: 5px 6px; vertical-align: middle; }' +
+            'table.data th { background-color: #f0f0f0; text-align: center; font-weight: bold; }' +
+            'table.ttd { width: 100%; margin-top: 28px; border: none; }' +
+            'table.ttd td { border: none; padding: 0; font-size: 11pt; }' +
+          '</style></head><body>' +
+          '<div class="kop">' +
+            '<div style="font-size:12pt;">PEMERINTAH KABUPATEN MALANG</div>' +
+            '<div style="font-size:12pt;font-weight:bold;">DINAS PENDIDIKAN</div>' +
+            '<div style="font-size:14pt;font-weight:bold;">SMP NEGERI 2 TUMPANG</div>' +
+            '<div style="font-size:10pt;">Jl. Pulungdowo Kecamatan Tumpang Kabupaten Malang</div>' +
+            '<div style="font-size:10pt;">Pos El: espero_tumpang@yahoo.co.id</div>' +
+          '</div>' +
+          '<div class="kop-line"></div>' +
+          '<div class="judul">LAPORAN AKTIVASI SIMPANAN PELAJAR (SimPel) /PENCAIRAN DANA PIP</div>' +
+          '<div class="subjudul">Bulan ' + escapeHtml(bulanText) + '</div>' +
+          '<table class="data">' +
+            '<thead><tr>' +
+              '<th style="width:30px;">No</th>' +
+              '<th>Nama Siswa</th>' +
+              '<th>Kelas</th>' +
+              '<th>Tahap</th>' +
+              '<th>NISN</th>' +
+              '<th>No. Rekening</th>' +
+              '<th>Jenis Pelaporan</th>' +
+              '<th>Tanggal</th>' +
+              '<th>Nominal</th>' +
+              '<th>Status</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              rowsHtml +
+              '<tr>' +
+                '<td colspan="8" style="text-align:right;font-weight:bold;">Total (' + rows.length + ' Laporan)</td>' +
+                '<td style="text-align:right;font-weight:bold;">Rp ' + totalNominal.toLocaleString('id-ID') + '</td>' +
+                '<td></td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<table class="ttd"><tr>' +
+            '<td style="width:68%;"></td>' +
+            '<td style="width:32%;">' +
+              'Kepala Sekolah<br><br><br><br><br>' +
+              '......................................<br>' +
+              'NIP. ' +
+            '</td>' +
+          '</tr></table>' +
+          '</body></html>';
+
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const suffix = bulanText.replace(/[^a-zA-Z0-9]/g, '_') || 'Semua';
+        a.href = url;
+        a.download = 'Laporan_PIP_SMPN2_Tumpang_' + suffix + '.doc';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        exportModal.classList.add('hidden');
+        showToast('File Word (.doc) resmi berhasil diunduh.', 'success');
       });
 
       // Semi-Automatic Student Autocomplete
