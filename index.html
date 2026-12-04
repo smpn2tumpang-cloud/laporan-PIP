@@ -157,8 +157,8 @@
         <div class="lg:col-span-7 min-w-0 flex flex-col gap-3">
           <div class="inline-flex items-center gap-1.5 self-start max-w-full px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
             <span class="material-symbols-outlined text-sm shrink-0" aria-hidden="true">account_balance_wallet</span>
-            <span class="font-label font-bold text-[11px] sm:text-xs sm:hidden truncate">PIP 2026 • SMPN 2 Tumpang</span>
-            <span class="font-label font-bold text-xs hidden sm:inline">Program Indonesia Pintar • SMP Negeri 2 Tumpang</span>
+            <span class="font-label font-bold text-[11px] sm:text-xs sm:hidden truncate">PIP TA <span class="active-year-label">2026</span> • SMPN 2 Tumpang</span>
+            <span class="font-label font-bold text-xs hidden sm:inline">Program Indonesia Pintar • TA <span class="active-year-label">2026</span> • SMP Negeri 2 Tumpang</span>
           </div>
           <h1 class="font-display font-bold text-xl sm:text-4xl text-light-on-surface tracking-tight leading-snug break-words">
             Pelaporan Aktivasi &amp; Pencairan Dana PIP
@@ -489,6 +489,11 @@
           </div>
 
           <label class="flex flex-col gap-1.5">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Tahun Anggaran Aktif</span>
+            <input id="fTahunAnggaran" type="text" readonly value="2026" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container text-light-primary font-mono font-bold text-sm border border-light-outline-variant cursor-not-allowed">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
             <input id="fSkPenetapan" type="text" placeholder="Otomatis terisi sesuai SK siswa" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
           </label>
@@ -666,6 +671,28 @@
         </button>
       </div>
 
+      <!-- Pengaturan Tahun Anggaran Aktif -->
+      <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">calendar_month</span>
+            <h2 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahun Anggaran</h2>
+            <span id="adminActiveYearBadge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-mono font-bold text-xs">TA 2026</span>
+          </div>
+          <p class="font-body text-xs text-light-on-surface-variant">
+            Hanya data siswa dan laporan pada Tahun Anggaran yang diaktifkan yang akan ditampilkan di Beranda &amp; Rekap, Formulir Pelaporan, dan Verifikasi Admin.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select id="adminYearSelect" aria-label="Pilih Tahun Anggaran" class="min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm font-mono font-bold text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
+          <input id="adminCustomYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun lain (mis. 2029)" class="w-40 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <button type="button" id="btnSaveActiveYear" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+            <span>Aktifkan</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Admin Filter & Search -->
       <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm flex flex-col gap-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -809,22 +836,24 @@
 
       // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
       const FALLBACK_STUDENTS = [
-        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
-        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan' },
-        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
-        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
-        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812', skPenetapan: '1705/J5/LP.01.00/2026', pengusul: 'Kemendikdasmen' }
+        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
+        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan', tahunAnggaran: '2026' },
+        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
+        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
+        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812', skPenetapan: '1705/J5/LP.01.00/2026', pengusul: 'Kemendikdasmen', tahunAnggaran: '2026' }
       ];
 
       const FALLBACK_REPORTS = [
-        { id: 'PIP-20261128-001', waktuLapor: '28/11/2026 09:15', jenis: 'Pencairan Dana', nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', tanggal: '2026-11-28', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Sudah cair di BRI', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
-        { id: 'PIP-20261201-002', waktuLapor: '01/12/2026 10:20', jenis: 'Aktivasi Rekening', nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', tanggal: '2026-12-01', nominal: '-', linkRekening: '', linkPencairan: '', keterangan: 'Aktivasi buku SimPel baru', status: 'Menunggu Verifikasi', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan' },
-        { id: 'PIP-20261125-003', waktuLapor: '25/11/2026 14:05', jenis: 'Pencairan Dana', nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', tanggal: '2026-11-25', nominal: '375.000', linkRekening: '', linkPencairan: '', keterangan: 'Kelas 9 semester gasal', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' },
-        { id: 'PIP-20261122-004', waktuLapor: '22/11/2026 08:40', jenis: 'Pencairan Dana', nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', tanggal: '2026-11-22', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Foto struk kurang jelas', status: 'Perlu Perbaikan', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang' }
+        { id: 'PIP-20261128-001', waktuLapor: '28/11/2026 09:15', jenis: 'Pencairan Dana', nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', tanggal: '2026-11-28', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Sudah cair di BRI', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
+        { id: 'PIP-20261201-002', waktuLapor: '01/12/2026 10:20', jenis: 'Aktivasi Rekening', nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', tanggal: '2026-12-01', nominal: '-', linkRekening: '', linkPencairan: '', keterangan: 'Aktivasi buku SimPel baru', status: 'Menunggu Verifikasi', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan', tahunAnggaran: '2026' },
+        { id: 'PIP-20261125-003', waktuLapor: '25/11/2026 14:05', jenis: 'Pencairan Dana', nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', tanggal: '2026-11-25', nominal: '375.000', linkRekening: '', linkPencairan: '', keterangan: 'Kelas 9 semester gasal', status: 'Terverifikasi', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
+        { id: 'PIP-20261122-004', waktuLapor: '22/11/2026 08:40', jenis: 'Pencairan Dana', nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', tanggal: '2026-11-22', nominal: '750.000', linkRekening: '', linkPencairan: '', keterangan: 'Foto struk kurang jelas', status: 'Perlu Perbaikan', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' }
       ];
 
       let state = {
         view: 'rekap',
+        activeYear: '2026',
+        availableYears: ['2024', '2025', '2026', '2027', '2028'],
         jenis: 'pencairan',
         students: [...FALLBACK_STUDENTS],
         reports: [...FALLBACK_REPORTS],
@@ -999,7 +1028,13 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
           if (json.status === 'ok') {
-            if (Array.isArray(json.students) && json.students.length > 0) {
+            if (json.activeYear) {
+              state.activeYear = String(json.activeYear).trim();
+            }
+            if (Array.isArray(json.availableYears) && json.availableYears.length > 0) {
+              state.availableYears = json.availableYears;
+            }
+            if (Array.isArray(json.students)) {
               state.students = json.students;
             }
             if (Array.isArray(json.reports)) {
@@ -1016,15 +1051,45 @@
           syncDot.className = 'w-2 h-2 rounded-full bg-warning';
           syncText.textContent = 'Mode Pratinjau';
         }
+        syncActiveYearUI();
         populateKelasDropdown();
         renderReports();
+        if (state.adminUnlocked) {
+          renderAdminList();
+        }
+      }
+
+      function syncActiveYearUI() {
+        document.querySelectorAll('.active-year-label').forEach(el => {
+          el.textContent = state.activeYear;
+        });
+        const fTahun = document.getElementById('fTahunAnggaran');
+        if (fTahun) fTahun.value = state.activeYear;
+
+        const badge = document.getElementById('adminActiveYearBadge');
+        if (badge) badge.textContent = 'TA ' + state.activeYear;
+
+        const sel = document.getElementById('adminYearSelect');
+        if (sel) {
+          const years = Array.from(new Set([...state.availableYears, state.activeYear])).sort();
+          sel.innerHTML = years.map(y => '<option value="' + escapeHtml(y) + '">TA ' + escapeHtml(y) + '</option>').join('');
+          sel.value = state.activeYear;
+        }
+      }
+
+      function getReportsForActiveYear() {
+        return state.reports.filter(r => String(r.tahunAnggaran || state.activeYear).trim() === state.activeYear);
+      }
+
+      function getStudentsForActiveYear() {
+        return state.students.filter(s => String(s.tahunAnggaran || state.activeYear).trim() === state.activeYear);
       }
 
       function populateKelasDropdown() {
         const kelasSet = new Set();
         const tahapSet = new Set();
-        state.reports.forEach(r => { if (r.kelas) kelasSet.add(r.kelas); if (r.tahap) tahapSet.add(r.tahap); });
-        state.students.forEach(s => { if (s.kelas) kelasSet.add(s.kelas); if (s.tahap) tahapSet.add(s.tahap); });
+        getReportsForActiveYear().forEach(r => { if (r.kelas) kelasSet.add(r.kelas); if (r.tahap) tahapSet.add(r.tahap); });
+        getStudentsForActiveYear().forEach(s => { if (s.kelas) kelasSet.add(s.kelas); if (s.tahap) tahapSet.add(s.tahap); });
 
         const sortedKelas = Array.from(kelasSet).sort();
         const prevKelas = state.filterKelas;
@@ -1053,7 +1118,7 @@
 
       function getFilteredReports() {
         const q = state.searchQuery.trim().toLowerCase();
-        return state.reports.filter(r => {
+        return getReportsForActiveYear().filter(r => {
           const matchStatus = state.filterStatus === 'Semua' || r.status === state.filterStatus;
           const matchKelas = state.filterKelas === 'Semua' || r.kelas === state.filterKelas;
           const matchTahap = state.filterTahap === 'Semua' || r.tahap === state.filterTahap;
@@ -1064,12 +1129,13 @@
       }
 
       function renderReports() {
-        // Stats from all reports (termasuk jumlah siswa Aktivasi & Pencairan)
-        const total = state.reports.length;
-        const aktivasiCount = state.reports.filter(r => String(r.jenis || '').toLowerCase().includes('aktivasi')).length;
-        const pencairanCount = state.reports.filter(r => String(r.jenis || '').toLowerCase().includes('pencairan')).length;
-        const verified = state.reports.filter(r => r.status === 'Terverifikasi').length;
-        const pending = state.reports.filter(r => r.status !== 'Terverifikasi').length;
+        // Stats dari laporan pada Tahun Anggaran aktif
+        const yearReports = getReportsForActiveYear();
+        const total = yearReports.length;
+        const aktivasiCount = yearReports.filter(r => String(r.jenis || '').toLowerCase().includes('aktivasi')).length;
+        const pencairanCount = yearReports.filter(r => String(r.jenis || '').toLowerCase().includes('pencairan')).length;
+        const verified = yearReports.filter(r => r.status === 'Terverifikasi').length;
+        const pending = yearReports.filter(r => r.status !== 'Terverifikasi').length;
         document.getElementById('statTotal').textContent = total;
         document.getElementById('statAktivasi').textContent = aktivasiCount;
         document.getElementById('statPencairan').textContent = pencairanCount;
@@ -1220,11 +1286,11 @@
           showToast('Tidak ada data untuk diekspor.', 'error');
           return;
         }
-        const headers = ['No', 'ID Laporan', 'Waktu Lapor', 'Nama Siswa', 'Kelas', 'Tahap', 'Nomor SK Penetapan', 'Nama Pengusul', 'NISN', 'Jenis Kelamin', 'NIK', 'Nama Orang Tua', 'No HP', 'Nomor Rekening', 'No Virtual Account', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status', 'Link Buku Rekening', 'Link Bukti Pencairan', 'Keterangan'];
+        const headers = ['No', 'ID Laporan', 'Waktu Lapor', 'Tahun Anggaran', 'Nama Siswa', 'Kelas', 'Tahap', 'Nomor SK Penetapan', 'Nama Pengusul', 'NISN', 'Jenis Kelamin', 'NIK', 'Nama Orang Tua', 'No HP', 'Nomor Rekening', 'No Virtual Account', 'Jenis Pelaporan', 'Tanggal', 'Nominal', 'Status', 'Link Buku Rekening', 'Link Bukti Pencairan', 'Keterangan'];
         const csvLines = [headers.join(',')];
         rows.forEach((r, idx) => {
           const vals = [
-            idx + 1, r.id, r.waktuLapor, r.nama, r.kelas, r.tahap, "'" + (r.skPenetapan || ''), r.pengusul || '', "'" + r.nisn, r.jk, "'" + r.nik,
+            idx + 1, r.id, r.waktuLapor, r.tahunAnggaran || state.activeYear, r.nama, r.kelas, r.tahap, "'" + (r.skPenetapan || ''), r.pengusul || '', "'" + r.nisn, r.jk, "'" + r.nik,
             r.ortu, "'" + r.hp, "'" + r.rekening, "'" + r.va, r.jenis, r.tanggal,
             r.nominal, r.status, r.linkRekening, r.linkPencairan, r.keterangan
           ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"');
@@ -1488,7 +1554,7 @@
       // Semi-Automatic Student Autocomplete
       function renderStudentDropdown(query) {
         const q = (query || '').trim().toLowerCase();
-        const matches = state.students.filter(s => {
+        const matches = getStudentsForActiveYear().filter(s => {
           const text = (s.nama + ' ' + s.kelas + ' ' + s.nisn).toLowerCase();
           return !q || text.includes(q);
         }).slice(0, 20);
@@ -1631,6 +1697,7 @@
           const payload = {
             action: 'submitReport',
             jenis: state.jenis,
+            tahunAnggaran: state.activeYear,
             nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
             nominal: state.jenis === 'aktivasi' ? '-' : (nominal || '-'),
             keterangan,
@@ -1657,6 +1724,7 @@
               id: 'PIP-LOCAL-' + Date.now(),
               waktuLapor: new Date().toLocaleString('id-ID'),
               jenis: state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana',
+              tahunAnggaran: state.activeYear,
               nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
               nominal: payload.nominal,
               linkRekening: '',
@@ -1676,6 +1744,7 @@
           banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
           document.getElementById('pipForm').reset();
           btnClearStudent.click();
+          syncActiveYearUI();
           document.getElementById('labelFileRekening').textContent = 'Pilih Foto Buku Rekening';
           document.getElementById('labelFilePencairan').textContent = 'Pilih Foto Bukti Pencairan';
           showToast('Laporan berhasil dikirim!', 'success');
@@ -1738,6 +1807,54 @@
         }
       });
 
+      document.getElementById('btnSaveActiveYear').addEventListener('click', async () => {
+        const customVal = document.getElementById('adminCustomYearInput').value.trim();
+        const selectedVal = document.getElementById('adminYearSelect').value;
+        const targetYear = customVal || selectedVal;
+
+        if (!/^\d{4}$/.test(targetYear)) {
+          showToast('Tahun Anggaran harus berupa 4 digit angka (contoh: 2026).', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveActiveYear');
+        btn.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'setActiveYear',
+                pin: state.adminPin,
+                tahunAnggaran: targetYear
+              })
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal menyimpan Tahun Anggaran.');
+            state.activeYear = json.activeYear || targetYear;
+            if (Array.isArray(json.availableYears)) state.availableYears = json.availableYears;
+            await loadDataFromServer();
+          } else {
+            state.activeYear = targetYear;
+            if (!state.availableYears.includes(targetYear)) state.availableYears.push(targetYear);
+            syncActiveYearUI();
+            populateKelasDropdown();
+            renderReports();
+            renderAdminList();
+          }
+          document.getElementById('adminCustomYearInput').value = '';
+          state.adminSelectedIds.clear();
+          state.currentPage = 1;
+          state.adminPage = 1;
+          showToast('Tahun Anggaran aktif diubah menjadi TA ' + state.activeYear + '.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal mengubah Tahun Anggaran.', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
       document.getElementById('btnAdminLogout').addEventListener('click', () => {
         state.adminUnlocked = false;
         state.adminPin = '';
@@ -1770,7 +1887,7 @@
 
       function getAdminFilteredItems() {
         const q = state.adminSearchQuery.trim().toLowerCase();
-        return state.reports.filter(r => {
+        return getReportsForActiveYear().filter(r => {
           const matchStatus = state.adminFilterStatus === 'Semua' || r.status === state.adminFilterStatus;
           const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + (r.tahap || '') + ' ' + (r.skPenetapan || '') + ' ' + (r.pengusul || '')).toLowerCase();
           return matchStatus && (!q || hay.includes(q));
