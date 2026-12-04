@@ -583,35 +583,11 @@
       <section class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
         <header class="flex flex-col gap-1 border-b border-light-outline-variant/30 pb-3.5">
           <h2 class="font-headline font-semibold text-lg text-light-on-surface">3. Unggah Foto &amp; Keterangan</h2>
-          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Berkas disimpan otomatis ke Google Drive sekolah (JPG, PNG, atau PDF, maks. 5 MB).</p>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Foto dari kamera HP/galeri otomatis dikompresi hingga &lt; 700 KB sebelum disimpan ke Google Drive (PDF maks. 5 MB).</p>
         </header>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <label class="flex flex-col gap-2 cursor-pointer">
-            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Buku Rekening</span>
-            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
-              </span>
-              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Foto Buku Rekening</span>
-              <span class="font-body text-xs text-light-on-surface-variant">Halaman identitas &amp; nomor rekening SimPel</span>
-              <input id="fFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
-            </div>
-          </label>
-
-          <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer">
-            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
-            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-container text-on-accent-container">
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
-              </span>
-              <span id="labelFilePencairan" class="font-label font-semibold text-xs text-light-primary">Foto Bukti Pencairan</span>
-              <span class="font-body text-xs text-light-on-surface-variant">Struk ATM, slip penarikan, atau mutasi buku</span>
-              <input id="fFilePencairan" type="file" accept="image/*,.pdf" class="sr-only">
-            </div>
-          </label>
-
-          <!-- Preview Contoh Gambar Dokumen (Klik untuk Perbesar) -->
+          <!-- Preview Contoh Gambar Dokumen (Di Atas Kotak Upload, Klik untuk Perbesar) -->
           <div class="md:col-span-2 rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/50 p-3.5 sm:p-4 flex flex-col gap-3">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-base text-light-primary" aria-hidden="true">photo_library</span>
@@ -625,7 +601,7 @@
                     <span class="material-symbols-outlined text-sm" aria-hidden="true">zoom_in</span>
                   </span>
                 </div>
-                <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant group-hover:text-light-primary leading-tight">Contoh Buku Tabungan</span>
+                <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant group-hover:text-light-primary leading-tight">Contoh Buku Rekening Tabungan</span>
               </button>
 
               <button type="button" data-preview-src="./Struk.webp" data-preview-title="Contoh Slip/Struk Penarikan" class="example-preview-btn group flex flex-col items-center gap-1.5 text-center focus:outline-none">
@@ -649,6 +625,30 @@
               </button>
             </div>
           </div>
+
+          <label class="flex flex-col gap-2 cursor-pointer">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Buku Rekening</span>
+            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+              </span>
+              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Foto Buku Rekening Tabungan</span>
+              <span class="font-body text-xs text-light-on-surface-variant">Halaman identitas &amp; nomor rekening SimPel</span>
+              <input id="fFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
+            </div>
+          </label>
+
+          <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
+            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-container text-on-accent-container">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
+              </span>
+              <span id="labelFilePencairan" class="font-label font-semibold text-xs text-light-primary">Foto Bukti Pencairan</span>
+              <span class="font-body text-xs text-light-on-surface-variant">Struk ATM, slip penarikan, atau mutasi buku</span>
+              <input id="fFilePencairan" type="file" accept="image/*,.pdf" class="sr-only">
+            </div>
+          </label>
 
           <label class="flex flex-col gap-1.5 md:col-span-2">
             <span class="font-label font-semibold text-xs text-light-on-surface">Keterangan</span>
@@ -1672,44 +1672,146 @@
         autofillHint.className = 'text-xs text-light-on-surface-variant';
       });
 
-      // File Input Previews
-      function bindFilePreview(inputId, labelId, defaultLabel) {
-        const input = document.getElementById(inputId);
-        const label = document.getElementById(labelId);
-        input.addEventListener('change', () => {
-          const f = input.files && input.files[0];
-          if (!f) {
-            label.textContent = defaultLabel;
-            return;
-          }
-          if (f.size > 5 * 1024 * 1024) {
-            showToast('Ukuran berkas maksimal 5 MB.', 'error');
-            input.value = '';
-            label.textContent = defaultLabel;
-            return;
-          }
-          label.textContent = 'Terpilih: ' + f.name;
-        });
-      }
-      bindFilePreview('fFileRekening', 'labelFileRekening', 'Pilih Foto Buku Rekening');
-      bindFilePreview('fFilePencairan', 'labelFilePencairan', 'Pilih Foto Bukti Pencairan');
+      // File Input Previews + Kompresi Otomatis Foto (< 700 KB)
+      const MAX_IMAGE_BYTES = 700 * 1024;
+      const preparedFiles = {};
 
-      function fileToBase64Obj(fileInput) {
+      function readRawAsBase64Obj(file) {
         return new Promise((resolve, reject) => {
-          const file = fileInput.files && fileInput.files[0];
-          if (!file) return resolve(null);
           const reader = new FileReader();
           reader.onload = () => {
             const parts = String(reader.result).split(',');
             resolve({
               name: file.name,
-              mimeType: file.type || 'image/jpeg',
+              mimeType: file.type || 'application/octet-stream',
               base64: parts[1] || ''
             });
           };
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
+      }
+
+      function compressImageUnderLimit(file, maxBytes) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const steps = [
+                [1600, 0.85],
+                [1600, 0.72],
+                [1400, 0.62],
+                [1200, 0.52],
+                [1024, 0.45],
+                [800, 0.38],
+                [640, 0.32]
+              ];
+
+              let finalBase64 = '';
+              for (let i = 0; i < steps.length; i++) {
+                const maxDim = steps[i][0];
+                const quality = steps[i][1];
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                  } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                  }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                finalBase64 = dataUrl.split(',')[1] || '';
+                const approxBytes = Math.ceil((finalBase64.length * 3) / 4);
+                if (approxBytes < maxBytes) break;
+              }
+
+              const cleanName = (file.name || 'foto.jpg').replace(/\.[^.]+$/, '') + '.jpg';
+              resolve({
+                name: cleanName,
+                mimeType: 'image/jpeg',
+                base64: finalBase64
+              });
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function bindFilePreview(inputId, labelId, defaultLabel) {
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        input.addEventListener('change', async () => {
+          const f = input.files && input.files[0];
+          if (!f) {
+            delete preparedFiles[inputId];
+            label.textContent = defaultLabel;
+            return;
+          }
+
+          const isImage = f.type && f.type.startsWith('image/');
+          if (!isImage && f.size > 5 * 1024 * 1024) {
+            showToast('Ukuran berkas PDF maksimal 5 MB.', 'error');
+            input.value = '';
+            delete preparedFiles[inputId];
+            label.textContent = defaultLabel;
+            return;
+          }
+          if (isImage && f.size > 25 * 1024 * 1024) {
+            showToast('Ukuran foto mentah maksimal 25 MB.', 'error');
+            input.value = '';
+            delete preparedFiles[inputId];
+            label.textContent = defaultLabel;
+            return;
+          }
+
+          if (isImage && f.size > MAX_IMAGE_BYTES) {
+            label.textContent = 'Mengompres foto...';
+            try {
+              const compressed = await compressImageUnderLimit(f, MAX_IMAGE_BYTES);
+              preparedFiles[inputId] = compressed;
+              const kb = Math.round((compressed.base64.length * 3) / 4 / 1024);
+              label.textContent = 'Siap: ' + compressed.name + ' (' + kb + ' KB)';
+            } catch (err) {
+              const raw = await readRawAsBase64Obj(f);
+              preparedFiles[inputId] = raw;
+              label.textContent = 'Terpilih: ' + f.name;
+            }
+          } else {
+            const raw = await readRawAsBase64Obj(f);
+            preparedFiles[inputId] = raw;
+            const kb = Math.max(1, Math.round(f.size / 1024));
+            label.textContent = 'Siap: ' + f.name + ' (' + kb + ' KB)';
+          }
+        });
+      }
+      bindFilePreview('fFileRekening', 'labelFileRekening', 'Foto Buku Rekening');
+      bindFilePreview('fFilePencairan', 'labelFilePencairan', 'Foto Bukti Pencairan');
+
+      async function fileToBase64Obj(fileInput) {
+        if (!fileInput) return null;
+        if (preparedFiles[fileInput.id]) {
+          return preparedFiles[fileInput.id];
+        }
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return null;
+        if (file.type && file.type.startsWith('image/') && file.size > MAX_IMAGE_BYTES) {
+          return await compressImageUnderLimit(file, MAX_IMAGE_BYTES);
+        }
+        return await readRawAsBase64Obj(file);
       }
 
       // Form Submit
@@ -1800,8 +1902,10 @@
           document.getElementById('pipForm').reset();
           btnClearStudent.click();
           syncActiveYearUI();
-          document.getElementById('labelFileRekening').textContent = 'Pilih Foto Buku Rekening';
-          document.getElementById('labelFilePencairan').textContent = 'Pilih Foto Bukti Pencairan';
+          delete preparedFiles['fFileRekening'];
+          delete preparedFiles['fFilePencairan'];
+          document.getElementById('labelFileRekening').textContent = 'Foto Buku Rekening';
+          document.getElementById('labelFilePencairan').textContent = 'Foto Bukti Pencairan';
           showToast('Laporan berhasil dikirim!', 'success');
         } finally {
           btnSubmit.disabled = false;
