@@ -364,7 +364,8 @@
               <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Jenis &amp; Tanggal</th>
               <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Nominal</th>
               <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap no-print">Berkas</th>
-              <th scope="col" class="py-3 px-3 rounded-r-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Status</th>
+              <th scope="col" class="py-3 px-3 text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Status</th>
+              <th scope="col" class="py-3 px-3 rounded-r-md text-xs font-label font-semibold text-light-on-surface-variant whitespace-nowrap">Keterangan</th>
             </tr>
           </thead>
           <tbody id="reportTableBody" class="divide-y divide-light-outline-variant/30"></tbody>
@@ -412,6 +413,29 @@
       <button type="button" data-nav="rekap" class="nav-trigger shrink-0 inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-success text-on-success font-label font-bold text-xs">
         <span>Lihat Rekap</span>
         <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Error Banner (Gagal Kirim) -->
+    <div id="submitErrorBanner" class="hidden rounded-lg p-5 bg-light-error-container text-light-on-error-container flex items-start gap-3" role="alert">
+      <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">error</span>
+      <div class="flex flex-col gap-0.5">
+        <span class="font-headline font-semibold text-base">Gagal Mengirim Laporan PIP</span>
+        <span class="font-body text-sm" id="errorDetailText">Terjadi kesalahan saat menghubungi server. Silakan periksa koneksi internet dan coba lagi.</span>
+      </div>
+    </div>
+
+    <!-- Edit Mode Banner (Perbaikan Laporan) -->
+    <div id="editModeBanner" class="hidden rounded-lg p-4 sm:p-5 bg-warning-container text-on-warning-container border border-warning/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="status">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">edit_note</span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-headline font-semibold text-sm sm:text-base">Mode Perbaikan Laporan (<span id="editReportIdLabel" class="font-mono"></span>)</span>
+          <span class="font-body text-xs sm:text-sm" id="editAdminNoteText">Silakan perbaiki data atau foto yang diminta, lalu kirim ulang.</span>
+        </div>
+      </div>
+      <button type="button" id="btnCancelEdit" class="shrink-0 self-start sm:self-center inline-flex items-center justify-center gap-1.5 min-h-9 px-4 py-1.5 rounded-full bg-white text-on-warning-container border border-warning/40 font-label font-bold text-xs hover:bg-amber-50">
+        <span>Batal Edit</span>
       </button>
     </div>
 
@@ -601,7 +625,7 @@
                     <span class="material-symbols-outlined text-sm" aria-hidden="true">zoom_in</span>
                   </span>
                 </div>
-                <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant group-hover:text-light-primary leading-tight">Contoh Buku Rekening Tabungan</span>
+                <span class="font-label font-semibold text-[11px] sm:text-xs text-light-on-surface-variant group-hover:text-light-primary leading-tight">Contoh Buku Tabungan</span>
               </button>
 
               <button type="button" data-preview-src="./Struk.webp" data-preview-title="Contoh Slip/Struk Penarikan" class="example-preview-btn group flex flex-col items-center gap-1.5 text-center focus:outline-none">
@@ -632,7 +656,7 @@
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
                 <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
               </span>
-              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Foto Buku Rekening Tabungan</span>
+              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Foto Buku Rekening</span>
               <span class="font-body text-xs text-light-on-surface-variant">Halaman identitas &amp; nomor rekening SimPel</span>
               <input id="fFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
             </div>
@@ -925,7 +949,8 @@
         pageSize: 10,
         adminPage: 1,
         adminPageSize: 10,
-        adminSelectedIds: new Set()
+        adminSelectedIds: new Set(),
+        editingReportId: null
       };
 
       // DOM Elements
@@ -1021,12 +1046,45 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function cancelEditMode() {
+        state.editingReportId = null;
+        document.getElementById('editModeBanner').classList.add('hidden');
+        document.getElementById('submitText').textContent = 'Kirim Laporan PIP';
+      }
+
+      document.getElementById('btnCancelEdit').addEventListener('click', () => {
+        cancelEditMode();
+        document.getElementById('pipForm').reset();
+        btnClearStudent.click();
+        syncActiveYearUI();
+        delete preparedFiles['fFileRekening'];
+        delete preparedFiles['fFilePencairan'];
+        document.getElementById('labelFileRekening').textContent = 'Foto Buku Rekening';
+        document.getElementById('labelFilePencairan').textContent = 'Foto Bukti Pencairan';
+        switchView('rekap');
+      });
+
       document.querySelectorAll('.nav-trigger').forEach(btn => {
-        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          if (target === 'lapor' && state.editingReportId) {
+            cancelEditMode();
+            document.getElementById('pipForm').reset();
+            syncActiveYearUI();
+          }
+          document.getElementById('submitSuccessBanner').classList.add('hidden');
+          document.getElementById('submitErrorBanner').classList.add('hidden');
+          switchView(target);
+        });
       });
 
       document.querySelectorAll('.open-form-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          cancelEditMode();
+          document.getElementById('pipForm').reset();
+          syncActiveYearUI();
+          document.getElementById('submitSuccessBanner').classList.add('hidden');
+          document.getElementById('submitErrorBanner').classList.add('hidden');
           setJenis(btn.getAttribute('data-open-form'));
           switchView('lapor');
         });
@@ -1211,12 +1269,28 @@
         const pagContainer = document.getElementById('rekapPagination');
         pagContainer.classList.toggle('hidden', totalItems === 0);
 
+        function getDisplayKeterangan(r) {
+          const st = (r.status || '').trim();
+          if (st === 'Terverifikasi') return 'Laporan Diterima';
+          if (st === 'Perlu Perbaikan') return r.keterangan ? r.keterangan : 'Perlu perbaikan data/berkas';
+          return r.keterangan || '—';
+        }
+
         // Desktop Table
         reportTableBody.innerHTML = rows.map(r => {
           const links = [];
           if (r.linkRekening) links.push('<a href="' + escapeHtml(r.linkRekening) + '" target="_blank" rel="noopener" class="text-xs font-semibold text-light-primary hover:underline">Buku</a>');
           if (r.linkPencairan) links.push('<a href="' + escapeHtml(r.linkPencairan) + '" target="_blank" rel="noopener" class="text-xs font-semibold text-accent hover:underline">Bukti</a>');
           const berkasHtml = links.length ? links.join(' • ') : '<span class="text-xs text-light-outline">—</span>';
+
+          const st = (r.status || '').trim();
+          const ketText = getDisplayKeterangan(r);
+          const ketClass = st === 'Terverifikasi'
+            ? 'text-success font-semibold'
+            : (st === 'Perlu Perbaikan' ? 'text-light-error font-semibold' : 'text-light-on-surface-variant');
+          const editBtnHtml = st === 'Perlu Perbaikan'
+            ? '<button type="button" data-edit-id="' + escapeHtml(r.id) + '" class="edit-report-btn mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label font-bold text-[11px] whitespace-nowrap no-print"><span class="material-symbols-outlined text-xs">edit</span><span>Edit Laporan</span></button>'
+            : '';
 
           return '<tr class="hover:bg-light-surface-container-low/60 transition-colors">' +
             '<td class="py-3.5 px-3 whitespace-nowrap"><div class="flex flex-col"><span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span><span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span></div></td>' +
@@ -1226,15 +1300,25 @@
             '<td class="py-3.5 px-3 whitespace-nowrap"><div class="flex flex-col items-start gap-1">' + jenisBadgeHtml(r.jenis) + '<span class="text-xs text-light-on-surface-variant tabular-nums">' + escapeHtml(r.tanggal || '—') + '</span></div></td>' +
             '<td class="py-3.5 px-3 whitespace-nowrap font-mono text-sm text-light-on-surface tabular-nums">' + formatNominal(r.nominal) + '</td>' +
             '<td class="py-3.5 px-3 whitespace-nowrap no-print">' + berkasHtml + '</td>' +
-            '<td class="py-3.5 px-3 whitespace-nowrap">' + statusBadgeHtml(r.status) + '</td>' +
+            '<td class="py-3.5 px-3 whitespace-nowrap"><div class="flex flex-col items-start">' + statusBadgeHtml(r.status) + editBtnHtml + '</div></td>' +
+            '<td class="py-3.5 px-3 max-w-[220px]"><span class="text-xs ' + ketClass + ' break-words">' + escapeHtml(ketText) + '</span></td>' +
           '</tr>';
         }).join('');
 
         // Mobile Cards
         mobileReportList.innerHTML = rows.map(r => {
+          const st = (r.status || '').trim();
+          const ketText = getDisplayKeterangan(r);
+          const ketClass = st === 'Terverifikasi'
+            ? 'text-success font-semibold'
+            : (st === 'Perlu Perbaikan' ? 'text-light-error font-semibold' : 'text-light-on-surface-variant');
+          const editBtnMobile = st === 'Perlu Perbaikan'
+            ? '<button type="button" data-edit-id="' + escapeHtml(r.id) + '" class="edit-report-btn inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs whitespace-nowrap no-print"><span class="material-symbols-outlined text-xs">edit</span><span>Edit</span></button>'
+            : '';
+
           return '<article class="bg-light-surface-container-low rounded-lg p-4 flex flex-col gap-2.5">' +
             '<div class="flex items-start justify-between gap-2">' +
-              '<div class="flex flex-col">' +
+              '<div class="flex flex-col min-w-0">' +
                 '<div class="flex flex-wrap items-center gap-1.5">' +
                   '<span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</span>' +
                   (r.kelas ? '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-bold text-[11px]">' + escapeHtml(r.kelas) + '</span>' : '') +
@@ -1248,8 +1332,16 @@
               '<div class="flex flex-wrap items-center gap-1.5">' + jenisBadgeHtml(r.jenis) + '<span class="text-light-on-surface-variant">' + escapeHtml(r.tanggal || '—') + '</span></div>' +
               '<span class="font-mono font-semibold text-sm text-light-on-surface tabular-nums shrink-0">' + formatNominal(r.nominal) + '</span>' +
             '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-1.5 border-t border-light-outline-variant/20 text-xs">' +
+              '<span class="' + ketClass + ' break-words">Ket: ' + escapeHtml(ketText) + '</span>' +
+              editBtnMobile +
+            '</div>' +
           '</article>';
         }).join('');
+
+        document.querySelectorAll('.edit-report-btn').forEach(btn => {
+          btn.addEventListener('click', () => openEditReport(btn.getAttribute('data-edit-id')));
+        });
 
         // Render Smart Ellipsis Pagination Controls
         if (totalItems > 0) {
@@ -1814,9 +1906,60 @@
         return await readRawAsBase64Obj(file);
       }
 
-      // Form Submit
+      function openEditReport(id) {
+        const r = state.reports.find(item => item.id === id);
+        if (!r) return;
+
+        state.editingReportId = r.id;
+        document.getElementById('submitSuccessBanner').classList.add('hidden');
+        document.getElementById('submitErrorBanner').classList.add('hidden');
+
+        const isAktivasi = String(r.jenis || '').toLowerCase().includes('aktivasi');
+        setJenis(isAktivasi ? 'aktivasi' : 'pencairan');
+
+        document.getElementById('fNama').value = r.nama || '';
+        document.getElementById('fKelas').value = r.kelas || '';
+        document.getElementById('fTahap').value = r.tahap || '';
+        document.getElementById('fTahunAnggaran').value = r.tahunAnggaran || state.activeYear;
+        document.getElementById('fSkPenetapan').value = r.skPenetapan || '';
+        document.getElementById('fPengusul').value = r.pengusul || '';
+        document.getElementById('fNisn').value = r.nisn || '';
+        document.getElementById('fJk').value = r.jk || '';
+        document.getElementById('fNik').value = r.nik || '';
+        document.getElementById('fOrtu').value = r.ortu || '';
+        document.getElementById('fHp').value = r.hp || '';
+        document.getElementById('fRekening').value = r.rekening || '';
+        document.getElementById('fVa').value = r.va || '';
+        document.getElementById('fTanggal').value = r.tanggal || '';
+        document.getElementById('fNominal').value = (r.nominal && r.nominal !== '-') ? r.nominal : '';
+        document.getElementById('fKeterangan').value = '';
+
+        delete preparedFiles['fFileRekening'];
+        delete preparedFiles['fFilePencairan'];
+        document.getElementById('fFileRekening').value = '';
+        document.getElementById('fFilePencairan').value = '';
+        document.getElementById('labelFileRekening').textContent = r.linkRekening
+          ? 'Berkas lama tersimpan (pilih jika ingin ganti)'
+          : 'Foto Buku Rekening';
+        document.getElementById('labelFilePencairan').textContent = r.linkPencairan
+          ? 'Berkas lama tersimpan (pilih jika ingin ganti)'
+          : 'Foto Bukti Pencairan';
+
+        document.getElementById('editReportIdLabel').textContent = r.id;
+        document.getElementById('editAdminNoteText').textContent = r.keterangan
+          ? 'Catatan Admin: "' + r.keterangan + '" — Silakan perbaiki data/foto lalu simpan.'
+          : 'Silakan perbaiki data atau foto yang diminta, lalu kirim ulang.';
+        document.getElementById('editModeBanner').classList.remove('hidden');
+        document.getElementById('submitText').textContent = 'Simpan Perubahan & Kirim Ulang';
+
+        switchView('lapor');
+      }
+
+      // Form Submit (Baru & Edit Perbaikan + Informasi Berhasil / Gagal)
       document.getElementById('pipForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        document.getElementById('submitSuccessBanner').classList.add('hidden');
+        document.getElementById('submitErrorBanner').classList.add('hidden');
         const nama = document.getElementById('fNama').value.trim();
         const kelas = document.getElementById('fKelas').value.trim();
         const tahap = document.getElementById('fTahap').value.trim();
@@ -1851,8 +1994,10 @@
             ? await fileToBase64Obj(document.getElementById('fFilePencairan'))
             : null;
 
+          const isEdit = Boolean(state.editingReportId);
           const payload = {
-            action: 'submitReport',
+            action: isEdit ? 'editReport' : 'submitReport',
+            id: isEdit ? state.editingReportId : undefined,
             jenis: state.jenis,
             tahunAnggaran: state.activeYear,
             nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
@@ -1863,42 +2008,73 @@
           };
 
           let savedReport = null;
+          let serverOk = false;
+          let errorMsg = '';
+
           try {
             const res = await fetch(GAS_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
             });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             const json = await res.json();
             if (json.status === 'ok') {
               savedReport = json.report;
+              serverOk = true;
             } else {
-              throw new Error(json.message || 'Gagal menyimpan');
+              throw new Error(json.message || 'Server menolak penyimpanan data.');
             }
           } catch (netErr) {
-            // Fallback lokal saat pratinjau offline
-            savedReport = {
-              id: 'PIP-LOCAL-' + Date.now(),
-              waktuLapor: new Date().toLocaleString('id-ID'),
-              jenis: state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana',
-              tahunAnggaran: state.activeYear,
-              nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
-              nominal: payload.nominal,
-              linkRekening: '',
-              linkPencairan: '',
-              keterangan,
-              status: 'Menunggu Verifikasi'
-            };
-            showToast('Disimpan di pratinjau lokal (server belum terjangkau dari pratinjau).', 'info');
+            if (state.isLive) {
+              errorMsg = netErr.message || 'Gagal menghubungi server Google Apps Script.';
+            } else {
+              // Mode pratinjau offline
+              savedReport = {
+                id: isEdit ? state.editingReportId : ('PIP-LOCAL-' + Date.now()),
+                waktuLapor: new Date().toLocaleString('id-ID'),
+                jenis: state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana',
+                tahunAnggaran: state.activeYear,
+                nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
+                nominal: payload.nominal,
+                linkRekening: '',
+                linkPencairan: '',
+                keterangan,
+                status: 'Menunggu Verifikasi'
+              };
+            }
           }
 
-          state.reports.unshift(savedReport);
+          if (errorMsg) {
+            const errBanner = document.getElementById('submitErrorBanner');
+            document.getElementById('errorDetailText').textContent = 'Laporan gagal dikirim: ' + errorMsg + '. Data Anda masih utuh di formulir, silakan coba kirim ulang.';
+            errBanner.classList.remove('hidden');
+            errBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Gagal mengirim laporan: ' + errorMsg, 'error');
+            return;
+          }
+
+          if (isEdit) {
+            const idx = state.reports.findIndex(item => item.id === state.editingReportId);
+            if (idx !== -1) state.reports[idx] = savedReport;
+            else state.reports.unshift(savedReport);
+          } else {
+            state.reports.unshift(savedReport);
+          }
+
           populateKelasDropdown();
           renderReports();
 
           const banner = document.getElementById('submitSuccessBanner');
+          document.getElementById('successDetailText').textContent = serverOk
+            ? (isEdit
+                ? 'Perbaikan laporan (' + savedReport.id + ') berhasil dikirim ulang dan menunggu verifikasi sekolah.'
+                : 'Laporan (' + savedReport.id + ') berhasil dikirim dan tersimpan di Google Spreadsheet & Drive.')
+            : 'Mode Pratinjau Offline: Laporan disimpan sementara di browser (bukan ke server).';
           banner.classList.remove('hidden');
           banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          cancelEditMode();
           document.getElementById('pipForm').reset();
           btnClearStudent.click();
           syncActiveYearUI();
@@ -1906,11 +2082,11 @@
           delete preparedFiles['fFilePencairan'];
           document.getElementById('labelFileRekening').textContent = 'Foto Buku Rekening';
           document.getElementById('labelFilePencairan').textContent = 'Foto Bukti Pencairan';
-          showToast('Laporan berhasil dikirim!', 'success');
+          showToast(serverOk ? (isEdit ? 'Perbaikan laporan berhasil dikirim!' : 'Laporan berhasil dikirim!') : 'Tersimpan di pratinjau lokal.', serverOk ? 'success' : 'info');
         } finally {
           btnSubmit.disabled = false;
           submitIcon.textContent = 'send';
-          submitText.textContent = 'Kirim Laporan PIP';
+          submitText.textContent = state.editingReportId ? 'Simpan Perubahan & Kirim Ulang' : 'Kirim Laporan PIP';
         }
       });
 
@@ -2138,8 +2314,8 @@
               statusBadgeHtml(r.status) +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2">' + berkasRow + '</div>' +
-            '<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/30">' +
-              '<input type="text" data-note-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.keterangan || '') + '" placeholder="Catatan / keterangan verifikasi..." class="admin-note-input flex-1 min-h-10 px-3.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">' +
+            '<div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pt-3 border-t border-light-outline-variant/30">' +
+              '<label class="flex flex-col gap-1 flex-1"><span class="font-label font-semibold text-[11px] text-light-on-surface-variant">Keterangan Verifikasi (Otomatis "Laporan Diterima" jika Terverifikasi)</span><input type="text" data-note-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.keterangan || '') + '" placeholder="Tulis keterangan jika Perlu Perbaikan (mis. Foto struk buram)..." class="admin-note-input w-full min-h-10 px-3.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none"></label>' +
               '<div class="flex flex-wrap items-center gap-2">' +
                 '<button type="button" data-verify-id="' + escapeHtml(r.id) + '" data-new-status="Terverifikasi" class="admin-action-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-success text-on-success font-label font-bold text-xs hover:opacity-90"><span class="material-symbols-outlined text-sm">check_circle</span><span>Verifikasi</span></button>' +
                 '<button type="button" data-verify-id="' + escapeHtml(r.id) + '" data-new-status="Perlu Perbaikan" class="admin-action-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs hover:opacity-90"><span class="material-symbols-outlined text-sm">edit_note</span><span>Perlu Perbaikan</span></button>' +
@@ -2253,7 +2429,11 @@
           state.reports.forEach(r => {
             if (idSet.has(r.id)) {
               r.status = newStatus;
-              if (catatan) r.keterangan = catatan;
+              if (newStatus === 'Terverifikasi' && !catatan) {
+                r.keterangan = 'Laporan Diterima';
+              } else if (catatan) {
+                r.keterangan = catatan;
+              }
             }
           });
           state.adminSelectedIds.clear();
@@ -2297,7 +2477,11 @@
           const target = state.reports.find(r => r.id === id);
           if (target) {
             target.status = newStatus;
-            if (catatan) target.keterangan = catatan;
+            if (newStatus === 'Terverifikasi' && !catatan) {
+              target.keterangan = 'Laporan Diterima';
+            } else if (catatan) {
+              target.keterangan = catatan;
+            }
           }
           renderReports();
           renderAdminList();
