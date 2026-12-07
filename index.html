@@ -940,11 +940,11 @@
 
       // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
       const FALLBACK_STUDENTS = [
-        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
-        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan', tahunAnggaran: '2026' },
-        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
-        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026' },
-        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812', skPenetapan: '1705/J5/LP.01.00/2026', pengusul: 'Kemendikdasmen', tahunAnggaran: '2026' }
+        { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026', jenis: 'Pencairan Dana' },
+        { nama: 'Rafi Ahmad Pratama', kelas: '7B', tahap: 'Tahap 2', nisn: '0103948127', jk: 'L', nik: '3507121203100002', ortu: 'Budi Santoso', hp: '081345678901', rekening: '112901051902508', va: '881092010394812', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Pemangku Kepentingan', tahunAnggaran: '2026', jenis: 'Aktivasi Rekening' },
+        { nama: 'Siti Aisyah Rahmawati', kelas: '9C', tahap: 'Tahap 1', nisn: '0087129405', jk: 'P', nik: '3507125501080003', ortu: 'Ahmad Fauzi', hp: '085234567892', rekening: '112901039811501', va: '881092008712940', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026', jenis: 'Pencairan Dana' },
+        { nama: 'Bima Sakti Nugroho', kelas: '8B', tahap: 'Tahap 2', nisn: '0098213490', jk: 'L', nik: '3507122209090004', ortu: 'Agus Nugroho', hp: '082134567893', rekening: '112901044120506', va: '881092009821349', skPenetapan: '1582/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026', jenis: 'Pencairan Dana' },
+        { nama: 'Dewi Lestari Kusuma', kelas: '7A', tahap: 'Tahap 3', nisn: '0105678123', jk: 'P', nik: '3507126105100005', ortu: 'Slamet Riyadi', hp: '085734567894', rekening: '112901062341502', va: '881092010567812', skPenetapan: '1705/J5/LP.01.00/2026', pengusul: 'Kemendikdasmen', tahunAnggaran: '2026', jenis: 'Aktivasi Rekening' }
       ];
 
       const FALLBACK_REPORTS = [
@@ -977,7 +977,8 @@
         adminPage: 1,
         adminPageSize: 10,
         adminSelectedIds: new Set(),
-        editingReportId: null
+        editingReportId: null,
+        selectedStudentJenis: null
       };
 
       // DOM Elements
@@ -1148,6 +1149,17 @@
         labelTanggal.innerHTML = (isP ? 'Tanggal Pencairan Dana' : 'Tanggal Aktivasi Rekening') + ' <span class="text-light-error">*</span>';
         nominalGroup.classList.toggle('hidden', !isP);
         uploadPencairanGroup.classList.toggle('hidden', !isP);
+
+        if (state.selectedStudentJenis && !matchesSelectedJenis(state.selectedStudentJenis, jenis)) {
+          btnClearStudent.click();
+          showToast('Pilihan siswa direset karena kategori berubah ke ' + (isP ? 'Pencairan Dana' : 'Aktivasi Rekening') + '.', 'info');
+        } else if (!state.selectedStudentJenis && autofillHint) {
+          autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + (isP ? 'Pencairan Dana' : 'Aktivasi Rekening') + '. Pilih nama untuk mengisi otomatis data siswa.';
+          autofillHint.className = 'text-xs text-light-on-surface-variant';
+        }
+        if (!studentDropdown.classList.contains('hidden')) {
+          renderStudentDropdown(studentSearchInput.value);
+        }
       }
 
       btnJenisPencairan.addEventListener('click', () => setJenis('pencairan'));
@@ -1854,16 +1866,27 @@
         showToast('File Word (.doc) resmi berhasil diunduh.', 'success');
       });
 
-      // Semi-Automatic Student Autocomplete
+      // Semi-Automatic Student Autocomplete (difilter sesuai Jenis Pelaporan yang dipilih)
+      function matchesSelectedJenis(studentJenis, targetJenis) {
+        const sJenis = String(studentJenis || '').trim().toLowerCase();
+        if (!sJenis) return true; // Jika kolom Jenis Pelaporan di sheet masih kosong, tetap tampil
+        if (targetJenis === 'pencairan') {
+          return sJenis.includes('pencairan') || sJenis.includes('pemberian');
+        }
+        return sJenis.includes('aktivasi') || sJenis.includes('nominasi');
+      }
+
       function renderStudentDropdown(query) {
         const q = (query || '').trim().toLowerCase();
+        const activeJenisLabel = state.jenis === 'pencairan' ? 'Pencairan Dana' : 'Aktivasi Rekening';
         const matches = getStudentsForActiveYear().filter(s => {
+          if (!matchesSelectedJenis(s.jenis, state.jenis)) return false;
           const text = (s.nama + ' ' + s.kelas + ' ' + s.nisn).toLowerCase();
           return !q || text.includes(q);
         }).slice(0, 20);
 
         if (!matches.length) {
-          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa tidak ditemukan di database. Silakan isi manual di bawah.</div>';
+          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau isi manual di bawah.</div>';
         } else {
           studentDropdown.innerHTML = matches.map((s, idx) =>
             '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
@@ -1883,6 +1906,7 @@
       }
 
       function selectStudent(s) {
+        state.selectedStudentJenis = s.jenis || '';
         studentSearchInput.value = s.nama + ' (' + s.kelas + ')';
         studentDropdown.classList.add('hidden');
         btnClearStudent.classList.remove('hidden');
@@ -1911,6 +1935,7 @@
       });
 
       btnClearStudent.addEventListener('click', () => {
+        state.selectedStudentJenis = null;
         studentSearchInput.value = '';
         btnClearStudent.classList.add('hidden');
         ['fNama', 'fKelas', 'fTahap', 'fSkPenetapan', 'fPengusul', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
@@ -1919,7 +1944,8 @@
         if (isActiveTahapFiltered() && state.activeTahapList.length === 1) {
           document.getElementById('fTahap').value = state.activeTahapList[0];
         }
-        autofillHint.textContent = 'Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, SK Penetapan, Pengusul, NIK, Rekening, dan VA.';
+        const activeJenisLabel = state.jenis === 'pencairan' ? 'Pencairan Dana' : 'Aktivasi Rekening';
+        autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + activeJenisLabel + '. Pilih nama untuk mengisi otomatis data siswa.';
         autofillHint.className = 'text-xs text-light-on-surface-variant';
       });
 
