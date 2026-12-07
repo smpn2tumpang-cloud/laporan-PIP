@@ -767,7 +767,7 @@
                 <span id="adminActiveTahapBadge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 font-mono font-bold text-xs">Semua Tahap</span>
               </div>
               <p class="font-body text-xs text-light-on-surface-variant">
-                Centang satu atau beberapa Tahap untuk ditampilkan, atau pilih <strong>Semua Tahap</strong> agar seluruh tahap pada tahun aktif ditampilkan.
+                Pilihan Tahap diambil otomatis dari sheet <strong>Database_Siswa</strong>. Centang satu atau beberapa Tahap untuk ditampilkan, atau pilih <strong>Semua Tahap</strong>.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1225,10 +1225,20 @@
 
         const isAll = !isActiveTahapFiltered();
         const activeLower = new Set(state.activeTahapList.map(t => String(t).trim().toLowerCase()));
+        const fallbackFromStudents = !state.isLive
+          ? state.students
+              .filter(s => String(s.tahunAnggaran || state.activeYear).trim() === state.activeYear)
+              .map(s => String(s.tahap || '').trim())
+              .filter(Boolean)
+          : [];
+        const baseTahap = (Array.isArray(state.availableTahap) && state.availableTahap.length > 0 && state.isLive)
+          ? state.availableTahap
+          : (fallbackFromStudents.length > 0 ? fallbackFromStudents : state.availableTahap);
         const tahapOpts = Array.from(new Set([
-          ...state.availableTahap,
+          ...baseTahap,
           ...(isActiveTahapFiltered() ? state.activeTahapList : [])
-        ])).filter(t => t && t.toLowerCase() !== 'semua').sort();
+        ])).filter(t => t && t.toLowerCase() !== 'semua')
+          .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
 
         const buildPill = (val, label, checked, isAllPill) => {
           const activeClasses = isAllPill
