@@ -157,8 +157,8 @@
         <div class="lg:col-span-7 min-w-0 flex flex-col gap-3">
           <div class="inline-flex items-center gap-1.5 self-start max-w-full px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
             <span class="material-symbols-outlined text-sm shrink-0" aria-hidden="true">account_balance_wallet</span>
-            <span class="font-label font-bold text-[11px] sm:text-xs sm:hidden truncate">PIP TA <span class="active-year-label">2026</span> • SMPN 2 Tumpang</span>
-            <span class="font-label font-bold text-xs hidden sm:inline">Program Indonesia Pintar • TA <span class="active-year-label">2026</span> • SMP Negeri 2 Tumpang</span>
+            <span class="font-label font-bold text-[11px] sm:text-xs sm:hidden truncate">PIP TA <span class="active-year-label">2026</span><span class="active-tahap-badge"></span> • SMPN 2 Tumpang</span>
+            <span class="font-label font-bold text-xs hidden sm:inline">Program Indonesia Pintar • TA <span class="active-year-label">2026</span><span class="active-tahap-badge"></span> • SMP Negeri 2 Tumpang</span>
           </div>
           <h1 class="font-display font-bold text-xl sm:text-4xl text-light-on-surface tracking-tight leading-snug break-words">
             Pelaporan Aktivasi &amp; Pencairan Dana PIP
@@ -735,25 +735,50 @@
         </button>
       </div>
 
-      <!-- Pengaturan Tahun Anggaran Aktif -->
-      <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">calendar_month</span>
-            <h2 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahun Anggaran</h2>
-            <span id="adminActiveYearBadge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-mono font-bold text-xs">TA 2026</span>
+      <!-- Pengaturan Tahun Anggaran & Tahap Aktif -->
+      <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">calendar_month</span>
+              <h2 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahun Anggaran</h2>
+              <span id="adminActiveYearBadge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-mono font-bold text-xs">TA 2026</span>
+            </div>
+            <p class="font-body text-xs text-light-on-surface-variant">
+              Hanya data siswa dan laporan pada Tahun Anggaran &amp; Tahap yang diaktifkan yang akan ditampilkan di Beranda &amp; Rekap, Formulir Pelaporan, dan Verifikasi Admin.
+            </p>
           </div>
-          <p class="font-body text-xs text-light-on-surface-variant">
-            Hanya data siswa dan laporan pada Tahun Anggaran yang diaktifkan yang akan ditampilkan di Beranda &amp; Rekap, Formulir Pelaporan, dan Verifikasi Admin.
-          </p>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="adminYearSelect" aria-label="Pilih Tahun Anggaran" class="min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm font-mono font-bold text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
+            <input id="adminCustomYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun lain (mis. 2029)" class="w-40 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <button type="button" id="btnSaveActiveYear" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+              <span>Aktifkan Tahun</span>
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <select id="adminYearSelect" aria-label="Pilih Tahun Anggaran" class="min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm font-mono font-bold text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
-          <input id="adminCustomYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun lain (mis. 2029)" class="w-40 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-          <button type="button" id="btnSaveActiveYear" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
-            <span>Aktifkan</span>
-          </button>
+
+        <div class="pt-4 border-t border-light-outline-variant/25 flex flex-col gap-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-teal-700" aria-hidden="true">layers</span>
+                <h3 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahap Aktif</h3>
+                <span id="adminActiveTahapBadge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 font-mono font-bold text-xs">Semua Tahap</span>
+              </div>
+              <p class="font-body text-xs text-light-on-surface-variant">
+                Centang satu atau beberapa Tahap untuk ditampilkan, atau pilih <strong>Semua Tahap</strong> agar seluruh tahap pada tahun aktif ditampilkan.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <input id="adminCustomTahapInput" type="text" maxlength="30" placeholder="Tambah tahap (mis. Tahap 5)" class="w-48 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-body text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+              <button type="button" id="btnSaveActiveTahap" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 font-label font-bold text-xs whitespace-nowrap transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span>Aktifkan Tahap</span>
+              </button>
+            </div>
+          </div>
+          <div id="adminTahapCheckboxes" role="group" aria-label="Pilihan Tahap Aktif" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </div>
 
@@ -932,7 +957,9 @@
       let state = {
         view: 'rekap',
         activeYear: '2026',
-        availableYears: ['2026', '2027', '2028'],
+        availableYears: ['2025', '2026', '2027', '2028'],
+        activeTahapList: ['Semua'],
+        availableTahap: ['Tahap 1', 'Tahap 2', 'Tahap 3', 'Tahap 4'],
         jenis: 'pencairan',
         students: [...FALLBACK_STUDENTS],
         reports: [...FALLBACK_REPORTS],
@@ -1147,6 +1174,15 @@
             if (Array.isArray(json.availableYears) && json.availableYears.length > 0) {
               state.availableYears = json.availableYears;
             }
+            if (Array.isArray(json.activeTahapList) && json.activeTahapList.length > 0) {
+              state.activeTahapList = json.activeTahapList.map(t => String(t).trim()).filter(Boolean);
+            } else if (json.activeTahap) {
+              const parsed = String(json.activeTahap).split(',').map(t => t.trim()).filter(Boolean);
+              state.activeTahapList = parsed.length > 0 ? parsed : ['Semua'];
+            }
+            if (Array.isArray(json.availableTahap) && json.availableTahap.length > 0) {
+              state.availableTahap = json.availableTahap;
+            }
             if (Array.isArray(json.students)) {
               state.students = json.students;
             }
@@ -1172,12 +1208,97 @@
         }
       }
 
+      function isActiveTahapFiltered() {
+        return Array.isArray(state.activeTahapList) &&
+          state.activeTahapList.length > 0 &&
+          !state.activeTahapList.some(t => String(t).trim().toLowerCase() === 'semua');
+      }
+
+      function getActiveTahapLabel() {
+        if (!isActiveTahapFiltered()) return 'Semua Tahap';
+        return state.activeTahapList.join(', ');
+      }
+
+      function renderAdminTahapCheckboxes() {
+        const container = document.getElementById('adminTahapCheckboxes');
+        if (!container) return;
+
+        const isAll = !isActiveTahapFiltered();
+        const activeLower = new Set(state.activeTahapList.map(t => String(t).trim().toLowerCase()));
+        const tahapOpts = Array.from(new Set([
+          ...state.availableTahap,
+          ...(isActiveTahapFiltered() ? state.activeTahapList : [])
+        ])).filter(t => t && t.toLowerCase() !== 'semua').sort();
+
+        const buildPill = (val, label, checked, isAllPill) => {
+          const activeClasses = isAllPill
+            ? 'bg-teal-700 text-white border-teal-700'
+            : 'bg-teal-50 text-teal-900 border-teal-600 ring-1 ring-teal-600/30';
+          const idleClasses = 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container';
+          return '<label class="inline-flex items-center gap-2 min-h-9 px-3.5 py-1.5 rounded-full border text-xs font-label font-semibold cursor-pointer select-none transition-all ' +
+            (checked ? activeClasses : idleClasses) + '">' +
+            '<input type="checkbox" class="admin-tahap-cb accent-teal-700 w-3.5 h-3.5 rounded" value="' + escapeHtml(val) + '"' + (checked ? ' checked' : '') + '>' +
+            '<span>' + escapeHtml(label) + '</span>' +
+            '</label>';
+        };
+
+        let htmlStr = buildPill('Semua', 'Semua Tahap', isAll, true);
+        tahapOpts.forEach(t => {
+          const checked = !isAll && activeLower.has(t.toLowerCase());
+          htmlStr += buildPill(t, t, checked, false);
+        });
+        container.innerHTML = htmlStr;
+
+        const checkboxes = Array.from(container.querySelectorAll('.admin-tahap-cb'));
+        const updatePillStyles = () => {
+          checkboxes.forEach(cb => {
+            const lbl = cb.closest('label');
+            const isAllCb = cb.value === 'Semua';
+            lbl.className = 'inline-flex items-center gap-2 min-h-9 px-3.5 py-1.5 rounded-full border text-xs font-label font-semibold cursor-pointer select-none transition-all ' +
+              (cb.checked
+                ? (isAllCb ? 'bg-teal-700 text-white border-teal-700' : 'bg-teal-50 text-teal-900 border-teal-600 ring-1 ring-teal-600/30')
+                : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container');
+          });
+        };
+
+        checkboxes.forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.value === 'Semua') {
+              if (cb.checked) {
+                checkboxes.forEach(other => {
+                  if (other !== cb) other.checked = false;
+                });
+              }
+            } else {
+              const allCb = checkboxes.find(x => x.value === 'Semua');
+              if (cb.checked && allCb) {
+                allCb.checked = false;
+              }
+              const anySpecificChecked = checkboxes.some(x => x.value !== 'Semua' && x.checked);
+              if (!anySpecificChecked && allCb) {
+                allCb.checked = true;
+              }
+            }
+            updatePillStyles();
+          });
+        });
+      }
+
       function syncActiveYearUI() {
         document.querySelectorAll('.active-year-label').forEach(el => {
           el.textContent = state.activeYear;
         });
+        document.querySelectorAll('.active-tahap-badge').forEach(el => {
+          el.textContent = isActiveTahapFiltered() ? (' • ' + state.activeTahapList.join(', ')) : '';
+        });
+
         const fTahun = document.getElementById('fTahunAnggaran');
         if (fTahun) fTahun.value = state.activeYear;
+
+        const fTahap = document.getElementById('fTahap');
+        if (fTahap && !state.editingReportId && !fTahap.value.trim() && isActiveTahapFiltered() && state.activeTahapList.length === 1) {
+          fTahap.value = state.activeTahapList[0];
+        }
 
         const badge = document.getElementById('adminActiveYearBadge');
         if (badge) badge.textContent = 'TA ' + state.activeYear;
@@ -1188,14 +1309,39 @@
           sel.innerHTML = years.map(y => '<option value="' + escapeHtml(y) + '">TA ' + escapeHtml(y) + '</option>').join('');
           sel.value = state.activeYear;
         }
+
+        const tahapBadge = document.getElementById('adminActiveTahapBadge');
+        if (tahapBadge) {
+          tahapBadge.textContent = getActiveTahapLabel();
+        }
+
+        renderAdminTahapCheckboxes();
       }
 
       function getReportsForActiveYear() {
-        return state.reports.filter(r => String(r.tahunAnggaran || state.activeYear).trim() === state.activeYear);
+        const filterTahap = isActiveTahapFiltered();
+        const activeSet = new Set(state.activeTahapList.map(t => String(t).trim().toLowerCase()));
+        return state.reports.filter(r => {
+          const matchYear = String(r.tahunAnggaran || state.activeYear).trim() === state.activeYear;
+          if (!matchYear) return false;
+          if (filterTahap) {
+            return activeSet.has(String(r.tahap || '').trim().toLowerCase());
+          }
+          return true;
+        });
       }
 
       function getStudentsForActiveYear() {
-        return state.students.filter(s => String(s.tahunAnggaran || state.activeYear).trim() === state.activeYear);
+        const filterTahap = isActiveTahapFiltered();
+        const activeSet = new Set(state.activeTahapList.map(t => String(t).trim().toLowerCase()));
+        return state.students.filter(s => {
+          const matchYear = String(s.tahunAnggaran || state.activeYear).trim() === state.activeYear;
+          if (!matchYear) return false;
+          if (filterTahap) {
+            return activeSet.has(String(s.tahap || '').trim().toLowerCase());
+          }
+          return true;
+        });
       }
 
       function populateKelasDropdown() {
@@ -1760,6 +1906,9 @@
         ['fNama', 'fKelas', 'fTahap', 'fSkPenetapan', 'fPengusul', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
           document.getElementById(id).value = '';
         });
+        if (isActiveTahapFiltered() && state.activeTahapList.length === 1) {
+          document.getElementById('fTahap').value = state.activeTahapList[0];
+        }
         autofillHint.textContent = 'Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, SK Penetapan, Pengusul, NIK, Rekening, dan VA.';
         autofillHint.className = 'text-xs text-light-on-surface-variant';
       });
@@ -2185,6 +2334,65 @@
           showToast('Tahun Anggaran aktif diubah menjadi TA ' + state.activeYear + '.', 'success');
         } catch (err) {
           showToast(err.message || 'Gagal mengubah Tahun Anggaran.', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnSaveActiveTahap').addEventListener('click', async () => {
+        const customVal = document.getElementById('adminCustomTahapInput').value.trim();
+        const checkedVals = Array.from(document.querySelectorAll('#adminTahapCheckboxes .admin-tahap-cb:checked'))
+          .map(cb => cb.value.trim())
+          .filter(Boolean);
+
+        let targetList = checkedVals.filter(v => v.toLowerCase() !== 'semua');
+        if (customVal) {
+          if (!targetList.some(v => v.toLowerCase() === customVal.toLowerCase())) {
+            targetList.push(customVal);
+          }
+        }
+        if (targetList.length === 0) {
+          targetList = ['Semua'];
+        }
+
+        const btn = document.getElementById('btnSaveActiveTahap');
+        btn.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'setActiveTahap',
+                pin: state.adminPin,
+                tahapList: targetList,
+                tahap: targetList.join(',')
+              })
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal menyimpan Tahap aktif.');
+            state.activeTahapList = Array.isArray(json.activeTahapList) ? json.activeTahapList : targetList;
+            if (Array.isArray(json.availableTahap)) state.availableTahap = json.availableTahap;
+            await loadDataFromServer();
+          } else {
+            state.activeTahapList = targetList;
+            targetList.forEach(t => {
+              if (t.toLowerCase() !== 'semua' && !state.availableTahap.includes(t)) {
+                state.availableTahap.push(t);
+              }
+            });
+            syncActiveYearUI();
+            populateKelasDropdown();
+            renderReports();
+            renderAdminList();
+          }
+          document.getElementById('adminCustomTahapInput').value = '';
+          state.adminSelectedIds.clear();
+          state.currentPage = 1;
+          state.adminPage = 1;
+          showToast('Tahap aktif diubah menjadi: ' + getActiveTahapLabel() + '.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal mengubah Tahap aktif.', 'error');
         } finally {
           btn.disabled = false;
         }
