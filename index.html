@@ -124,9 +124,10 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-accent animate-pulse" id="syncDot"></span>
-          <span id="syncText">Menghubungkan...</span>
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-accent-container text-on-accent-container text-[11px] sm:text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-sm animate-spin" id="syncIcon" aria-hidden="true">sync</span>
+          <span class="w-2 h-2 rounded-full bg-accent hidden" id="syncDot"></span>
+          <span id="syncText" class="truncate max-w-[115px] sm:max-w-none">Sinkronisasi...</span>
         </span>
         <button type="button" data-nav="lapor" class="nav-trigger inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-9 sm:min-h-11 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 hover:bg-light-primary-container transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">add_circle</span>
@@ -136,6 +137,17 @@
       </div>
     </div>
   </header>
+
+  <!-- Global Sync Progress Banner -->
+  <div id="syncStatusBanner" class="hidden bg-accent-container/90 border-b border-accent/25 text-on-accent-container px-4 py-2.5 no-print" role="status" aria-live="polite">
+    <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2.5 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-lg animate-spin shrink-0" aria-hidden="true">sync</span>
+        <span class="font-semibold">Sedang menyinkronkan data dengan database Spreadsheet...</span>
+      </div>
+      <span class="hidden sm:inline text-xs opacity-85">Mohon tunggu sebentar, data terbaru sedang dimuat.</span>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed top-20 right-4 z-50 hidden max-w-sm rounded-lg px-4 py-3 shadow-lg border border-light-outline-variant/40 bg-light-surface-container-lowest flex items-center gap-3" role="alert">
@@ -297,26 +309,23 @@
       </article>
     </section>
 
-    <!-- Fitur Download Surat Keterangan Aktivasi Rekening SimPel -->
-    <section aria-label="Unduh Surat Keterangan Aktivasi Rekening" class="bg-gradient-to-r from-cyan-50 via-sky-50 to-indigo-50 border border-cyan-200/80 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+    <!-- Fitur Download Surat Keterangan Aktivasi Rekening SimPel (Multi-File) -->
+    <section aria-label="Unduh Surat Keterangan Aktivasi Rekening" class="bg-gradient-to-r from-cyan-50 via-sky-50 to-indigo-50 border border-cyan-200/80 rounded-xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 no-print">
       <div class="flex items-start sm:items-center gap-3.5 min-w-0">
         <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-700 text-white shadow-sm shrink-0">
           <span class="material-symbols-outlined text-2xl" aria-hidden="true">cloud_download</span>
         </span>
         <div class="flex flex-col gap-0.5 min-w-0">
-          <span class="font-label font-bold text-[14px] uppercase tracking-wider text-cyan-800">Dokumen Pendukung Aktivasi</span>
+          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-cyan-800">Dokumen Pendukung Aktivasi</span>
           <h2 class="font-headline font-semibold text-sm sm:text-base text-light-on-surface leading-snug">
             Download Surat Keterangan Aktivasi Rekening Tabungan SimPel
           </h2>
           <p class="font-body text-xs text-light-on-surface-variant">
-            Khusus untuk siswa yang akan mengurus Aktivasi ke BRI
+            Khusus untuk siswa yang baru Aktivasi — pilih file yang sesuai di bawah ini:
           </p>
         </div>
       </div>
-      <a id="btnDownloadSuketAktivasi" href="./Surat-Keterangan-Aktivasi-SimPel.pdf" download class="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white font-label font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm transition-colors shrink-0">
-        <span class="material-symbols-outlined text-lg" aria-hidden="true">download_for_offline</span>
-        <span>Download Surat</span>
-      </a>
+      <div id="aktivasiDownloadList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- Tabel & Kartu Riwayat Laporan -->
@@ -332,9 +341,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="btnRefreshData" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label font-semibold text-xs whitespace-nowrap transition-colors">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
-            <span>Muat Ulang</span>
+          <button type="button" id="btnRefreshData" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label font-semibold text-xs whitespace-nowrap transition-colors disabled:opacity-60">
+            <span id="refreshIcon" class="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
+            <span id="refreshText">Muat Ulang</span>
           </button>
           <button type="button" id="btnExportCsv" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-success-container text-on-success-container hover:opacity-90 font-label font-bold text-xs whitespace-nowrap transition-opacity">
             <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
@@ -960,6 +969,25 @@
       // URL Web App Google Apps Script
       const GAS_URL = 'https://script.google.com/macros/s/AKfycbwAjTYrGm5sn_vSf-to97vH3rSWg3nbqtxkhewAAxmgQX8mz9nPP_iKcLCijEzBdWN0/exec';
 
+      // Daftar File Download Surat Keterangan Aktivasi Rekening SimPel (dapat ditambah/ubah sesuai kebutuhan)
+      const SURAT_AKTIVASI_FILES = [
+        {
+          title: 'Surat Keterangan Aktivasi SimPel (File 1)',
+          desc: 'Format PDF • Khusus Aktivasi Rekening',
+          url: './Surat-Keterangan-Aktivasi-1.pdf'
+        },
+        {
+          title: 'Surat Keterangan Aktivasi SimPel (File 2)',
+          desc: 'Format PDF • Khusus Aktivasi Rekening',
+          url: './Surat-Keterangan-Aktivasi-2.pdf'
+        },
+        {
+          title: 'Surat Keterangan Aktivasi SimPel (File 3)',
+          desc: 'Format PDF • Khusus Aktivasi Rekening',
+          url: './Surat-Keterangan-Aktivasi-3.pdf'
+        }
+      ];
+
       // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
       const FALLBACK_STUDENTS = [
         { nama: 'Nadia Putri Maharani', kelas: '8A', tahap: 'Tahap 1', nisn: '0094821934', jk: 'P', nik: '3507124508090001', ortu: 'Hendra Wijaya', hp: '081234567890', rekening: '112901048219503', va: '881092004821934', skPenetapan: '1420/J5/LP.01.00/2026', pengusul: 'Dinas Pendidikan Kab. Malang', tahunAnggaran: '2026', jenis: 'Pencairan Dana' },
@@ -990,6 +1018,7 @@
         filterTahap: 'Semua',
         searchQuery: '',
         isLive: false,
+        isSyncing: false,
         adminUnlocked: false,
         adminPin: '',
         adminFilterStatus: 'Semua',
@@ -1194,9 +1223,26 @@
       });
 
       // Fetch Live Data from GAS
-      async function loadDataFromServer() {
-        syncDot.className = 'w-2 h-2 rounded-full bg-accent animate-pulse';
+      async function loadDataFromServer(isManualRefresh) {
+        const syncBadge = document.getElementById('syncBadge');
+        const syncIcon = document.getElementById('syncIcon');
+        const syncStatusBanner = document.getElementById('syncStatusBanner');
+        const btnRefresh = document.getElementById('btnRefreshData');
+        const refreshIcon = document.getElementById('refreshIcon');
+        const refreshText = document.getElementById('refreshText');
+
+        state.isSyncing = true;
+        if (syncBadge) {
+          syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-accent-container text-on-accent-container text-[11px] sm:text-xs font-semibold transition-colors';
+        }
+        if (syncIcon) syncIcon.classList.remove('hidden');
+        if (syncDot) syncDot.classList.add('hidden');
         syncText.textContent = 'Menyinkronkan...';
+        if (syncStatusBanner) syncStatusBanner.classList.remove('hidden');
+        if (btnRefresh) btnRefresh.disabled = true;
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+        if (refreshText) refreshText.textContent = 'Menyinkronkan...';
+
         try {
           const res = await fetch(GAS_URL + '?action=getInitData', { method: 'GET' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1224,15 +1270,41 @@
               state.reports = json.reports;
             }
             state.isLive = true;
-            syncDot.className = 'w-2 h-2 rounded-full bg-success';
+            if (syncBadge) {
+              syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-success-container text-on-success-container text-[11px] sm:text-xs font-semibold transition-colors';
+            }
+            if (syncIcon) syncIcon.classList.add('hidden');
+            if (syncDot) {
+              syncDot.className = 'w-2 h-2 rounded-full bg-success';
+              syncDot.classList.remove('hidden');
+            }
             syncText.textContent = 'Terhubung Spreadsheet';
+            if (isManualRefresh) {
+              showToast('Data berhasil disinkronkan dengan Spreadsheet.', 'success');
+            }
           } else {
             throw new Error(json.message || 'Gagal memuat data');
           }
         } catch (err) {
           state.isLive = false;
-          syncDot.className = 'w-2 h-2 rounded-full bg-warning';
+          if (syncBadge) {
+            syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-warning-container text-on-warning-container text-[11px] sm:text-xs font-semibold transition-colors';
+          }
+          if (syncIcon) syncIcon.classList.add('hidden');
+          if (syncDot) {
+            syncDot.className = 'w-2 h-2 rounded-full bg-warning';
+            syncDot.classList.remove('hidden');
+          }
           syncText.textContent = 'Mode Pratinjau';
+          if (isManualRefresh) {
+            showToast('Gagal sinkronisasi: menggunakan mode pratinjau.', 'error');
+          }
+        } finally {
+          state.isSyncing = false;
+          if (syncStatusBanner) syncStatusBanner.classList.add('hidden');
+          if (btnRefresh) btnRefresh.disabled = false;
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+          if (refreshText) refreshText.textContent = 'Muat Ulang';
         }
         syncActiveYearUI();
         populateKelasDropdown();
@@ -1614,7 +1686,7 @@
         });
       });
 
-      document.getElementById('btnRefreshData').addEventListener('click', loadDataFromServer);
+      document.getElementById('btnRefreshData').addEventListener('click', () => loadDataFromServer(true));
 
       // Export CSV (Excel compatible UTF-8 BOM)
       document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -1907,7 +1979,9 @@
           return !q || text.includes(q);
         }).slice(0, 20);
 
-        if (!matches.length) {
+        if (state.isSyncing) {
+          studentDropdown.innerHTML = '<div class="p-3 text-xs font-semibold text-on-accent-container bg-accent-container/40 flex items-center gap-2"><span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Sedang menyinkronkan data siswa dari Spreadsheet...</span></div>';
+        } else if (!matches.length) {
           studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau isi manual di bawah.</div>';
         } else {
           studentDropdown.innerHTML = matches.map((s, idx) =>
@@ -2789,7 +2863,29 @@
         }
       });
 
+      function renderAktivasiDownloadList() {
+        const container = document.getElementById('aktivasiDownloadList');
+        if (!container) return;
+        container.innerHTML = SURAT_AKTIVASI_FILES.map(item =>
+          '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener" download class="group flex items-center justify-between gap-3 p-3.5 rounded-lg bg-white/95 hover:bg-white border border-cyan-200/80 hover:border-cyan-600 shadow-xs hover:shadow-sm transition-all">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-100 text-cyan-800 group-hover:bg-cyan-700 group-hover:text-white transition-colors shrink-0">' +
+                '<span class="material-symbols-outlined text-xl" aria-hidden="true">description</span>' +
+              '</span>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-label font-bold text-xs sm:text-sm text-light-on-surface group-hover:text-cyan-800 truncate">' + escapeHtml(item.title) + '</span>' +
+                '<span class="font-body text-[11px] text-light-on-surface-variant truncate">' + escapeHtml(item.desc) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cyan-700 text-white group-hover:bg-cyan-800 shrink-0 transition-colors" title="Unduh File">' +
+              '<span class="material-symbols-outlined text-lg" aria-hidden="true">download_for_offline</span>' +
+            '</span>' +
+          '</a>'
+        ).join('');
+      }
+
       // Init
+      renderAktivasiDownloadList();
       loadDataFromServer();
     })();
   </script>
