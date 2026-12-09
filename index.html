@@ -1331,6 +1331,7 @@
         adminSelectedIds: new Set(),
         editingReportId: null,
         selectedStudentJenis: null,
+        includeAktivasiInPencairan: false,
         belumKategori: 'semua',
         belumKelas: 'Semua',
         belumTahap: 'Semua',
@@ -1485,6 +1486,7 @@
 
       function setJenis(jenis) {
         state.jenis = jenis;
+        state.includeAktivasiInPencairan = false;
         const isP = jenis === 'pencairan';
 
         // Pencairan Dana (Solid Teal saat aktif)
@@ -2288,31 +2290,84 @@
       function renderStudentDropdown(query) {
         const q = (query || '').trim().toLowerCase();
         const activeJenisLabel = state.jenis === 'pencairan' ? 'Pencairan Dana' : 'Aktivasi Rekening';
-        const matches = getStudentsForActiveYear().filter(s => {
-          if (!matchesSelectedJenis(s.jenis, state.jenis)) return false;
+        const showAktivasiFallback = state.jenis === 'pencairan' && state.includeAktivasiInPencairan;
+
+        const yearStudents = getStudentsForActiveYear();
+        const matches = yearStudents.filter(s => {
+          const isMatchJenis = showAktivasiFallback
+            ? (matchesSelectedJenis(s.jenis, 'pencairan') || matchesSelectedJenis(s.jenis, 'aktivasi'))
+            : matchesSelectedJenis(s.jenis, state.jenis);
+          if (!isMatchJenis) return false;
           const text = (s.nama + ' ' + s.kelas + ' ' + s.nisn).toLowerCase();
           return !q || text.includes(q);
         }).slice(0, 20);
 
+        const aktivasiFallbackCount = (state.jenis === 'pencairan' && !state.includeAktivasiInPencairan)
+          ? yearStudents.filter(s => {
+              if (matchesSelectedJenis(s.jenis, 'pencairan')) return false;
+              if (!matchesSelectedJenis(s.jenis, 'aktivasi')) return false;
+              const text = (s.nama + ' ' + s.kelas + ' ' + s.nisn).toLowerCase();
+              return !q || text.includes(q);
+            }).length
+          : 0;
+
+        const opsiBFooterHtml = (state.jenis === 'pencairan' && !state.includeAktivasiInPencairan && aktivasiFallbackCount > 0)
+          ? '<div class="p-2.5 bg-cyan-50/90 border-t border-cyan-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+              '<span class="text-[11px] text-cyan-900">Siswa <strong>Aktivasi</strong> langsung cair tanpa tahap baru? (' + aktivasiFallbackCount + ' data tersedia)</span>' +
+              '<button type="button" id="btnShowAktivasiInPencairan" class="shrink-0 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full bg-cyan-700 text-white hover:bg-cyan-800 font-label font-bold text-[11px] transition-colors">' +
+                '<span class="material-symbols-outlined text-xs">visibility</span><span>Tampilkan Siswa Aktivasi</span>' +
+              '</button>' +
+            '</div>'
+          : (showAktivasiFallback
+              ? '<div class="px-3.5 py-2 bg-cyan-50 border-b border-cyan-200 flex items-center justify-between gap-2">' +
+                  '<span class="text-[11px] font-semibold text-cyan-900">Menampilkan siswa Pencairan &amp; Eks-Aktivasi</span>' +
+                  '<button type="button" id="btnHideAktivasiInPencairan" class="text-[11px] font-bold text-cyan-700 hover:underline shrink-0">Filter Pencairan Saja</button>' +
+                '</div>'
+              : '');
+
         if (state.isSyncing) {
           studentDropdown.innerHTML = '<div class="p-3 text-xs font-semibold text-on-accent-container bg-accent-container/40 flex items-center gap-2"><span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Sedang menyinkronkan data siswa dari Spreadsheet...</span></div>';
         } else if (!matches.length) {
-          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau hubungi Admin jika nama siswa belum terdaftar di database.</div>';
+          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau hubungi Admin jika nama siswa belum terdaftar di database.</div>' + opsiBFooterHtml;
         } else {
-          studentDropdown.innerHTML = matches.map((s, idx) =>
-            '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
+          const listHtml = matches.map((s, idx) => {
+            const isFromAktivasi = showAktivasiFallback && !matchesSelectedJenis(s.jenis, 'pencairan');
+            const aktBadge = isFromAktivasi
+              ? '<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-bold text-[10px]">Aktivasi</span>'
+              : '';
+            return '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
               '<div class="flex flex-col">' +
                 '<span class="font-semibold text-sm text-light-on-surface">' + escapeHtml(s.nama) + '</span>' +
                 '<span class="font-mono text-xs text-light-on-surface-variant">NISN ' + escapeHtml(s.nisn) + ' • Rek ' + escapeHtml(s.rekening) + '</span>' +
               '</div>' +
-              '<div class="flex items-center gap-1.5 shrink-0"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-bold text-xs">' + escapeHtml(s.kelas) + '</span>' + (s.tahap ? '<span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold text-xs">' + escapeHtml(s.tahap) + '</span>' : '') + '</div>' +
-            '</button>'
-          ).join('');
+              '<div class="flex items-center gap-1.5 shrink-0">' + aktBadge + '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-bold text-xs">' + escapeHtml(s.kelas) + '</span>' + (s.tahap ? '<span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold text-xs">' + escapeHtml(s.tahap) + '</span>' : '') + '</div>' +
+            '</button>';
+          }).join('');
+
+          studentDropdown.innerHTML = (showAktivasiFallback ? opsiBFooterHtml + listHtml : listHtml + opsiBFooterHtml);
 
           studentDropdown.querySelectorAll('.student-opt').forEach((optBtn, idx) => {
             optBtn.addEventListener('click', () => selectStudent(matches[idx]));
           });
         }
+
+        const btnShowAkt = document.getElementById('btnShowAktivasiInPencairan');
+        if (btnShowAkt) {
+          btnShowAkt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.includeAktivasiInPencairan = true;
+            renderStudentDropdown(studentSearchInput.value);
+          });
+        }
+        const btnHideAkt = document.getElementById('btnHideAktivasiInPencairan');
+        if (btnHideAkt) {
+          btnHideAkt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.includeAktivasiInPencairan = false;
+            renderStudentDropdown(studentSearchInput.value);
+          });
+        }
+
         studentDropdown.classList.remove('hidden');
       }
 
@@ -2347,6 +2402,7 @@
 
       btnClearStudent.addEventListener('click', () => {
         state.selectedStudentJenis = null;
+        state.includeAktivasiInPencairan = false;
         studentSearchInput.value = '';
         btnClearStudent.classList.add('hidden');
         ['fNama', 'fKelas', 'fTahap', 'fSkPenetapan', 'fPengusul', 'fNisn', 'fJk', 'fNik', 'fOrtu', 'fHp', 'fRekening', 'fVa'].forEach(id => {
