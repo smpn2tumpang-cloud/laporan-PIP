@@ -72,10 +72,9 @@ Aplikasi web pelaporan mandiri **Aktivasi Rekening Simpanan Pelajar (SimPel)** d
 
 ---
 
-## Kontak Pengelola PIP
+## Kontak Pengembang
 
-- **Nama:** Fitri Yulianto
-- **WhatsApp:** `085-755-900-175`
+- **Fitri Yulianto**
 - **Email:** `antovia23@gmail.com`
 
 ---
