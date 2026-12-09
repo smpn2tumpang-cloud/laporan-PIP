@@ -3743,10 +3743,112 @@
           ? 'bg-cyan-700 hover:bg-cyan-800 text-white'
           : 'bg-teal-700 hover:bg-teal-800 text-white';
 
+        const visualStep0Akt =
+          '<div class="mt-1 grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+            '<div class="rounded-lg border border-cyan-200 bg-cyan-50/50 p-2.5 flex items-center gap-2.5">' +
+              '<img src="./Buku-tabungan.webp" alt="Contoh Buku Tabungan" class="w-14 h-14 rounded-md object-cover border border-white shadow-xs shrink-0" onerror="this.style.display=\'none\'">' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-cyan-900">1. Buku SimPel BRI</span><span class="text-[11px] text-light-on-surface-variant">Foto halaman identitas &amp; nomor rekening</span></div>' +
+            '</div>' +
+            '<div class="rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low p-2.5 flex items-center gap-2.5">' +
+              '<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 shrink-0"><span class="material-symbols-outlined text-xl">call</span></span>' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-light-on-surface">2. No. HP / WA Aktif</span><span class="text-[11px] text-light-on-surface-variant">Nomor siswa / orang tua yang aktif</span></div>' +
+            '</div>' +
+            '<div class="rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low p-2.5 flex items-center gap-2.5">' +
+              '<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-100 text-cyan-800 shrink-0"><span class="material-symbols-outlined text-xl">cloud_download</span></span>' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-light-on-surface">3. Suket Aktivasi</span><span class="text-[11px] text-light-on-surface-variant">Unduh di Beranda jika diperlukan</span></div>' +
+            '</div>' +
+          '</div>';
+
+        const visualStep0Pen =
+          '<div class="mt-1 grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+            '<div class="rounded-lg border border-teal-200 bg-teal-50/50 p-2.5 flex items-center gap-2.5">' +
+              '<img src="./Buku-tabungan.webp" alt="Buku Tabungan" class="w-14 h-14 rounded-md object-cover border border-white shadow-xs shrink-0" onerror="this.style.display=\'none\'">' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-teal-900">1. Buku Tabungan</span><span class="text-[11px] text-light-on-surface-variant">Halaman identitas &amp; no. rekening</span></div>' +
+            '</div>' +
+            '<div class="rounded-lg border border-teal-200 bg-teal-50/50 p-2.5 flex items-center gap-2.5">' +
+              '<img src="./Struk.webp" alt="Struk ATM / Slip" class="w-14 h-14 rounded-md object-cover border border-white shadow-xs shrink-0" onerror="this.style.display=\'none\'">' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-teal-900">2. Struk / Slip Tarik</span><span class="text-[11px] text-light-on-surface-variant">Bukti penarikan dari ATM / teller</span></div>' +
+            '</div>' +
+            '<div class="rounded-lg border border-teal-200 bg-teal-50/50 p-2.5 flex items-center gap-2.5">' +
+              '<img src="./mutasi-buku.webp" alt="Mutasi Buku" class="w-14 h-14 rounded-md object-cover border border-white shadow-xs shrink-0" onerror="this.style.display=\'none\'">' +
+              '<div class="flex flex-col"><span class="font-bold text-xs text-teal-900">Atau Mutasi Buku</span><span class="text-[11px] text-light-on-surface-variant">Cetak mutasi saldo buku tabungan</span></div>' +
+            '</div>' +
+          '</div>';
+
+        const visualStep1Akt =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 flex flex-col gap-2">' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<div class="rounded-md bg-slate-200 text-slate-600 px-3 py-2 text-[11px] font-bold flex items-center justify-between opacity-75"><span>Pencairan Dana</span><span class="material-symbols-outlined text-sm">radio_button_unchecked</span></div>' +
+              '<div class="rounded-md bg-cyan-700 text-white px-3 py-2 text-[11px] font-bold flex items-center justify-between shadow-xs ring-2 ring-cyan-500/30"><span>Aktivasi Rekening</span><span class="material-symbols-outlined text-sm">check_circle</span></div>' +
+            '</div>' +
+            '<div class="rounded-md bg-white border border-light-outline-variant p-2 flex flex-col gap-1.5">' +
+              '<div class="flex items-center gap-2 text-xs text-light-on-surface-variant border-b border-light-outline-variant/30 pb-1.5"><span class="material-symbols-outlined text-sm text-light-primary">search</span><span>Ketik nama siswa, kelas, atau NISN...</span></div>' +
+              '<div class="flex items-center justify-between px-2 py-1.5 rounded bg-cyan-50 border border-cyan-200 text-xs">' +
+                '<div><strong class="text-light-on-surface">Rafi Ahmad Pratama</strong> <span class="text-[11px] text-light-on-surface-variant font-mono">NISN 0103948127</span></div>' +
+                '<span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-bold text-[10px]">7B</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const visualStep1Pen =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 flex flex-col gap-2">' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<div class="rounded-md bg-teal-700 text-white px-3 py-2 text-[11px] font-bold flex items-center justify-between shadow-xs ring-2 ring-teal-500/30"><span>Pencairan Dana</span><span class="material-symbols-outlined text-sm">check_circle</span></div>' +
+              '<div class="rounded-md bg-slate-200 text-slate-600 px-3 py-2 text-[11px] font-bold flex items-center justify-between opacity-75"><span>Aktivasi Rekening</span><span class="material-symbols-outlined text-sm">radio_button_unchecked</span></div>' +
+            '</div>' +
+            '<div class="rounded-md bg-white border border-light-outline-variant p-2 flex flex-col gap-1.5">' +
+              '<div class="flex items-center gap-2 text-xs text-light-on-surface-variant border-b border-light-outline-variant/30 pb-1.5"><span class="material-symbols-outlined text-sm text-light-primary">search</span><span>Ketik nama siswa (mis. Muhammad Farzan)...</span></div>' +
+              '<div class="rounded bg-cyan-50 border border-cyan-200 px-2.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">' +
+                '<span class="text-[11px] text-cyan-900">Siswa <strong>Aktivasi</strong> langsung cair tanpa tahap baru?</span>' +
+                '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-700 text-white font-bold text-[10px] self-start"><span class="material-symbols-outlined text-xs">visibility</span>Tampilkan Siswa Aktivasi</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const visualStep2Akt =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
+            '<div class="rounded bg-light-surface-container px-2.5 py-1.5 border border-light-outline-variant/60 flex items-center justify-between text-light-on-surface-variant"><span>Nama / NISN</span><span class="material-symbols-outlined text-xs">lock</span></div>' +
+            '<div class="rounded bg-light-surface-container px-2.5 py-1.5 border border-light-outline-variant/60 flex items-center justify-between text-light-on-surface-variant"><span>Rekening / SK</span><span class="material-symbols-outlined text-xs">lock</span></div>' +
+            '<div class="rounded bg-white px-2.5 py-1.5 border-2 border-cyan-600 flex items-center justify-between font-bold text-cyan-900"><span>No. HP / WA</span><span class="material-symbols-outlined text-xs">edit</span></div>' +
+            '<div class="rounded bg-white px-2.5 py-1.5 border-2 border-cyan-600 flex items-center justify-between font-bold text-cyan-900"><span>Tgl Aktivasi</span><span class="material-symbols-outlined text-xs">calendar_today</span></div>' +
+          '</div>';
+
+        const visualStep2Pen =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
+            '<div class="rounded bg-light-surface-container px-2.5 py-1.5 border border-light-outline-variant/60 flex items-center justify-between text-light-on-surface-variant"><span>Identitas &amp; Rek</span><span class="material-symbols-outlined text-xs">lock</span></div>' +
+            '<div class="rounded bg-white px-2.5 py-1.5 border-2 border-teal-600 flex items-center justify-between font-bold text-teal-900"><span>No. HP / WA</span><span class="material-symbols-outlined text-xs">edit</span></div>' +
+            '<div class="rounded bg-white px-2.5 py-1.5 border-2 border-teal-600 flex items-center justify-between font-bold text-teal-900"><span>Tgl Pencairan</span><span class="material-symbols-outlined text-xs">calendar_today</span></div>' +
+            '<div class="rounded bg-white px-2.5 py-1.5 border-2 border-teal-600 flex items-center justify-between font-bold text-teal-900"><span>Rp 750.000 / 375.000</span><span class="material-symbols-outlined text-xs">payments</span></div>' +
+          '</div>';
+
+        const visualStep3Akt =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 text-xs">' +
+            '<div class="flex-1 rounded-md border-2 border-dashed border-cyan-400 bg-white px-3 py-2 flex items-center gap-2 text-cyan-800 font-semibold"><span class="material-symbols-outlined text-base">menu_book</span><span>Upload Foto Buku Rekening (&lt; 700 KB)</span></div>' +
+            '<div class="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-bold flex items-center justify-center gap-1.5 shrink-0"><span class="material-symbols-outlined text-sm">send</span><span>Kirim Laporan PIP</span></div>' +
+          '</div>';
+
+        const visualStep3Pen =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs">' +
+            '<div class="flex-1 rounded-md border-2 border-dashed border-teal-400 bg-white px-3 py-2 flex items-center gap-2 text-teal-800 font-semibold"><span class="material-symbols-outlined text-base">menu_book</span><span>1. Buku Rekening</span></div>' +
+            '<div class="flex-1 rounded-md border-2 border-dashed border-teal-400 bg-white px-3 py-2 flex items-center gap-2 text-teal-800 font-semibold"><span class="material-symbols-outlined text-base">receipt_long</span><span>2. Bukti Pencairan</span></div>' +
+            '<div class="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-bold flex items-center justify-center gap-1.5 shrink-0"><span class="material-symbols-outlined text-sm">send</span><span>Kirim</span></div>' +
+          '</div>';
+
+        const visualStep4 =
+          '<div class="mt-1 rounded-lg border border-light-outline-variant/50 bg-light-surface-container-low/70 p-3 flex flex-wrap items-center gap-2 text-[11px]">' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-semibold"><span class="material-symbols-outlined text-xs">schedule</span>Menunggu Verifikasi</span>' +
+            '<span class="material-symbols-outlined text-sm text-light-outline">arrow_forward</span>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-semibold"><span class="material-symbols-outlined text-xs">check_circle</span>Terverifikasi</span>' +
+            '<span class="text-light-outline px-1">|</span>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-semibold"><span class="material-symbols-outlined text-xs">error</span>Perlu Perbaikan</span>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-error text-white font-bold"><span class="material-symbols-outlined text-xs">edit</span>Edit Laporan</span>' +
+          '</div>';
+
         const steps = isAkt ? [
           {
-            title: 'Persiapan Berkas & Dokumen',
+            title: 'Persiapan Berkas &amp; Dokumen',
             icon: 'folder_open',
+            visual: visualStep0Akt,
             items: [
               'Pastikan rekening <strong>SimPel (Simpanan Pelajar) BRI</strong> siswa sudah selesai diaktivasi di bank penyalur.',
               'Siapkan <strong>foto/PDF halaman identitas &amp; nomor rekening</strong> pada buku tabungan SimPel (foto jelas, tidak buram atau terpotong).',
@@ -3757,6 +3859,7 @@
           {
             title: 'Langkah 1 — Pilih Kategori &amp; Cari Nama Siswa',
             icon: 'person_search',
+            visual: visualStep1Akt,
             items: [
               'Buka menu <strong>Buat Laporan</strong> (atau klik tombol <strong>Laporkan Aktivasi</strong> di Beranda).',
               'Pilih kotak jenis pelaporan <strong>Aktivasi Rekening</strong> (berwarna biru cyan).',
@@ -3767,6 +3870,7 @@
           {
             title: 'Langkah 2 — Isi No. HP &amp; Tanggal Aktivasi',
             icon: 'edit_calendar',
+            visual: visualStep2Akt,
             items: [
               'Periksa atau perbarui kolom <strong>No. HP / WhatsApp Aktif</strong>.',
               'Isi <strong>Tanggal Aktivasi Rekening</strong> sesuai tanggal aktivasi yang tertera pada buku tabungan atau resi bank.',
@@ -3776,6 +3880,7 @@
           {
             title: 'Langkah 3 — Unggah Foto Buku Rekening &amp; Kirim',
             icon: 'cloud_upload',
+            visual: visualStep3Akt,
             items: [
               'Klik kotak <strong>Upload Foto/Dokumen Buku Rekening Tabungan</strong>, lalu pilih foto dari kamera/galeri HP (atau PDF maks. 5 MB). Foto otomatis dikompresi hingga <strong>&lt; 700 KB</strong>.',
               'Tambahkan <strong>Keterangan</strong> bila perlu (opsional), lalu klik tombol <strong>Kirim Laporan PIP</strong>.',
@@ -3785,6 +3890,7 @@
           {
             title: 'Langkah 4 — Pantau Status Verifikasi',
             icon: 'verified',
+            visual: visualStep4,
             items: [
               'Cek status laporan Anda pada tabel <strong>Riwayat &amp; Rekap Laporan Siswa</strong> di halaman <strong>Beranda &amp; Rekap</strong>.',
               'Jika status berubah menjadi <strong>Perlu Perbaikan</strong>, baca keterangan Admin lalu klik tombol <strong>Edit Laporan</strong> untuk mengunggah ulang foto atau memperbaiki isian.'
@@ -3794,6 +3900,7 @@
           {
             title: 'Persiapan Berkas &amp; Bukti Transaksi',
             icon: 'receipt_long',
+            visual: visualStep0Pen,
             items: [
               'Pastikan dana PIP pada rekening <strong>SimPel BRI</strong> sudah benar-benar dicairkan/ditarik.',
               'Siapkan <strong>2 dokumen foto/PDF</strong>: (1) <strong>Buku Tabungan SimPel</strong> halaman identitas &amp; nomor rekening, dan (2) <strong>Bukti Pencairan</strong> berupa struk ATM, slip penarikan teller bank, atau halaman mutasi cetak buku tabungan.',
@@ -3803,16 +3910,19 @@
           {
             title: 'Langkah 1 — Pilih Kategori &amp; Cari Nama Siswa',
             icon: 'person_search',
+            visual: visualStep1Pen,
             items: [
               'Buka menu <strong>Buat Laporan</strong> (atau klik tombol <strong>Laporkan Pencairan</strong> di Beranda).',
               'Pastikan kotak jenis pelaporan terpilih <strong>Pencairan Dana</strong> (berwarna hijau teal).',
               'Ketik <strong>Nama Siswa</strong>, <strong>Kelas</strong>, atau <strong>NISN</strong> pada kolom pencarian semi-otomatis, lalu <strong>klik nama siswa</strong> dari daftar yang muncul.',
-              'Seluruh data identitas dan nomor rekening otomatis terisi dan <strong>terkunci</strong> sesuai database SK Pemberian. <em>Hubungi Admin jika ada ketidaksesuaian data.</em>'
+              '<em>Khusus siswa Aktivasi yang langsung cair tanpa tahap baru:</em> Jika nama siswa belum muncul di daftar Pencairan, klik tombol <strong>Tampilkan Siswa Aktivasi</strong> di bagian bawah kotak dropdown pencarian, lalu pilih nama siswa tersebut (tetap lapor 2 kali: 1x Aktivasi Rekening dan 1x Pencairan Dana).',
+              'Seluruh data identitas dan nomor rekening otomatis terisi dan <strong>terkunci</strong> sesuai database. <em>Hubungi Admin jika ada ketidaksesuaian data.</em>'
             ]
           },
           {
             title: 'Langkah 2 — Isi No. HP, Tanggal &amp; Nominal Pencairan',
             icon: 'payments',
+            visual: visualStep2Pen,
             items: [
               'Periksa atau perbarui <strong>No. HP / WhatsApp Aktif</strong>.',
               'Pilih <strong>Tanggal Pencairan Dana</strong> sesuai tanggal transaksi penarikan pada struk/slip/mutasi buku.',
@@ -3822,6 +3932,7 @@
           {
             title: 'Langkah 3 — Unggah 2 Berkas Foto &amp; Kirim',
             icon: 'cloud_upload',
+            visual: visualStep3Pen,
             items: [
               '<strong>Upload 1:</strong> Foto/PDF halaman identitas &amp; nomor rekening pada <strong>Buku Rekening Tabungan</strong>.',
               '<strong>Upload 2:</strong> Foto/PDF <strong>Bukti Pencairan</strong> (struk ATM, slip penarikan, atau mutasi buku tabungan). Foto otomatis dikompresi hingga <strong>&lt; 700 KB</strong>.',
@@ -3831,6 +3942,7 @@
           {
             title: 'Langkah 4 — Pantau Status Verifikasi',
             icon: 'verified',
+            visual: visualStep4,
             items: [
               'Cek status verifikasi pada halaman <strong>Beranda &amp; Rekap</strong> (<em>Menunggu Verifikasi</em> &rarr; <em>Terverifikasi</em>).',
               'Jika Admin menandai <strong>Perlu Perbaikan</strong> (misalnya foto struk buram), klik tombol <strong>Edit Laporan</strong> pada baris siswa untuk mengunggah ulang foto yang jelas.'
@@ -3846,7 +3958,7 @@
           : 'Diperuntukkan bagi siswa penerima SK Pemberian yang sudah mencairkan/menarik dana bantuan PIP melalui bank atau ATM.';
 
         const stepsHtml = steps.map((st, idx) =>
-          '<article class="rounded-xl bg-white border border-light-outline-variant/40 p-4 shadow-xs flex flex-col gap-2.5">' +
+          '<article class="rounded-xl bg-white border border-light-outline-variant/40 p-4 shadow-xs flex flex-col gap-3">' +
             '<div class="flex items-center gap-3">' +
               '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-mono font-bold text-xs shrink-0 ' + numCls + '">' + (idx + 1) + '</span>' +
               '<h3 class="font-headline font-bold text-sm sm:text-base text-light-on-surface flex items-center gap-2">' +
@@ -3857,6 +3969,7 @@
             '<ul class="list-disc pl-10 pr-2 flex flex-col gap-1.5 text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">' +
               st.items.map(li => '<li>' + li + '</li>').join('') +
             '</ul>' +
+            (st.visual || '') +
           '</article>'
         ).join('');
 
