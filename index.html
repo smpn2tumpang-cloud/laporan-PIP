@@ -521,7 +521,7 @@
             <div id="studentDropdown" class="hidden absolute z-40 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-md bg-white border border-light-outline-variant shadow-lg divide-y divide-light-outline-variant/25"></div>
           </div>
           <p id="autofillHint" class="text-xs text-light-on-surface-variant">
-            Pilih nama dari daftar untuk mengisi otomatis NISN, Kelas, Tahap, SK Penetapan, Pengusul, NIK, Rekening, dan VA. Data tetap dapat diedit jika ada perubahan.
+            Pilih nama dari daftar untuk mengisi otomatis identitas, kelas, tahap, SK Penetapan, pengusul, NIK, rekening, dan VA (terkunci sesuai database). Anda hanya perlu mengisi/mengedit No. HP, Tanggal, Upload Foto, dan Keterangan.
           </p>
         </div>
 
@@ -529,17 +529,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nama Siswa <span class="text-light-error">*</span></span>
-            <input id="fNama" type="text" required placeholder="Contoh: Nadia Putri Maharani" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fNama" type="text" readonly required placeholder="Otomatis terisi dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
           </label>
 
           <div class="grid grid-cols-2 gap-3">
             <label class="flex flex-col gap-1.5">
               <span class="font-label font-semibold text-xs text-light-on-surface">Kelas <span class="text-light-error">*</span></span>
-              <input id="fKelas" type="text" required placeholder="Contoh: 8A" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+              <input id="fKelas" type="text" readonly required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
             </label>
             <label class="flex flex-col gap-1.5">
               <span class="font-label font-semibold text-xs text-light-on-surface">Tahap <span class="text-light-error">*</span></span>
-              <input id="fTahap" type="text" required placeholder="Contoh: Tahap 1" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+              <input id="fTahap" type="text" readonly required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
             </label>
           </div>
 
@@ -550,22 +550,22 @@
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
-            <input id="fSkPenetapan" type="text" placeholder="Otomatis terisi sesuai SK siswa" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fSkPenetapan" type="text" readonly placeholder="Otomatis terisi sesuai SK siswa" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-mono text-sm cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
-            <input id="fPengusul" type="text" placeholder="Otomatis terisi sesuai data pengusul" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fPengusul" type="text" readonly placeholder="Otomatis terisi sesuai data pengusul" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">NISN <span class="text-light-error">*</span></span>
-            <input id="fNisn" type="text" inputmode="numeric" maxlength="10" required placeholder="10 digit angka" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fNisn" type="text" readonly inputmode="numeric" maxlength="10" required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin <span class="text-light-error">*</span></span>
-            <select id="fJk" required class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <select id="fJk" disabled required class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
               <option value="">Pilih jenis kelamin</option>
               <option value="L">Laki-laki</option>
               <option value="P">Perempuan</option>
@@ -574,12 +574,12 @@
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">NIK <span class="text-light-error">*</span></span>
-            <input id="fNik" type="text" inputmode="numeric" maxlength="16" required placeholder="16 digit NIK sesuai KK" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fNik" type="text" readonly inputmode="numeric" maxlength="16" required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nama Orang Tua / Wali <span class="text-light-error">*</span></span>
-            <input id="fOrtu" type="text" required placeholder="Contoh: Hendra Wijaya" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fOrtu" type="text" readonly required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface text-sm cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5 md:col-span-2">
@@ -602,12 +602,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening <span class="text-light-error">*</span></span>
-            <input id="fRekening" type="text" inputmode="numeric" required placeholder="Nomor rekening SimPel" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fRekening" type="text" readonly inputmode="numeric" required placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
             <span class="font-label font-semibold text-xs text-light-on-surface">No. Virtual Account</span>
-            <input id="fVa" type="text" inputmode="numeric" placeholder="Nomor Virtual Account" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            <input id="fVa" type="text" readonly inputmode="numeric" placeholder="Otomatis dari database" class="w-full min-h-11 px-3.5 py-2 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-mono text-sm tabular-nums cursor-not-allowed focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-1.5">
@@ -974,17 +974,17 @@
         {
           title: 'Surat Keterangan Aktivasi SimPel (File 1)',
           desc: 'Format PDF • Khusus Aktivasi Rekening',
-          url: './SuketPIP1.pdf'
+          url: './Surat-Keterangan-Aktivasi-1.pdf'
         },
         {
           title: 'Surat Keterangan Aktivasi SimPel (File 2)',
           desc: 'Format PDF • Khusus Aktivasi Rekening',
-          url: './SuketPIP2.pdf'
+          url: './Surat-Keterangan-Aktivasi-2.pdf'
         },
         {
           title: 'Surat Keterangan Aktivasi SimPel (File 3)',
           desc: 'Format PDF • Khusus Aktivasi Rekening',
-          url: './SuketPIP3.pdf'
+          url: './Surat-Keterangan-Aktivasi-3.pdf'
         }
       ];
 
@@ -1205,7 +1205,7 @@
           btnClearStudent.click();
           showToast('Pilihan siswa direset karena kategori berubah ke ' + (isP ? 'Pencairan Dana' : 'Aktivasi Rekening') + '.', 'info');
         } else if (!state.selectedStudentJenis && autofillHint) {
-          autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + (isP ? 'Pencairan Dana' : 'Aktivasi Rekening') + '. Pilih nama untuk mengisi otomatis data siswa.';
+          autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + (isP ? 'Pencairan Dana' : 'Aktivasi Rekening') + '. Pilih nama untuk memuat data dari database (identitas terkunci; hanya No. HP, Tanggal, Foto, dan Keterangan yang dapat diisi).';
           autofillHint.className = 'text-xs text-light-on-surface-variant';
         }
         if (!studentDropdown.classList.contains('hidden')) {
@@ -1982,7 +1982,7 @@
         if (state.isSyncing) {
           studentDropdown.innerHTML = '<div class="p-3 text-xs font-semibold text-on-accent-container bg-accent-container/40 flex items-center gap-2"><span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Sedang menyinkronkan data siswa dari Spreadsheet...</span></div>';
         } else if (!matches.length) {
-          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau isi manual di bawah.</div>';
+          studentDropdown.innerHTML = '<div class="p-3 text-xs text-light-on-surface-variant">Siswa kategori <strong>' + activeJenisLabel + '</strong> tidak ditemukan. Periksa pilihan Jenis Pelaporan atau hubungi Admin jika nama siswa belum terdaftar di database.</div>';
         } else {
           studentDropdown.innerHTML = matches.map((s, idx) =>
             '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
@@ -2018,7 +2018,7 @@
         document.getElementById('fHp').value = s.hp || '';
         document.getElementById('fRekening').value = s.rekening || '';
         document.getElementById('fVa').value = s.va || '';
-        autofillHint.textContent = 'Data siswa "' + s.nama + '" berhasil dimuat otomatis. Periksa kembali sebelum mengirim.';
+        autofillHint.textContent = 'Data siswa "' + s.nama + '" berhasil dimuat dari database (identitas & rekening terkunci). Silakan isi/periksa No. HP, Tanggal, Upload Foto, dan Keterangan.';
         autofillHint.className = 'text-xs font-semibold text-success';
       }
 
@@ -2041,7 +2041,7 @@
           document.getElementById('fTahap').value = state.activeTahapList[0];
         }
         const activeJenisLabel = state.jenis === 'pencairan' ? 'Pencairan Dana' : 'Aktivasi Rekening';
-        autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + activeJenisLabel + '. Pilih nama untuk mengisi otomatis data siswa.';
+        autofillHint.textContent = 'Menampilkan daftar siswa kategori ' + activeJenisLabel + '. Pilih nama untuk memuat data dari database (identitas terkunci; hanya No. HP, Tanggal, Foto, dan Keterangan yang dapat diisi).';
         autofillHint.className = 'text-xs text-light-on-surface-variant';
       });
 
@@ -2257,7 +2257,13 @@
         const nominal = document.getElementById('fNominal').value.trim();
         const keterangan = document.getElementById('fKeterangan').value.trim();
 
-        if (!nama || !kelas || !tahap || !nisn || !jk || !nik || !ortu || !hp || !rekening || !tanggal) {
+        if (!nama || !nisn) {
+          showToast('Silakan pilih nama siswa dari kolom pencarian database terlebih dahulu.', 'error');
+          studentSearchInput.focus();
+          return;
+        }
+
+        if (!kelas || !tahap || !jk || !nik || !ortu || !hp || !rekening || !tanggal) {
           showToast('Mohon lengkapi seluruh kolom bertanda bintang (*).', 'error');
           return;
         }
