@@ -1367,7 +1367,34 @@
       </div>
 
       <!-- Modal Scrollable Body -->
-      <div id="guideModalContent" class="p-5 overflow-y-auto flex-1"></div>
+      <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-4">
+        <!-- Panduan Singkat Surat Keterangan Aktivasi PIP (Paling Atas Pop-up) -->
+        <section aria-label="Panduan Surat Keterangan Aktivasi PIP" class="rounded-xl bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-50 border border-cyan-200/80 p-4 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-start sm:items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-700 text-white shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">picture_as_pdf</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label font-bold text-[10px] uppercase tracking-wider text-cyan-800">Khusus Siswa Aktivasi • Sebelum ke Bank BRI</span>
+                <h4 class="font-headline font-bold text-sm text-light-on-surface">Cara Membuat &amp; Mengunduh Surat Keterangan Aktivasi PIP (PDF A4)</h4>
+              </div>
+            </div>
+            <button type="button" id="btnModalJumpToSuket" class="self-start sm:self-center inline-flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white font-label font-bold text-[11px] whitespace-nowrap transition-colors">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">download</span>
+              <span>Buat Surat di Beranda</span>
+            </button>
+          </div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-light-on-surface-variant">
+            <li class="bg-white/90 rounded-lg p-2.5 border border-cyan-200/60"><strong class="text-light-on-surface">1. Buka Beranda:</strong> Temukan kotak <em>Unduh Surat Keterangan Aktivasi Rekening Tabungan SimPel</em>.</li>
+            <li class="bg-white/90 rounded-lg p-2.5 border border-cyan-200/60"><strong class="text-light-on-surface">2. Cari Nama / NISN:</strong> Ketik &amp; pilih nama siswa berstatus <strong>Aktivasi</strong>.</li>
+            <li class="bg-white/90 rounded-lg p-2.5 border border-cyan-200/60"><strong class="text-light-on-surface">3. Cek Pratinjau:</strong> Pastikan Nama, Kelas, No. VA, dan No. Rekening sudah benar.</li>
+            <li class="bg-white/90 rounded-lg p-2.5 border border-cyan-200/60"><strong class="text-light-on-surface">4. Unduh &amp; Cetak A4:</strong> Klik <strong>Unduh Surat Keterangan (PDF)</strong> untuk dibawa ke Bank BRI.</li>
+          </ol>
+        </section>
+
+        <div id="guideModalContent"></div>
+      </div>
 
       <!-- Modal Footer -->
       <div class="px-5 py-3.5 bg-light-surface-container-low border-t border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
@@ -4590,6 +4617,20 @@
 
       document.getElementById('btnClosePanduanModal').addEventListener('click', closePanduanModal);
       document.getElementById('btnConfirmPanduanModal').addEventListener('click', closePanduanModal);
+      const btnModalJumpToSuket = document.getElementById('btnModalJumpToSuket');
+      if (btnModalJumpToSuket) {
+        btnModalJumpToSuket.addEventListener('click', () => {
+          closePanduanModal();
+          switchView('rekap');
+          setTimeout(() => {
+            const target = document.getElementById('suketSearchInput');
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.focus();
+            }
+          }, 120);
+        });
+      }
       document.getElementById('btnOpenPanduanPage').addEventListener('click', () => {
         closePanduanModal();
         renderGuidePage(activeGuideModalTab);
