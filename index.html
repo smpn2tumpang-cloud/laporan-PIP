@@ -121,6 +121,10 @@
           <span class="material-symbols-outlined text-base" aria-hidden="true">pending_actions</span>
           <span>Belum Lapor</span>
         </button>
+        <button type="button" data-nav="panduan" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-sm whitespace-nowrap transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">menu_book</span>
+          <span>Panduan</span>
+        </button>
         <button type="button" data-nav="admin" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-sm whitespace-nowrap transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
           <span>Admin</span>
@@ -933,6 +937,34 @@
     </section>
   </main>
 
+  <!-- VIEW 2C: PANDUAN PENGISIAN PELAPORAN PIP -->
+  <main id="viewPanduan" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+    <section class="bg-gradient-to-br from-white via-sky-50/70 to-teal-50/60 rounded-xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/40 flex flex-col gap-3">
+      <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">menu_book</span>
+        <span>Panduan Resmi Pelaporan</span>
+      </div>
+      <h1 class="font-headline font-bold text-xl sm:text-3xl text-light-on-surface">
+        Panduan Pengisian Laporan Aktivasi &amp; Pencairan PIP
+      </h1>
+      <p class="font-body text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
+        Pilih tab di bawah untuk membaca langkah pengisian secara terpisah dan detail sesuai kategori laporan Anda. Pastikan seluruh berkas foto sudah disiapkan sebelum mulai mengisi formulir.
+      </p>
+      <div class="flex flex-wrap items-center gap-2 pt-1" role="tablist" aria-label="Pilih Panduan Pelaporan">
+        <button type="button" data-guide-tab="aktivasi" class="guide-page-tab inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-cyan-700 text-white font-label font-bold text-xs sm:text-sm shadow-xs transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">credit_card</span>
+          <span>1. Panduan Aktivasi Rekening (SK Nominasi)</span>
+        </button>
+        <button type="button" data-guide-tab="pencairan" class="guide-page-tab inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-teal-50 font-label font-bold text-xs sm:text-sm transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">payments</span>
+          <span>2. Panduan Pencairan Dana (SK Pemberian)</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="guidePageContent"></div>
+  </main>
+
   <!-- VIEW 3: MENU ADMIN VERIFIKASI -->
   <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
     <!-- Login Card -->
@@ -1100,22 +1132,26 @@
   </section>
 
   <!-- Mobile Bottom Navigation -->
-  <nav aria-label="Navigasi bawah" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/30 px-2 h-16 grid grid-cols-4 gap-1 items-center">
+  <nav aria-label="Navigasi bawah" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/30 px-1 h-16 grid grid-cols-5 gap-0.5 items-center">
     <button type="button" data-nav="rekap" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
-      <span class="font-label font-semibold text-[11px]">Beranda</span>
+      <span class="font-label font-semibold text-[10px]">Beranda</span>
     </button>
     <button type="button" data-nav="lapor" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_document</span>
-      <span class="font-label font-semibold text-[11px]">Lapor</span>
+      <span class="font-label font-semibold text-[10px]">Lapor</span>
     </button>
     <button type="button" data-nav="belum" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">pending_actions</span>
-      <span class="font-label font-semibold text-[11px]">Belum Lapor</span>
+      <span class="font-label font-semibold text-[10px]">Belum</span>
+    </button>
+    <button type="button" data-nav="panduan" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+      <span class="font-label font-semibold text-[10px]">Panduan</span>
     </button>
     <button type="button" data-nav="admin" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">admin_panel_settings</span>
-      <span class="font-label font-semibold text-[11px]">Admin</span>
+      <span class="font-label font-semibold text-[10px]">Admin</span>
     </button>
   </nav>
 
@@ -1165,6 +1201,59 @@
       </div>
       <div class="flex items-center justify-center bg-light-surface-container-low rounded-lg p-2 overflow-hidden">
         <img id="imagePreviewImg" src="" alt="Preview Dokumen" class="max-h-[75vh] w-auto max-w-full object-contain rounded-md">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pop-up Panduan Otomatis Saat Aplikasi Dibuka -->
+  <div id="panduanModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="panduanModalTitle">
+    <div class="bg-light-surface-container-lowest w-full sm:max-w-3xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-light-primary to-cyan-800 text-white flex items-start justify-between gap-3 shrink-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/15 shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu_book</span>
+          </span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-label font-bold text-[11px] uppercase tracking-wider text-sky-100">Panduan Pengisian LaporPIP SMPN 2 Tumpang</span>
+            <h3 id="panduanModalTitle" class="font-headline font-bold text-base sm:text-lg leading-snug">Baca Panduan Sebelum Mengisi Laporan</h3>
+          </div>
+        </div>
+        <button type="button" id="btnClosePanduanModal" aria-label="Tutup panduan" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Tab Selector -->
+      <div class="px-5 py-3 bg-light-surface-container-low border-b border-light-outline-variant/30 flex flex-wrap items-center gap-2 shrink-0" role="tablist" aria-label="Pilih Panduan di Pop-up">
+        <button type="button" data-modal-guide-tab="aktivasi" class="guide-modal-tab inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-cyan-700 text-white font-label font-bold text-xs transition-colors">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">credit_card</span>
+          <span>Panduan Aktivasi Rekening</span>
+        </button>
+        <button type="button" data-modal-guide-tab="pencairan" class="guide-modal-tab inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant/60 hover:bg-teal-50 font-label font-bold text-xs transition-colors">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">payments</span>
+          <span>Panduan Pencairan Dana</span>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="guideModalContent" class="p-5 overflow-y-auto flex-1"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-light-surface-container-low border-t border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <label class="inline-flex items-center gap-2 text-xs text-light-on-surface-variant cursor-pointer select-none">
+          <input type="checkbox" id="chkDontShowPanduan" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+          <span>Jangan tampilkan pop-up ini lagi saat membuka halaman</span>
+        </label>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" id="btnOpenPanduanPage" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-4 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs transition-colors">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+            <span>Buka Menu Panduan</span>
+          </button>
+          <button type="button" id="btnConfirmPanduanModal" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-5 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs transition-colors">
+            <span>Saya Mengerti</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1254,6 +1343,7 @@
       const viewRekap = document.getElementById('viewRekap');
       const viewLapor = document.getElementById('viewLapor');
       const viewBelum = document.getElementById('viewBelum');
+      const viewPanduan = document.getElementById('viewPanduan');
       const viewAdmin = document.getElementById('viewAdmin');
       const syncDot = document.getElementById('syncDot');
       const syncText = document.getElementById('syncText');
@@ -1326,6 +1416,7 @@
         viewRekap.classList.toggle('hidden', target !== 'rekap');
         viewLapor.classList.toggle('hidden', target !== 'lapor');
         if (viewBelum) viewBelum.classList.toggle('hidden', target !== 'belum');
+        if (viewPanduan) viewPanduan.classList.toggle('hidden', target !== 'panduan');
         viewAdmin.classList.toggle('hidden', target !== 'admin');
         if (target === 'belum') {
           renderBelumView();
@@ -3583,7 +3674,257 @@
         showToast('Daftar siswa belum lapor (' + filtered.length + ' siswa) berhasil diunduh.', 'success');
       });
 
+
+      // ============================================================
+      // PANDUAN PENGISIAN PELAPORAN (AKTIVASI & PENCAIRAN) + POPUP
+      // ============================================================
+      function buildGuideHtml(type, isModal) {
+        const isAkt = type === 'aktivasi';
+        const themeBg = isAkt ? 'bg-cyan-50/70 border-cyan-200' : 'bg-teal-50/70 border-teal-200';
+        const badgeCls = isAkt ? 'bg-cyan-700 text-white' : 'bg-teal-700 text-white';
+        const numCls = isAkt ? 'bg-cyan-700 text-white' : 'bg-teal-700 text-white';
+        const btnCls = isAkt
+          ? 'bg-cyan-700 hover:bg-cyan-800 text-white'
+          : 'bg-teal-700 hover:bg-teal-800 text-white';
+
+        const steps = isAkt ? [
+          {
+            title: 'Persiapan Berkas & Dokumen',
+            icon: 'folder_open',
+            items: [
+              'Pastikan rekening <strong>SimPel (Simpanan Pelajar) BRI</strong> siswa sudah selesai diaktivasi di bank penyalur.',
+              'Siapkan <strong>foto/PDF halaman identitas &amp; nomor rekening</strong> pada buku tabungan SimPel (foto jelas, tidak buram atau terpotong).',
+              'Siapkan <strong>No. HP / WhatsApp aktif</strong> siswa atau orang tua/wali yang dapat dihubungi.',
+              '<em>Khusus siswa baru aktivasi:</em> Jika membutuhkan <strong>Surat Keterangan Aktivasi Rekening</strong>, unduh filenya terlebih dahulu di menu <strong>Beranda &amp; Rekap</strong>.'
+            ]
+          },
+          {
+            title: 'Langkah 1 — Pilih Kategori &amp; Cari Nama Siswa',
+            icon: 'person_search',
+            items: [
+              'Buka menu <strong>Buat Laporan</strong> (atau klik tombol <strong>Laporkan Aktivasi</strong> di Beranda).',
+              'Pilih kotak jenis pelaporan <strong>Aktivasi Rekening</strong> (berwarna biru cyan).',
+              'Ketik <strong>Nama Siswa</strong>, <strong>Kelas</strong>, atau <strong>NISN</strong> pada kolom pencarian semi-otomatis, lalu <strong>klik nama siswa</strong> dari daftar yang muncul.',
+              'Identitas siswa (Nama, Kelas, Tahap, Tahun Anggaran, SK Penetapan, Pengusul, NISN, NIK, Rekening, Virtual Account) terisi otomatis dan <strong>terkunci</strong> sesuai database. <em>Hubungi Admin jika nama belum terdaftar atau ada data yang keliru.</em>'
+            ]
+          },
+          {
+            title: 'Langkah 2 — Isi No. HP &amp; Tanggal Aktivasi',
+            icon: 'edit_calendar',
+            items: [
+              'Periksa atau perbarui kolom <strong>No. HP / WhatsApp Aktif</strong>.',
+              'Isi <strong>Tanggal Aktivasi Rekening</strong> sesuai tanggal aktivasi yang tertera pada buku tabungan atau resi bank.',
+              'Kolom <em>Nominal Pencairan</em> dan <em>Bukti Pencairan</em> otomatis disembunyikan karena kategori Aktivasi belum melakukan penarikan dana.'
+            ]
+          },
+          {
+            title: 'Langkah 3 — Unggah Foto Buku Rekening &amp; Kirim',
+            icon: 'cloud_upload',
+            items: [
+              'Klik kotak <strong>Upload Foto/Dokumen Buku Rekening Tabungan</strong>, lalu pilih foto dari kamera/galeri HP (atau PDF maks. 5 MB). Foto otomatis dikompresi hingga <strong>&lt; 700 KB</strong>.',
+              'Tambahkan <strong>Keterangan</strong> bila perlu (opsional), lalu klik tombol <strong>Kirim Laporan PIP</strong>.',
+              'Tunggu beberapa detik hingga muncul notifikasi hijau <strong>Laporan PIP Berhasil Dikirim</strong>.'
+            ]
+          },
+          {
+            title: 'Langkah 4 — Pantau Status Verifikasi',
+            icon: 'verified',
+            items: [
+              'Cek status laporan Anda pada tabel <strong>Riwayat &amp; Rekap Laporan Siswa</strong> di halaman <strong>Beranda &amp; Rekap</strong>.',
+              'Jika status berubah menjadi <strong>Perlu Perbaikan</strong>, baca keterangan Admin lalu klik tombol <strong>Edit Laporan</strong> untuk mengunggah ulang foto atau memperbaiki isian.'
+            ]
+          }
+        ] : [
+          {
+            title: 'Persiapan Berkas &amp; Bukti Transaksi',
+            icon: 'receipt_long',
+            items: [
+              'Pastikan dana PIP pada rekening <strong>SimPel BRI</strong> sudah benar-benar dicairkan/ditarik.',
+              'Siapkan <strong>2 dokumen foto/PDF</strong>: (1) <strong>Buku Tabungan SimPel</strong> halaman identitas &amp; nomor rekening, dan (2) <strong>Bukti Pencairan</strong> berupa struk ATM, slip penarikan teller bank, atau halaman mutasi cetak buku tabungan.',
+              'Pastikan nominal dana dan tanggal pencairan pada bukti transaksi terlihat jelas dan terbaca.'
+            ]
+          },
+          {
+            title: 'Langkah 1 — Pilih Kategori &amp; Cari Nama Siswa',
+            icon: 'person_search',
+            items: [
+              'Buka menu <strong>Buat Laporan</strong> (atau klik tombol <strong>Laporkan Pencairan</strong> di Beranda).',
+              'Pastikan kotak jenis pelaporan terpilih <strong>Pencairan Dana</strong> (berwarna hijau teal).',
+              'Ketik <strong>Nama Siswa</strong>, <strong>Kelas</strong>, atau <strong>NISN</strong> pada kolom pencarian semi-otomatis, lalu <strong>klik nama siswa</strong> dari daftar yang muncul.',
+              'Seluruh data identitas dan nomor rekening otomatis terisi dan <strong>terkunci</strong> sesuai database SK Pemberian. <em>Hubungi Admin jika ada ketidaksesuaian data.</em>'
+            ]
+          },
+          {
+            title: 'Langkah 2 — Isi No. HP, Tanggal &amp; Nominal Pencairan',
+            icon: 'payments',
+            items: [
+              'Periksa atau perbarui <strong>No. HP / WhatsApp Aktif</strong>.',
+              'Pilih <strong>Tanggal Pencairan Dana</strong> sesuai tanggal transaksi penarikan pada struk/slip/mutasi buku.',
+              'Pilih <strong>Nominal Pencairan</strong> menggunakan tombol cepat (<strong>Rp 750.000</strong> atau <strong>Rp 375.000</strong>) atau ketik nominal dana yang diterima.'
+            ]
+          },
+          {
+            title: 'Langkah 3 — Unggah 2 Berkas Foto &amp; Kirim',
+            icon: 'cloud_upload',
+            items: [
+              '<strong>Upload 1:</strong> Foto/PDF halaman identitas &amp; nomor rekening pada <strong>Buku Rekening Tabungan</strong>.',
+              '<strong>Upload 2:</strong> Foto/PDF <strong>Bukti Pencairan</strong> (struk ATM, slip penarikan, atau mutasi buku tabungan). Foto otomatis dikompresi hingga <strong>&lt; 700 KB</strong>.',
+              'Isi kolom <strong>Keterangan</strong> jika ada catatan tambahan, lalu klik <strong>Kirim Laporan PIP</strong> dan tunggu konfirmasi berhasil.'
+            ]
+          },
+          {
+            title: 'Langkah 4 — Pantau Status Verifikasi',
+            icon: 'verified',
+            items: [
+              'Cek status verifikasi pada halaman <strong>Beranda &amp; Rekap</strong> (<em>Menunggu Verifikasi</em> &rarr; <em>Terverifikasi</em>).',
+              'Jika Admin menandai <strong>Perlu Perbaikan</strong> (misalnya foto struk buram), klik tombol <strong>Edit Laporan</strong> pada baris siswa untuk mengunggah ulang foto yang jelas.'
+            ]
+          }
+        ];
+
+        const headerTitle = isAkt
+          ? 'Panduan Pelaporan Aktivasi Rekening SimPel (SK Nominasi)'
+          : 'Panduan Pelaporan Pencairan Dana PIP (SK Pemberian)';
+        const headerDesc = isAkt
+          ? 'Diperuntukkan bagi siswa yang baru melakukan aktivasi rekening tabungan SimPel di bank penyalur dan belum menarik dana.'
+          : 'Diperuntukkan bagi siswa penerima SK Pemberian yang sudah mencairkan/menarik dana bantuan PIP melalui bank atau ATM.';
+
+        const stepsHtml = steps.map((st, idx) =>
+          '<article class="rounded-xl bg-white border border-light-outline-variant/40 p-4 shadow-xs flex flex-col gap-2.5">' +
+            '<div class="flex items-center gap-3">' +
+              '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-mono font-bold text-xs shrink-0 ' + numCls + '">' + (idx + 1) + '</span>' +
+              '<h3 class="font-headline font-bold text-sm sm:text-base text-light-on-surface flex items-center gap-2">' +
+                '<span class="material-symbols-outlined text-lg opacity-80" aria-hidden="true">' + st.icon + '</span>' +
+                '<span>' + st.title + '</span>' +
+              '</h3>' +
+            '</div>' +
+            '<ul class="list-disc pl-10 pr-2 flex flex-col gap-1.5 text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">' +
+              st.items.map(li => '<li>' + li + '</li>').join('') +
+            '</ul>' +
+          '</article>'
+        ).join('');
+
+        return '<div class="rounded-xl border p-4 sm:p-5 flex flex-col gap-4 ' + themeBg + '">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant/30 pb-3">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="self-start px-2.5 py-0.5 rounded-full font-label font-bold text-[11px] ' + badgeCls + '">' + (isAkt ? 'SK Nominasi • Aktivasi' : 'SK Pemberian • Pencairan') + '</span>' +
+              '<h2 class="font-headline font-bold text-base sm:text-lg text-light-on-surface">' + headerTitle + '</h2>' +
+              '<p class="text-xs text-light-on-surface-variant">' + headerDesc + '</p>' +
+            '</div>' +
+            '<button type="button" data-start-lapor="' + type + '" class="guide-start-lapor-btn shrink-0 inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full font-label font-bold text-xs shadow-xs transition-colors ' + btnCls + '">' +
+              '<span class="material-symbols-outlined text-base" aria-hidden="true">edit_document</span>' +
+              '<span>' + (isAkt ? 'Isi Laporan Aktivasi' : 'Isi Laporan Pencairan') + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="flex flex-col gap-3">' + stepsHtml + '</div>' +
+        '</div>';
+      }
+
+      let activeGuidePageTab = 'aktivasi';
+      let activeGuideModalTab = 'aktivasi';
+
+      function bindGuideStartButtons(container) {
+        if (!container) return;
+        container.querySelectorAll('.guide-start-lapor-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetJenis = btn.getAttribute('data-start-lapor');
+            closePanduanModal();
+            cancelEditMode();
+            document.getElementById('pipForm').reset();
+            syncActiveYearUI();
+            document.getElementById('submitSuccessBanner').classList.add('hidden');
+            document.getElementById('submitErrorBanner').classList.add('hidden');
+            setJenis(targetJenis === 'aktivasi' ? 'aktivasi' : 'pencairan');
+            switchView('lapor');
+          });
+        });
+      }
+
+      function renderGuidePage(tab) {
+        activeGuidePageTab = tab;
+        const box = document.getElementById('guidePageContent');
+        if (!box) return;
+        box.innerHTML = buildGuideHtml(tab, false);
+        bindGuideStartButtons(box);
+
+        document.querySelectorAll('.guide-page-tab').forEach(btn => {
+          const t = btn.getAttribute('data-guide-tab');
+          const active = t === tab;
+          if (active) {
+            btn.className = 'guide-page-tab inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full font-label font-bold text-xs sm:text-sm shadow-xs transition-colors ' +
+              (t === 'aktivasi' ? 'bg-cyan-700 text-white' : 'bg-teal-700 text-white');
+          } else {
+            btn.className = 'guide-page-tab inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-xs sm:text-sm transition-colors';
+          }
+        });
+      }
+
+      function renderGuideModal(tab) {
+        activeGuideModalTab = tab;
+        const box = document.getElementById('guideModalContent');
+        if (!box) return;
+        box.innerHTML = buildGuideHtml(tab, true);
+        bindGuideStartButtons(box);
+
+        document.querySelectorAll('.guide-modal-tab').forEach(btn => {
+          const t = btn.getAttribute('data-modal-guide-tab');
+          const active = t === tab;
+          if (active) {
+            btn.className = 'guide-modal-tab inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full font-label font-bold text-xs transition-colors ' +
+              (t === 'aktivasi' ? 'bg-cyan-700 text-white' : 'bg-teal-700 text-white');
+          } else {
+            btn.className = 'guide-modal-tab inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant/60 hover:bg-light-surface-container-low font-label font-bold text-xs transition-colors';
+          }
+        });
+      }
+
+      document.querySelectorAll('.guide-page-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderGuidePage(btn.getAttribute('data-guide-tab')));
+      });
+      document.querySelectorAll('.guide-modal-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderGuideModal(btn.getAttribute('data-modal-guide-tab')));
+      });
+
+      const panduanModal = document.getElementById('panduanModal');
+      const PANDUAN_HIDE_KEY = 'laporpip_hide_panduan_popup_v1';
+
+      function closePanduanModal() {
+        if (!panduanModal) return;
+        const chk = document.getElementById('chkDontShowPanduan');
+        if (chk && chk.checked) {
+          try { localStorage.setItem(PANDUAN_HIDE_KEY, '1'); } catch (e) {}
+        }
+        panduanModal.classList.add('hidden');
+      }
+
+      function openPanduanPopupOnLoad() {
+        renderGuidePage('aktivasi');
+        renderGuideModal('aktivasi');
+        let hidePopup = false;
+        try { hidePopup = localStorage.getItem(PANDUAN_HIDE_KEY) === '1'; } catch (e) {}
+        if (!hidePopup && panduanModal) {
+          panduanModal.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('btnClosePanduanModal').addEventListener('click', closePanduanModal);
+      document.getElementById('btnConfirmPanduanModal').addEventListener('click', closePanduanModal);
+      document.getElementById('btnOpenPanduanPage').addEventListener('click', () => {
+        closePanduanModal();
+        renderGuidePage(activeGuideModalTab);
+        switchView('panduan');
+      });
+      panduanModal.addEventListener('click', (e) => {
+        if (e.target === panduanModal) closePanduanModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panduanModal && !panduanModal.classList.contains('hidden')) {
+          closePanduanModal();
+        }
+      });
+
       // Init
+      openPanduanPopupOnLoad();
       renderAktivasiDownloadList();
       loadDataFromServer();
     })();
