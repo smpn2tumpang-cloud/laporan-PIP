@@ -91,9 +91,22 @@
     }
     .print-only { display: none; }
     html, body { max-width: 100%; overflow-x: hidden; }
+    .bg-dot-pattern {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .card-depth {
+      box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 8px 20px -6px rgba(15, 23, 42, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-depth:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -2px rgba(15, 23, 42, 0.08), 0 14px 28px -8px rgba(15, 23, 42, 0.1);
+    }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body class="bg-dot-pattern text-light-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Top Navigation Shell -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/30">
@@ -206,7 +219,7 @@
     <!-- Split Hero Action Cards dengan Ilustrasi -->
     <section aria-label="Pilihan pelaporan cepat" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch no-print">
       <!-- Card 1: Aktivasi Rekening (Cyan) -->
-      <article class="relative overflow-hidden bg-gradient-to-br from-cyan-700 to-cyan-900 text-white rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-700 to-cyan-900 text-white rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
         <div class="flex items-start justify-between gap-4">
           <div class="flex flex-col gap-3 flex-1">
             <div class="flex items-center gap-2.5">
@@ -235,7 +248,7 @@
       </article>
 
       <!-- Card 2: Pencairan Dana (Teal) -->
-      <article class="relative overflow-hidden bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
         <div class="flex items-start justify-between gap-4">
           <div class="flex flex-col gap-3 flex-1">
             <div class="flex items-center gap-2.5">
@@ -266,52 +279,57 @@
 
     <!-- Ringkasan Status & Statistik Aktivasi / Pencairan -->
     <section aria-label="Ringkasan rekapitulasi laporan" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 items-stretch no-print">
-      <article class="bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-indigo-200/70 border-l-4 border-l-indigo-600 flex items-center justify-between gap-2 min-w-0">
-        <div class="flex flex-col gap-0.5 min-w-0">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-3.5 sm:p-4 border border-indigo-200/70 border-l-4 border-l-indigo-600 flex items-center justify-between gap-2 min-w-0">
+        <span class="material-symbols-outlined text-6xl text-indigo-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">assignment</span>
+        <div class="flex flex-col gap-0.5 min-w-0 relative z-10">
           <span class="font-label font-bold text-[11px] sm:text-xs text-indigo-800 truncate">Total Masuk</span>
           <span id="statTotal" class="font-headline font-bold text-xl sm:text-2xl text-indigo-950 tabular-nums">0</span>
         </div>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 shrink-0 shadow-xs">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 shrink-0 shadow-xs relative z-10">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">assignment</span>
         </span>
       </article>
 
-      <article class="bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-cyan-200/80 border-l-4 border-l-cyan-600 flex items-center justify-between gap-2 min-w-0">
-        <div class="flex flex-col gap-0.5 min-w-0">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-3.5 sm:p-4 border border-cyan-200/80 border-l-4 border-l-cyan-600 flex items-center justify-between gap-2 min-w-0">
+        <span class="material-symbols-outlined text-6xl text-cyan-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">credit_card</span>
+        <div class="flex flex-col gap-0.5 min-w-0 relative z-10">
           <span class="font-label font-bold text-[11px] sm:text-xs text-cyan-800 truncate">Sudah Aktivasi</span>
           <span id="statAktivasi" class="font-headline font-bold text-xl sm:text-2xl text-cyan-900 tabular-nums">0</span>
         </div>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-100 text-cyan-800 shrink-0 shadow-xs">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-100 text-cyan-800 shrink-0 shadow-xs relative z-10">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">credit_card</span>
         </span>
       </article>
 
-      <article class="bg-gradient-to-br from-teal-50/90 to-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-teal-200/80 border-l-4 border-l-teal-600 flex items-center justify-between gap-2 min-w-0">
-        <div class="flex flex-col gap-0.5 min-w-0">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-teal-50/90 to-white rounded-xl p-3.5 sm:p-4 border border-teal-200/80 border-l-4 border-l-teal-600 flex items-center justify-between gap-2 min-w-0">
+        <span class="material-symbols-outlined text-6xl text-teal-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">payments</span>
+        <div class="flex flex-col gap-0.5 min-w-0 relative z-10">
           <span class="font-label font-bold text-[11px] sm:text-xs text-teal-800 truncate">Sudah Pencairan</span>
           <span id="statPencairan" class="font-headline font-bold text-xl sm:text-2xl text-teal-900 tabular-nums">0</span>
         </div>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-100 text-teal-800 shrink-0 shadow-xs">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-100 text-teal-800 shrink-0 shadow-xs relative z-10">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
         </span>
       </article>
 
-      <article class="bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-emerald-200/80 border-l-4 border-l-emerald-600 flex items-center justify-between gap-2 min-w-0">
-        <div class="flex flex-col gap-0.5 min-w-0">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-3.5 sm:p-4 border border-emerald-200/80 border-l-4 border-l-emerald-600 flex items-center justify-between gap-2 min-w-0">
+        <span class="material-symbols-outlined text-6xl text-emerald-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">verified</span>
+        <div class="flex flex-col gap-0.5 min-w-0 relative z-10">
           <span class="font-label font-bold text-[11px] sm:text-xs text-emerald-800 truncate">Terverifikasi</span>
           <span id="statVerified" class="font-headline font-bold text-xl sm:text-2xl text-emerald-900 tabular-nums">0</span>
         </div>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 shrink-0 shadow-xs">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 shrink-0 shadow-xs relative z-10">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span>
         </span>
       </article>
 
-      <article class="col-span-2 sm:col-span-1 bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-amber-200/80 border-l-4 border-l-amber-500 flex items-center justify-between gap-2 min-w-0">
-        <div class="flex flex-col gap-0.5 min-w-0">
+      <article class="col-span-2 sm:col-span-1 card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-3.5 sm:p-4 border border-amber-200/80 border-l-4 border-l-amber-500 flex items-center justify-between gap-2 min-w-0">
+        <span class="material-symbols-outlined text-6xl text-amber-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">hourglass_top</span>
+        <div class="flex flex-col gap-0.5 min-w-0 relative z-10">
           <span class="font-label font-bold text-[11px] sm:text-xs text-amber-800 truncate">Menunggu</span>
           <span id="statPending" class="font-headline font-bold text-xl sm:text-2xl text-amber-900 tabular-nums">0</span>
         </div>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-amber-700 shrink-0 shadow-xs">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-amber-700 shrink-0 shadow-xs relative z-10">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">hourglass_top</span>
         </span>
       </article>
@@ -702,7 +720,7 @@
           </label>
 
           <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer">
-            <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
+            <span id="labelUploadPencairanTitle" class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
             <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-container text-on-accent-container">
                 <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
@@ -765,8 +783,9 @@
     <!-- 4 KPI Cards + Progress Bar -->
     <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <!-- Total Target (Indigo) -->
-      <article class="bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-4 sm:p-5 shadow-sm border border-indigo-200/80 border-l-4 border-l-indigo-600 flex flex-col justify-between gap-3">
-        <div class="flex items-start justify-between gap-2">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-4 sm:p-5 border border-indigo-200/80 border-l-4 border-l-indigo-600 flex flex-col justify-between gap-3">
+        <span class="material-symbols-outlined text-7xl text-indigo-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">groups</span>
+        <div class="flex items-start justify-between gap-2 relative z-10">
           <div class="flex flex-col gap-0.5">
             <span class="font-label font-bold text-xs text-indigo-800">Total Siswa Target</span>
             <span id="belumStatTotal" class="font-headline font-bold text-2xl sm:text-3xl text-indigo-950 tabular-nums">0</span>
@@ -775,15 +794,16 @@
             <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
           </span>
         </div>
-        <div class="flex items-center justify-between gap-2 pt-2 border-t border-indigo-100">
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-indigo-100 relative z-10">
           <span class="text-xs text-indigo-700/90 font-medium">Sesuai TA &amp; Tahap aktif</span>
           <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-mono font-bold text-[11px]">100%</span>
         </div>
       </article>
 
       <!-- Sudah Melapor (Emerald) -->
-      <article class="bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-4 sm:p-5 shadow-sm border border-emerald-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between gap-3">
-        <div class="flex items-start justify-between gap-2">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-4 sm:p-5 border border-emerald-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between gap-3">
+        <span class="material-symbols-outlined text-7xl text-emerald-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">task_alt</span>
+        <div class="flex items-start justify-between gap-2 relative z-10">
           <div class="flex flex-col gap-0.5">
             <span class="font-label font-bold text-xs text-emerald-800">Sudah Melapor</span>
             <span id="belumStatSudah" class="font-headline font-bold text-2xl sm:text-3xl text-emerald-900 tabular-nums">0</span>
@@ -792,7 +812,7 @@
             <span class="material-symbols-outlined text-xl" aria-hidden="true">task_alt</span>
           </span>
         </div>
-        <div class="flex flex-col gap-1.5 pt-1">
+        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
           <div class="flex items-center justify-between text-xs">
             <span class="text-emerald-700/90 font-medium">Progres selesai</span>
             <span id="belumStatSudahPct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px]">0%</span>
@@ -804,8 +824,9 @@
       </article>
 
       <!-- Belum Aktivasi (Cyan) -->
-      <article class="bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-4 sm:p-5 shadow-sm border border-cyan-200/80 border-l-4 border-l-cyan-600 flex flex-col justify-between gap-3">
-        <div class="flex items-start justify-between gap-2">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-4 sm:p-5 border border-cyan-200/80 border-l-4 border-l-cyan-600 flex flex-col justify-between gap-3">
+        <span class="material-symbols-outlined text-7xl text-cyan-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">credit_card</span>
+        <div class="flex items-start justify-between gap-2 relative z-10">
           <div class="flex flex-col gap-0.5">
             <span class="font-label font-bold text-xs text-cyan-800">Belum Aktivasi</span>
             <span id="belumStatAktivasi" class="font-headline font-bold text-2xl sm:text-3xl text-cyan-900 tabular-nums">0</span>
@@ -814,7 +835,7 @@
             <span class="material-symbols-outlined text-xl" aria-hidden="true">credit_card</span>
           </span>
         </div>
-        <div class="flex flex-col gap-1.5 pt-1">
+        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
           <div class="flex items-center justify-between text-xs">
             <span id="belumStatAktivasiSub" class="text-cyan-800/80 font-medium truncate">Dari 0 siswa aktivasi</span>
             <span id="belumStatAktivasiPct" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-mono font-bold text-[11px] shrink-0">0%</span>
@@ -826,8 +847,9 @@
       </article>
 
       <!-- Belum Pencairan (Amber) -->
-      <article class="bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-4 sm:p-5 shadow-sm border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-3">
-        <div class="flex items-start justify-between gap-2">
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-4 sm:p-5 border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-3">
+        <span class="material-symbols-outlined text-7xl text-amber-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">payments</span>
+        <div class="flex items-start justify-between gap-2 relative z-10">
           <div class="flex flex-col gap-0.5">
             <span class="font-label font-bold text-xs text-amber-800">Belum Pencairan</span>
             <span id="belumStatPencairan" class="font-headline font-bold text-2xl sm:text-3xl text-amber-900 tabular-nums">0</span>
@@ -836,7 +858,7 @@
             <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
           </span>
         </div>
-        <div class="flex flex-col gap-1.5 pt-1">
+        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
           <div class="flex items-center justify-between text-xs">
             <span id="belumStatPencairanSub" class="text-amber-800/80 font-medium truncate">Dari 0 siswa pencairan</span>
             <span id="belumStatPencairanPct" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono font-bold text-[11px] shrink-0">0%</span>
@@ -1515,7 +1537,13 @@
 
         labelTanggal.innerHTML = (isP ? 'Tanggal Pencairan Dana' : 'Tanggal Aktivasi Rekening') + ' <span class="text-light-error">*</span>';
         nominalGroup.classList.toggle('hidden', !isP);
-        uploadPencairanGroup.classList.toggle('hidden', !isP);
+        uploadPencairanGroup.classList.remove('hidden');
+        const lblUploadP = document.getElementById('labelUploadPencairanTitle');
+        if (lblUploadP) {
+          lblUploadP.innerHTML = isP
+            ? 'Upload Foto/Dokumen Bukti Pencairan'
+            : 'Upload Foto/Dokumen Bukti Pencairan <span class="text-light-on-surface-variant font-normal">(Opsional — jika langsung cair)</span>';
+        }
 
         if (state.selectedStudentJenis && !matchesSelectedJenis(state.selectedStudentJenis, jenis)) {
           btnClearStudent.click();
@@ -2648,9 +2676,7 @@
 
         try {
           const fileRekening = await fileToBase64Obj(document.getElementById('fFileRekening'));
-          const filePencairan = state.jenis === 'pencairan'
-            ? await fileToBase64Obj(document.getElementById('fFilePencairan'))
-            : null;
+          const filePencairan = await fileToBase64Obj(document.getElementById('fFilePencairan'));
 
           const isEdit = Boolean(state.editingReportId);
           const payload = {
@@ -3883,6 +3909,7 @@
             visual: visualStep3Akt,
             items: [
               'Klik kotak <strong>Upload Foto/Dokumen Buku Rekening Tabungan</strong>, lalu pilih foto dari kamera/galeri HP (atau PDF maks. 5 MB). Foto otomatis dikompresi hingga <strong>&lt; 700 KB</strong>.',
+              '<em>Opsional:</em> Jika siswa langsung menerima pencairan dana, Anda juga dapat sekalian mengunggah <strong>Foto Bukti Pencairan</strong> pada kotak di sebelahnya (tidak wajib).',
               'Tambahkan <strong>Keterangan</strong> bila perlu (opsional), lalu klik tombol <strong>Kirim Laporan PIP</strong>.',
               'Tunggu beberapa detik hingga muncul notifikasi hijau <strong>Laporan PIP Berhasil Dikirim</strong>.'
             ]
