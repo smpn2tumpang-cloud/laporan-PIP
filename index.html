@@ -1011,6 +1011,64 @@
 
   <!-- VIEW 2C: PANDUAN PENGISIAN PELAPORAN PIP -->
   <main id="viewPanduan" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+    <!-- Keterangan Pembuatan Surat Keterangan Aktivasi PIP (Paling Atas Panduan) -->
+    <section aria-label="Panduan Pembuatan Surat Keterangan Aktivasi PIP" class="card-depth bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-50 rounded-xl p-5 sm:p-6 shadow-sm border border-cyan-200/80 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-700 text-white shrink-0 shadow-xs">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">picture_as_pdf</span>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-label font-bold text-[11px]">
+              Khusus Siswa Aktivasi • Sebelum ke Bank BRI
+            </span>
+            <h2 class="font-headline font-bold text-base sm:text-xl text-light-on-surface">
+              Cara Membuat &amp; Mengunduh Surat Keterangan Aktivasi PIP (PDF A4)
+            </h2>
+          </div>
+        </div>
+        <button type="button" id="btnJumpToSuket" class="self-start sm:self-center inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white font-label font-bold text-xs whitespace-nowrap shadow-xs transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+          <span>Buat Surat di Beranda</span>
+        </button>
+      </div>
+
+      <p class="font-body text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
+        Siswa yang masuk daftar <strong>Aktivasi Rekening (SK Nominasi)</strong> dapat langsung mencetak Surat Keterangan resmi sekolah secara mandiri dari aplikasi ini tanpa perlu meminta surat manual ke sekolah:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white/95 rounded-lg p-3.5 border border-cyan-200/70 flex flex-col gap-1.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cyan-700 text-white font-label font-bold text-xs">1</span>
+          <h3 class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Buka Menu Beranda</h3>
+          <p class="font-body text-xs text-light-on-surface-variant leading-relaxed">
+            Masuk ke halaman <strong>Beranda</strong>, lalu temukan kotak <strong>Unduh Surat Keterangan Aktivasi Rekening Tabungan SimPel</strong>.
+          </p>
+        </div>
+        <div class="bg-white/95 rounded-lg p-3.5 border border-cyan-200/70 flex flex-col gap-1.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cyan-700 text-white font-label font-bold text-xs">2</span>
+          <h3 class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Cari Nama / NISN</h3>
+          <p class="font-body text-xs text-light-on-surface-variant leading-relaxed">
+            Ketik nama atau NISN siswa pada kolom pencarian (khusus siswa berstatus <strong>Aktivasi</strong>), lalu klik nama siswa yang sesuai.
+          </p>
+        </div>
+        <div class="bg-white/95 rounded-lg p-3.5 border border-cyan-200/70 flex flex-col gap-1.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cyan-700 text-white font-label font-bold text-xs">3</span>
+          <h3 class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Cek Pratinjau Data</h3>
+          <p class="font-body text-xs text-light-on-surface-variant leading-relaxed">
+            Pastikan Nama, Jenis Kelamin, Kelas, Nomor Virtual Account, dan Nomor Rekening pada kotak pratinjau sudah sesuai.
+          </p>
+        </div>
+        <div class="bg-white/95 rounded-lg p-3.5 border border-cyan-200/70 flex flex-col gap-1.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cyan-700 text-white font-label font-bold text-xs">4</span>
+          <h3 class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Unduh &amp; Cetak A4</h3>
+          <p class="font-body text-xs text-light-on-surface-variant leading-relaxed">
+            Klik <strong>Unduh Surat Keterangan (PDF)</strong>, lalu cetak di kertas <strong>A4</strong> sebagai syarat aktivasi rekening SimPel di <strong>Bank BRI</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="bg-gradient-to-br from-white via-sky-50/70 to-teal-50/60 rounded-xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/40 flex flex-col gap-3">
       <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">
         <span class="material-symbols-outlined text-sm" aria-hidden="true">menu_book</span>
@@ -1344,7 +1402,7 @@
 
       // Pengaturan default Surat Keterangan Aktivasi PIP (diambil dari sheet Pengaturan)
       const DEFAULT_SUKET_SETTINGS = {
-        nomorSurat: '400.3.5.6/     /35.07.33.2007/2026',
+        nomorSurat: '400.3.5.6/   /35.07.33.2007/2026',
         kepsekNama: 'NUNUK PUJI RAHAYU, S.Pd., M.Pd.',
         kepsekNip: '196804161989012003',
         kepsekPangkat: 'Pembina Utama Muda, IV/c',
@@ -3684,6 +3742,20 @@
             dropdown.classList.add('hidden');
           }
         });
+
+        const btnJumpToSuket = document.getElementById('btnJumpToSuket');
+        if (btnJumpToSuket) {
+          btnJumpToSuket.addEventListener('click', () => {
+            switchView('rekap');
+            setTimeout(() => {
+              const target = document.getElementById('suketSearchInput');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.focus();
+              }
+            }, 120);
+          });
+        }
 
         if (btnDownload) {
           btnDownload.addEventListener('click', async () => {
