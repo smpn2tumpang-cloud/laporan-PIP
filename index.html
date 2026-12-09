@@ -2444,6 +2444,30 @@
         showToast('File Word (.doc) resmi berhasil diunduh.', 'success');
       });
 
+      // Cek apakah siswa sudah melapor untuk kategori (aktivasi/pencairan), tahap, dan tahun yang sama
+      function findExistingReportForStudent(student, targetJenis) {
+        if (!student) return null;
+        const targetYear = String(student.tahunAnggaran || state.activeYear).trim();
+        const targetTahap = String(student.tahap || '').trim().toLowerCase();
+        const targetNisn = String(student.nisn || '').trim();
+        const targetNama = String(student.nama || '').trim().toLowerCase();
+        const targetJenisKey = targetJenis === 'aktivasi' ? 'aktivasi' : 'pencairan';
+
+        return state.reports.find(r => {
+          const rYear = String(r.tahunAnggaran || state.activeYear).trim();
+          const rTahap = String(r.tahap || '').trim().toLowerCase();
+          const rJenisKey = String(r.jenis || '').toLowerCase().includes('aktivasi') ? 'aktivasi' : 'pencairan';
+          const rNisn = String(r.nisn || '').trim();
+          const rNama = String(r.nama || '').trim().toLowerCase();
+
+          const sameStudent = (targetNisn && rNisn)
+            ? (rNisn === targetNisn)
+            : (targetNama && rNama === targetNama);
+
+          return sameStudent && rYear === targetYear && rTahap === targetTahap && rJenisKey === targetJenisKey;
+        }) || null;
+      }
+
       // Semi-Automatic Student Autocomplete (difilter sesuai Jenis Pelaporan yang dipilih)
       function matchesSelectedJenis(studentJenis, targetJenis) {
         const sJenis = String(studentJenis || '').trim().toLowerCase();
@@ -2502,6 +2526,22 @@
             const aktBadge = isFromAktivasi
               ? '<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-bold text-[10px]">Aktivasi</span>'
               : '';
+            const existingRep = findExistingReportForStudent(s, state.jenis);
+            if (existingRep) {
+              const stLabel = existingRep.status === 'Terverifikasi'
+                ? 'Sudah Lapor • Terverifikasi'
+                : (existingRep.status === 'Perlu Perbaikan' ? 'Sudah Lapor • Perlu Perbaikan' : 'Sudah Lapor • Menunggu');
+              const stCls = existingRep.status === 'Terverifikasi'
+                ? 'bg-success-container text-on-success-container'
+                : (existingRep.status === 'Perlu Perbaikan' ? 'bg-light-error-container text-light-on-error-container' : 'bg-warning-container text-on-warning-container');
+              return '<button type="button" disabled class="w-full text-left px-3.5 py-2.5 bg-slate-100/80 opacity-75 cursor-not-allowed flex items-center justify-between gap-2">' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<span class="font-semibold text-sm text-light-on-surface-variant truncate">' + escapeHtml(s.nama) + '</span>' +
+                  '<span class="font-mono text-xs text-light-outline truncate">NISN ' + escapeHtml(s.nisn) + ' • ' + escapeHtml(s.kelas) + (s.tahap ? ' • ' + escapeHtml(s.tahap) : '') + '</span>' +
+                '</div>' +
+                '<span class="px-2.5 py-0.5 rounded-full font-label font-bold text-[11px] shrink-0 ' + stCls + '">' + escapeHtml(stLabel) + '</span>' +
+              '</button>';
+            }
             return '<button type="button" data-idx="' + idx + '" class="student-opt w-full text-left px-3.5 py-2.5 hover:bg-light-surface-container-low flex items-center justify-between gap-2 transition-colors">' +
               '<div class="flex flex-col">' +
                 '<span class="font-semibold text-sm text-light-on-surface">' + escapeHtml(s.nama) + '</span>' +
@@ -2513,8 +2553,11 @@
 
           studentDropdown.innerHTML = (showAktivasiFallback ? opsiBFooterHtml + listHtml : listHtml + opsiBFooterHtml);
 
-          studentDropdown.querySelectorAll('.student-opt').forEach((optBtn, idx) => {
-            optBtn.addEventListener('click', () => selectStudent(matches[idx]));
+          studentDropdown.querySelectorAll('.student-opt').forEach((optBtn) => {
+            const idx = parseInt(optBtn.getAttribute('data-idx'), 10);
+            if (!isNaN(idx) && matches[idx]) {
+              optBtn.addEventListener('click', () => selectStudent(matches[idx]));
+            }
           });
         }
 
@@ -2804,6 +2847,27 @@
         if (!kelas || !tahap || !jk || !nik || !ortu || !hp || !rekening || !tanggal) {
           showToast('Mohon lengkapi seluruh kolom bertanda bintang (*).', 'error');
           return;
+        }
+
+        if (!state.editingReportId) {
+          const dup = findExistingReportForStudent({
+            nama,
+            nisn,
+            tahap,
+            tahunAnggaran: document.getElementById('fTahunAnggaran').value.trim() || state.activeYear
+          }, state.jenis);
+          if (dup) {
+            const jenisTxt = state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana';
+            const msg = dup.status === 'Perlu Perbaikan'
+              ? 'Siswa ini sudah memiliki laporan ' + jenisTxt + ' pada ' + tahap + ' berstatus "Perlu Perbaikan". Silakan gunakan tombol Edit Laporan di Beranda.'
+              : 'Siswa ini sudah melaporkan ' + jenisTxt + ' pada ' + tahap + ' (' + (dup.status || 'Menunggu Verifikasi') + '). Maksimal 1 kali laporan per kategori pada tahap dan tahun yang sama.';
+            const errBanner = document.getElementById('submitErrorBanner');
+            document.getElementById('errorDetailText').textContent = msg;
+            errBanner.classList.remove('hidden');
+            errBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(msg, 'error');
+            return;
+          }
         }
 
         const btnSubmit = document.getElementById('btnSubmitForm');
