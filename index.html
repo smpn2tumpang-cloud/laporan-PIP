@@ -335,23 +335,73 @@
       </article>
     </section>
 
-    <!-- Fitur Download Surat Keterangan Aktivasi Rekening SimPel (Multi-File) -->
-    <section aria-label="Unduh Surat Keterangan Aktivasi Rekening" class="bg-gradient-to-r from-cyan-50 via-sky-50 to-indigo-50 border border-cyan-200/80 rounded-xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 no-print">
-      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-        <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-700 text-white shadow-sm shrink-0">
-          <span class="material-symbols-outlined text-2xl" aria-hidden="true">cloud_download</span>
-        </span>
-        <div class="flex flex-col gap-0.5 min-w-0">
-          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-cyan-800">Dokumen Pendukung Aktivasi</span>
-          <h2 class="font-headline font-semibold text-sm sm:text-base text-light-on-surface leading-snug">
-            Download Surat Keterangan Aktivasi Rekening Tabungan SimPel
-          </h2>
-          <p class="font-body text-xs text-light-on-surface-variant">
-            Khusus untuk siswa yang baru Aktivasi — pilih file yang sesuai di bawah ini:
-          </p>
+    <!-- Fitur Unduh Surat Keterangan Aktivasi Rekening PIP (Mail Merge PDF A4) -->
+    <section aria-label="Unduh Surat Keterangan Aktivasi Rekening" class="card-depth bg-gradient-to-r from-cyan-50 via-sky-50 to-indigo-50 border border-cyan-200/80 rounded-xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-700 text-white shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">picture_as_pdf</span>
+          </span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label font-bold text-[11px] uppercase tracking-wider text-cyan-800">Surat Keterangan Aktivasi PIP • PDF A4</span>
+              <span id="suketStudentCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-label font-bold text-[10px]">0 siswa aktivasi</span>
+            </div>
+            <h2 class="font-headline font-semibold text-sm sm:text-base text-light-on-surface leading-snug">
+              Unduh Surat Keterangan Aktivasi Rekening Tabungan SimPel
+            </h2>
+            <p class="font-body text-xs text-light-on-surface-variant">
+              Khusus siswa berstatus <strong>Aktivasi</strong> — cari nama atau NISN siswa untuk membuat surat resmi otomatis dalam format PDF A4.
+            </p>
+          </div>
+        </div>
+        <div class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg bg-white/90 border border-cyan-200/80 text-[11px] font-body text-light-on-surface-variant">
+          No. Surat: <span id="suketNomorBadge" class="font-label font-bold text-cyan-900">-</span>
         </div>
       </div>
-      <div id="aktivasiDownloadList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-lg text-cyan-700 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person_search</span>
+          <input id="suketSearchInput" type="text" autocomplete="off" placeholder="Ketik nama atau NISN siswa berstatus Aktivasi..." class="w-full min-h-11 pl-10 pr-10 py-2.5 rounded-lg bg-white border border-cyan-200 text-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-cyan-600">
+          <button type="button" id="btnClearSuketStudent" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full items-center justify-center text-light-on-surface-variant hover:bg-cyan-100" title="Hapus pilihan">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+          </button>
+          <div id="suketStudentDropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 max-h-64 overflow-y-auto rounded-xl bg-white border border-cyan-200 shadow-lg divide-y divide-light-surface-container"></div>
+        </div>
+
+        <button type="button" id="btnDownloadSuketPdf" disabled class="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 disabled:bg-cyan-700/40 disabled:cursor-not-allowed text-white font-label font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+          <span id="btnDownloadSuketPdfText">Unduh Surat Keterangan (PDF)</span>
+        </button>
+      </div>
+
+      <div id="suketSelectedPreview" class="hidden rounded-lg bg-white/95 border border-cyan-200/80 p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">Nama Siswa</span>
+          <span id="suketPrevNama" class="font-semibold text-light-on-surface truncate">-</span>
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">Jenis Kelamin</span>
+          <span id="suketPrevJk" class="font-semibold text-light-on-surface truncate">-</span>
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">Kelas</span>
+          <span id="suketPrevKelas" class="font-semibold text-light-on-surface truncate">-</span>
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">No. Virtual Account</span>
+          <span id="suketPrevVa" class="font-mono font-semibold text-light-on-surface truncate">-</span>
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">No. Rekening</span>
+          <span id="suketPrevRek" class="font-mono font-semibold text-light-on-surface truncate">-</span>
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="text-[10px] font-label font-bold uppercase text-light-on-surface-variant">Penanda Tangan</span>
+          <span id="suketPrevKepsek" class="font-semibold text-cyan-900 truncate">-</span>
+        </div>
+      </div>
     </section>
 
     <!-- Tabel & Kartu Riwayat Laporan -->
@@ -1292,14 +1342,15 @@
       // URL Web App Google Apps Script
       const GAS_URL = 'https://script.google.com/macros/s/AKfycbwAjTYrGm5sn_vSf-to97vH3rSWg3nbqtxkhewAAxmgQX8mz9nPP_iKcLCijEzBdWN0/exec';
 
-      // Daftar File Download Surat Keterangan Aktivasi Rekening SimPel (dapat ditambah/ubah sesuai kebutuhan)
-      const SURAT_AKTIVASI_FILES = [
-        {
-          title: 'Surat Keterangan Aktivasi SimPel',
-          desc: 'Format PDF • Khusus Aktivasi Rekening',
-          url: './SuketPIP.pdf'
-        }
-      ];
+      // Pengaturan default Surat Keterangan Aktivasi PIP (diambil dari sheet Pengaturan)
+      const DEFAULT_SUKET_SETTINGS = {
+        nomorSurat: '400.3.5.1/   /35.07.33.2007/2026',
+        kepsekNama: 'NUNUK PUJI RAHAYU, S.Pd., M.Pd.',
+        kepsekNip: '196804161989012003',
+        kepsekPangkat: 'Pembina Utama Muda, IV/c',
+        kepsekJabatan: 'Kepala Sekolah',
+        kepsekSatuanPendidikan: 'SMP Negeri 2 Tumpang'
+      };
 
       // Data contoh fallback apabila preview offline / belum ada data di Spreadsheet
       const FALLBACK_STUDENTS = [
@@ -1348,6 +1399,8 @@
         belumKelas: 'Semua',
         belumTahap: 'Semua',
         belumSearch: '',
+        suket: { ...DEFAULT_SUKET_SETTINGS },
+        suketSelectedStudent: null,
         belumPage: 1,
         belumPageSize: 15
       };
@@ -1603,6 +1656,9 @@
             if (Array.isArray(json.availableTahap) && json.availableTahap.length > 0) {
               state.availableTahap = json.availableTahap;
             }
+            if (json.suket && typeof json.suket === 'object') {
+              state.suket = { ...DEFAULT_SUKET_SETTINGS, ...json.suket };
+            }
             if (Array.isArray(json.students)) {
               state.students = json.students;
             }
@@ -1647,6 +1703,7 @@
           if (refreshText) refreshText.textContent = 'Muat Ulang';
         }
         syncActiveYearUI();
+        renderSuketAktivasiPanel();
         populateKelasDropdown();
         renderReports();
         renderBelumView();
@@ -3263,26 +3320,349 @@
         }
       });
 
-      function renderAktivasiDownloadList() {
-        const container = document.getElementById('aktivasiDownloadList');
-        if (!container) return;
-        container.innerHTML = SURAT_AKTIVASI_FILES.map(item =>
-          '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener" download class="group flex items-center justify-between gap-3 p-3.5 rounded-lg bg-white/95 hover:bg-white border border-cyan-200/80 hover:border-cyan-600 shadow-xs hover:shadow-sm transition-all">' +
-            '<div class="flex items-center gap-3 min-w-0">' +
-              '<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-100 text-cyan-800 group-hover:bg-cyan-700 group-hover:text-white transition-colors shrink-0">' +
-                '<span class="material-symbols-outlined text-xl" aria-hidden="true">description</span>' +
-              '</span>' +
-              '<div class="flex flex-col min-w-0">' +
-                '<span class="font-label font-bold text-xs sm:text-sm text-light-on-surface group-hover:text-cyan-800 truncate">' + escapeHtml(item.title) + '</span>' +
-                '<span class="font-body text-[11px] text-light-on-surface-variant truncate">' + escapeHtml(item.desc) + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cyan-700 text-white group-hover:bg-cyan-800 shrink-0 transition-colors" title="Unduh File">' +
-              '<span class="material-symbols-outlined text-lg" aria-hidden="true">download_for_offline</span>' +
-            '</span>' +
-          '</a>'
-        ).join('');
+      // ============================================================
+      // MAIL MERGE SURAT KETERANGAN AKTIVASI REKENING PIP (PDF A4)
+      // ============================================================
+      function getSuketAktivasiStudents() {
+        return getStudentsForActiveYear().filter(s =>
+          String(s.jenis || '').toLowerCase().includes('aktivasi')
+        );
       }
+
+      function formatJenisKelaminLengkap(jk) {
+        const v = String(jk || '').trim().toUpperCase();
+        if (v === 'L' || v === 'LAKI-LAKI') return 'Laki-laki';
+        if (v === 'P' || v === 'PEREMPUAN') return 'Perempuan';
+        return String(jk || '-').trim() || '-';
+      }
+
+      function formatTanggalIndonesia(dateObj) {
+        const bulan = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      function loadImageAsDataUrl(url) {
+        return fetch(url)
+          .then(res => {
+            if (!res.ok) return null;
+            return res.blob();
+          })
+          .then(blob => {
+            if (!blob) return null;
+            return new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result || null);
+              reader.onerror = () => resolve(null);
+              reader.readAsDataURL(blob);
+            });
+          })
+          .catch(() => null);
+      }
+
+      function renderSuketAktivasiPanel() {
+        const list = getSuketAktivasiStudents();
+        const badgeCount = document.getElementById('suketStudentCountBadge');
+        const nomorBadge = document.getElementById('suketNomorBadge');
+        if (badgeCount) badgeCount.textContent = list.length + ' siswa aktivasi';
+        if (nomorBadge) nomorBadge.textContent = (state.suket && state.suket.nomorSurat) ? state.suket.nomorSurat : '-';
+
+        if (state.suketSelectedStudent) {
+          const stillExists = list.find(s =>
+            (s.nisn && s.nisn === state.suketSelectedStudent.nisn) ||
+            (s.nama && s.nama === state.suketSelectedStudent.nama && s.kelas === state.suketSelectedStudent.kelas)
+          );
+          if (stillExists) {
+            selectSuketStudent(stillExists);
+          } else {
+            clearSuketSelection();
+          }
+        }
+      }
+
+      function selectSuketStudent(student) {
+        state.suketSelectedStudent = student;
+        const input = document.getElementById('suketSearchInput');
+        const dropdown = document.getElementById('suketStudentDropdown');
+        const btnClear = document.getElementById('btnClearSuketStudent');
+        const btnDownload = document.getElementById('btnDownloadSuketPdf');
+        const preview = document.getElementById('suketSelectedPreview');
+
+        if (input) input.value = student.nama + ' (' + (student.kelas || '-') + ')';
+        if (dropdown) dropdown.classList.add('hidden');
+        if (btnClear) {
+          btnClear.classList.remove('hidden');
+          btnClear.classList.add('inline-flex');
+        }
+        if (btnDownload) btnDownload.disabled = false;
+
+        if (preview) {
+          preview.classList.remove('hidden');
+          document.getElementById('suketPrevNama').textContent = student.nama || '-';
+          document.getElementById('suketPrevJk').textContent = formatJenisKelaminLengkap(student.jk);
+          document.getElementById('suketPrevKelas').textContent = student.kelas || '-';
+          document.getElementById('suketPrevVa').textContent = student.va || '-';
+          document.getElementById('suketPrevRek').textContent = student.rekening || '-';
+          document.getElementById('suketPrevKepsek').textContent = (state.suket && state.suket.kepsekNama) ? state.suket.kepsekNama : '-';
+        }
+      }
+
+      function clearSuketSelection() {
+        state.suketSelectedStudent = null;
+        const input = document.getElementById('suketSearchInput');
+        const dropdown = document.getElementById('suketStudentDropdown');
+        const btnClear = document.getElementById('btnClearSuketStudent');
+        const btnDownload = document.getElementById('btnDownloadSuketPdf');
+        const preview = document.getElementById('suketSelectedPreview');
+
+        if (input) input.value = '';
+        if (dropdown) dropdown.classList.add('hidden');
+        if (btnClear) {
+          btnClear.classList.add('hidden');
+          btnClear.classList.remove('inline-flex');
+        }
+        if (btnDownload) btnDownload.disabled = true;
+        if (preview) preview.classList.add('hidden');
+      }
+
+      function renderSuketDropdown(query) {
+        const dropdown = document.getElementById('suketStudentDropdown');
+        if (!dropdown) return;
+        const q = String(query || '').trim().toLowerCase();
+        const all = getSuketAktivasiStudents();
+        const filtered = q
+          ? all.filter(s =>
+              String(s.nama || '').toLowerCase().includes(q) ||
+              String(s.nisn || '').toLowerCase().includes(q) ||
+              String(s.kelas || '').toLowerCase().includes(q)
+            )
+          : all.slice(0, 30);
+
+        if (filtered.length === 0) {
+          dropdown.innerHTML = '<div class="p-3.5 text-xs text-light-on-surface-variant text-center">Tidak ada siswa berstatus Aktivasi yang cocok.</div>';
+          dropdown.classList.remove('hidden');
+          return;
+        }
+
+        dropdown.innerHTML = '';
+        filtered.slice(0, 40).forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3.5 py-2.5 hover:bg-cyan-50 transition-colors flex items-center justify-between gap-3';
+          btn.innerHTML =
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-label font-bold text-xs sm:text-sm text-light-on-surface truncate">' + escapeHtml(s.nama) + '</span>' +
+              '<span class="font-body text-[11px] text-light-on-surface-variant truncate">Kelas ' + escapeHtml(s.kelas || '-') + ' • NISN ' + escapeHtml(s.nisn || '-') + ' • Rek: ' + escapeHtml(s.rekening || '-') + '</span>' +
+            '</div>' +
+            '<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-label font-semibold text-[10px] shrink-0">' + escapeHtml(s.tahap || 'Aktivasi') + '</span>';
+          btn.addEventListener('click', () => selectSuketStudent(s));
+          dropdown.appendChild(btn);
+        });
+        dropdown.classList.remove('hidden');
+      }
+
+      async function generateSuketAktivasiPdf(student) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Library PDF belum termuat. Silakan muat ulang halaman.', 'error');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const suket = { ...DEFAULT_SUKET_SETTINGS, ...(state.suket || {}) };
+
+        const [logoData, stempelData, ttdData] = await Promise.all([
+          loadImageAsDataUrl('./logo.png'),
+          loadImageAsDataUrl('./stempel.png'),
+          loadImageAsDataUrl('./ttd.png')
+        ]);
+
+        const pageW = 210;
+        const marginL = 20;
+        const marginR = 20;
+        const contentW = pageW - marginL - marginR;
+
+        // 1. Kop Surat
+        if (logoData) {
+          doc.addImage(logoData, 'PNG', marginL, 14, 20, 24.2);
+        }
+
+        const headerCenterX = logoData ? 115 : pageW / 2;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.text('PEMERINTAH KABUPATEN MALANG', headerCenterX, 18.5, { align: 'center' });
+        doc.text('DINAS PENDIDIKAN', headerCenterX, 24, { align: 'center' });
+        doc.setFontSize(16);
+        doc.text('SMP NEGERI 2 TUMPANG', headerCenterX, 30.5, { align: 'center' });
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text('Jl. Pulungdowo RT. 7 RW. 1 Desa Pulungdowo Kecamatan Tumpang Kabupaten Malang 65156', headerCenterX, 35.5, { align: 'center' });
+        doc.text('Pos El: espero_tumpang@yahoo.co.id', headerCenterX, 39.5, { align: 'center' });
+
+        // Garis pemisah ganda kop surat
+        doc.setLineWidth(0.9);
+        doc.line(marginL, 42, pageW - marginR, 42);
+        doc.setLineWidth(0.3);
+        doc.line(marginL, 43.2, pageW - marginR, 43.2);
+
+        // 2. Judul & Nomor Surat
+        let y = 54;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('SURAT KETERANGAN', pageW / 2, y, { align: 'center' });
+
+        y += 5.5;
+        doc.text('AKTIVASI REKENING TABUNGAN PIP', pageW / 2, y, { align: 'center' });
+
+        y += 5.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.text('Nomor : ' + (suket.nomorSurat || '-'), pageW / 2, y, { align: 'center' });
+
+        // 3. Identitas Penanda Tangan
+        y += 12;
+        doc.text('Yang bertanda tangan di bawah ini:', marginL, y);
+        y += 7;
+
+        const labelX = marginL + 8;
+        const colonX = marginL + 52;
+        const valX = marginL + 56;
+        const lineH = 6.2;
+
+        const drawKvRow = (label, value, isBold) => {
+          doc.setFont('helvetica', 'normal');
+          doc.text(label, labelX, y);
+          doc.text(':', colonX, y);
+          doc.setFont('helvetica', isBold ? 'bold' : 'normal');
+          doc.text(String(value || '-'), valX, y);
+          y += lineH;
+        };
+
+        drawKvRow('Nama', suket.kepsekNama, true);
+        drawKvRow('NIP.', suket.kepsekNip, false);
+        drawKvRow('Pangkat/Golongan', suket.kepsekPangkat, false);
+        drawKvRow('Jabatan', suket.kepsekJabatan, false);
+        drawKvRow('Satuan Pendidikan', suket.kepsekSatuanPendidikan, false);
+
+        // 4. Identitas Siswa
+        y += 5;
+        doc.setFont('helvetica', 'normal');
+        doc.text('dengan ini menerangkan bahwa:', marginL, y);
+        y += 7;
+
+        drawKvRow('Nama Siswa', student.nama || '-', true);
+        drawKvRow('Jenis Kelamin', formatJenisKelaminLengkap(student.jk), false);
+        drawKvRow('Kelas', student.kelas || '-', false);
+        drawKvRow('Nomor Virtual Account', student.va || '-', false);
+        drawKvRow('Nomor Rekening', student.rekening || '-', false);
+
+        // 5. Paragraf Keterangan & Penutup
+        y += 6;
+        const tahunPip = student.tahunAnggaran || state.activeYear || '2026';
+        const p1 = 'dengan ini menerangkan bahwa siswa tersebut adalah benar Siswa SMP Negeri 2 Tumpang dan yang bersangkutan sebagai Penerima PIP Tahun ' + tahunPip + ':';
+        const p1Lines = doc.splitTextToSize(p1, contentW);
+        doc.setFont('helvetica', 'normal');
+        doc.text(p1Lines, marginL, y);
+        y += p1Lines.length * 5.8 + 4;
+
+        const p2 = 'Demikian surat keterangan ini dibuat untuk digunakan sebagai salah satu persyaratan untuk melakukan aktivasi rekening tabungan SimPel PIP di bank penyalur (Bank BRI).';
+        const p2Lines = doc.splitTextToSize(p2, contentW);
+        doc.text(p2Lines, marginL, y);
+        y += p2Lines.length * 5.8 + 14;
+
+        // 6. Blok Tanda Tangan & Stempel
+        const sigX = 118;
+        doc.text('Tumpang, ' + formatTanggalIndonesia(new Date()), sigX, y);
+        y += 6;
+        doc.text((suket.kepsekJabatan || 'Kepala Sekolah') + ',', sigX, y);
+
+        const sigImgY = y + 1;
+        if (stempelData) {
+          doc.addImage(stempelData, 'PNG', sigX - 18, sigImgY - 3, 33, 33);
+        }
+        if (ttdData) {
+          doc.addImage(ttdData, 'PNG', sigX + 2, sigImgY + 2, 42, 23);
+        }
+
+        y += 28;
+        doc.setFont('helvetica', 'bold');
+        const kepsekNama = suket.kepsekNama || '-';
+        doc.text(kepsekNama, sigX, y);
+        const namaW = doc.getTextWidth(kepsekNama);
+        doc.setLineWidth(0.35);
+        doc.line(sigX, y + 0.8, sigX + namaW, y + 0.8);
+
+        y += 5.5;
+        doc.setFont('helvetica', 'normal');
+        const pangkatUtama = String(suket.kepsekPangkat || '').split(',')[0].trim() || '-';
+        doc.text(pangkatUtama, sigX, y);
+
+        y += 5.5;
+        doc.text('NIP. ' + (suket.kepsekNip || '-'), sigX, y);
+
+        const safeNama = String(student.nama || 'Siswa').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+        const safeKelas = String(student.kelas || '').replace(/[^a-zA-Z0-9]+/g, '_');
+        const fileName = 'Surat_Keterangan_Aktivasi_PIP_' + safeNama + (safeKelas ? '_' + safeKelas : '') + '.pdf';
+        doc.save(fileName);
+
+        const missingAssets = [];
+        if (!logoData) missingAssets.push('logo.png');
+        if (!ttdData) missingAssets.push('ttd.png');
+        if (!stempelData) missingAssets.push('stempel.png');
+        if (missingAssets.length > 0) {
+          showToast('PDF diunduh! Catatan: file ' + missingAssets.join(', ') + ' belum ditemukan di repositori.', 'warning');
+        } else {
+          showToast('Surat Keterangan PDF berhasil dibuat & diunduh!', 'success');
+        }
+      }
+
+      (function initSuketEventListeners() {
+        const input = document.getElementById('suketSearchInput');
+        const dropdown = document.getElementById('suketStudentDropdown');
+        const btnClear = document.getElementById('btnClearSuketStudent');
+        const btnDownload = document.getElementById('btnDownloadSuketPdf');
+
+        if (input) {
+          input.addEventListener('focus', () => renderSuketDropdown(input.value));
+          input.addEventListener('input', () => {
+            if (state.suketSelectedStudent) {
+              state.suketSelectedStudent = null;
+              if (btnDownload) btnDownload.disabled = true;
+              const preview = document.getElementById('suketSelectedPreview');
+              if (preview) preview.classList.add('hidden');
+            }
+            renderSuketDropdown(input.value);
+          });
+        }
+
+        if (btnClear) {
+          btnClear.addEventListener('click', () => clearSuketSelection());
+        }
+
+        document.addEventListener('click', (e) => {
+          if (dropdown && input && !dropdown.contains(e.target) && e.target !== input) {
+            dropdown.classList.add('hidden');
+          }
+        });
+
+        if (btnDownload) {
+          btnDownload.addEventListener('click', async () => {
+            if (!state.suketSelectedStudent) return;
+            const labelEl = document.getElementById('btnDownloadSuketPdfText');
+            btnDownload.disabled = true;
+            if (labelEl) labelEl.textContent = 'Membuat PDF...';
+            try {
+              await generateSuketAktivasiPdf(state.suketSelectedStudent);
+            } finally {
+              btnDownload.disabled = !state.suketSelectedStudent;
+              if (labelEl) labelEl.textContent = 'Unduh Surat Keterangan (PDF)';
+            }
+          });
+        }
+      })();
 
 
       // ============================================================
@@ -4117,7 +4497,7 @@
 
       // Init
       openPanduanPopupOnLoad();
-      renderAktivasiDownloadList();
+      renderSuketAktivasiPanel();
       loadDataFromServer();
     })();
   </script>
