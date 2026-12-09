@@ -117,6 +117,10 @@
           <span class="material-symbols-outlined text-base" aria-hidden="true">edit_document</span>
           <span>Buat Laporan</span>
         </button>
+        <button type="button" data-nav="belum" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-sm whitespace-nowrap transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">pending_actions</span>
+          <span>Belum Lapor</span>
+        </button>
         <button type="button" data-nav="admin" class="nav-tab nav-trigger inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label font-bold text-sm whitespace-nowrap transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
           <span>Admin</span>
@@ -725,6 +729,159 @@
     </form>
   </main>
 
+  <!-- VIEW 2B: STATISTIK & SISWA BELUM AKTIVASI / BELUM PENCAIRAN -->
+  <main id="viewBelum" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+    <!-- Header Banner -->
+    <section class="bg-light-surface-container-lowest rounded-xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">analytics</span>
+            <span>Statistik Progres &amp; Tracking</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary font-mono font-bold text-xs">
+            TA <span class="active-year-label">2026</span><span class="active-tahap-badge"></span>
+          </span>
+        </div>
+        <h1 class="font-headline font-semibold text-xl sm:text-2xl text-light-on-surface">
+          Statistik &amp; Data Siswa Belum Aktivasi / Belum Pencairan
+        </h1>
+        <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">
+          Menampilkan progres pelaporan dan daftar siswa dari Database_Siswa yang belum melapor, otomatis mengikuti Tahun Anggaran dan Tahap Aktif dari pengaturan Admin.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnBelumExportCsv" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards + Progress Bar -->
+    <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <article class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/25 flex flex-col gap-1.5">
+        <span class="font-label font-semibold text-xs text-light-on-surface-variant">Total Siswa Target</span>
+        <span id="belumStatTotal" class="font-headline font-bold text-2xl sm:text-3xl text-light-on-surface tabular-nums">0</span>
+        <span class="text-xs text-light-on-surface-variant">Sesuai TA &amp; Tahap aktif</span>
+      </article>
+      <article class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-success/30 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label font-semibold text-xs text-success">Sudah Melapor</span>
+          <span id="belumStatSudahPct" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono font-bold text-[11px]">0%</span>
+        </div>
+        <span id="belumStatSudah" class="font-headline font-bold text-2xl sm:text-3xl text-success tabular-nums">0</span>
+        <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden mt-0.5">
+          <div id="belumProgressBar" class="h-full bg-success transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </article>
+      <article class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-cyan-600/30 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label font-semibold text-xs text-cyan-700">Belum Aktivasi</span>
+          <span id="belumStatAktivasiPct" class="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-mono font-bold text-[11px]">0%</span>
+        </div>
+        <span id="belumStatAktivasi" class="font-headline font-bold text-2xl sm:text-3xl text-cyan-700 tabular-nums">0</span>
+        <span id="belumStatAktivasiSub" class="text-xs text-light-on-surface-variant">Dari 0 siswa aktivasi</span>
+      </article>
+      <article class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-warning/40 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label font-semibold text-xs text-warning">Belum Pencairan</span>
+          <span id="belumStatPencairanPct" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono font-bold text-[11px]">0%</span>
+        </div>
+        <span id="belumStatPencairan" class="font-headline font-bold text-2xl sm:text-3xl text-warning tabular-nums">0</span>
+        <span id="belumStatPencairanSub" class="text-xs text-light-on-surface-variant">Dari 0 siswa pencairan</span>
+      </article>
+    </section>
+
+    <!-- Statistik Per Tahap & Per Kelas -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border border-light-outline-variant/25 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-2.5">
+          <h2 class="font-headline font-semibold text-base text-light-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">layers</span>
+            <span>Progres Per Tahap Aktif</span>
+          </h2>
+          <span class="text-xs text-light-on-surface-variant">Berdasarkan pengaturan</span>
+        </div>
+        <div id="belumTahapBreakdown" class="flex flex-col gap-2.5 text-xs"></div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border border-light-outline-variant/25 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-2.5">
+          <h2 class="font-headline font-semibold text-base text-light-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">groups</span>
+            <span>Siswa Belum Lapor Per Kelas</span>
+          </h2>
+          <span class="text-xs text-light-on-surface-variant">Klik kelas untuk filter</span>
+        </div>
+        <div id="belumKelasBreakdown" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Daftar Siswa Belum Aktivasi / Belum Pencairan -->
+    <section class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant/30 pb-4">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline font-semibold text-lg sm:text-xl text-light-on-surface">Daftar Siswa Belum Lapor</h2>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Siswa berikut belum memiliki laporan yang masuk pada kategori dan tahap aktif.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter kategori belum lapor">
+          <button type="button" data-belum-kat="semua" class="belum-kat-pill px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs transition-colors">Semua Belum Lapor</button>
+          <button type="button" data-belum-kat="aktivasi" class="belum-kat-pill px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label font-bold text-xs hover:bg-light-surface-variant transition-colors">Belum Aktivasi</button>
+          <button type="button" data-belum-kat="pencairan" class="belum-kat-pill px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label font-bold text-xs hover:bg-light-surface-variant transition-colors">Belum Pencairan</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="sm:col-span-2 relative flex items-center">
+          <span class="material-symbols-outlined text-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="belumSearchInput" type="search" placeholder="Cari nama siswa, NISN, atau kelas..." class="w-full min-h-10 pl-9 pr-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:bg-white focus:outline-none">
+        </div>
+        <select id="belumKelasFilter" class="min-h-10 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="Semua">Semua Kelas</option>
+        </select>
+        <select id="belumTahapFilter" class="min-h-10 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="Semua">Semua Tahap</option>
+        </select>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant/50 text-xs font-label font-bold text-light-on-surface-variant">
+              <th class="py-3 px-3">Siswa &amp; NISN</th>
+              <th class="py-3 px-3">Kelas</th>
+              <th class="py-3 px-3">Tahap</th>
+              <th class="py-3 px-3">No. Rekening</th>
+              <th class="py-3 px-3">No. HP</th>
+              <th class="py-3 px-3">Status Belum Lapor</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="belumTableBody" class="divide-y divide-light-outline-variant/25 text-sm"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Card List -->
+      <div id="belumMobileList" class="md:hidden flex flex-col gap-3"></div>
+
+      <!-- Empty State -->
+      <div id="belumEmptyState" class="hidden py-10 text-center flex flex-col items-center gap-2 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-4xl text-success" aria-hidden="true">task_alt</span>
+        <p class="font-title font-bold text-sm text-light-on-surface">Semua siswa pada filter ini sudah melaporkan!</p>
+        <p class="text-xs">Tidak ada siswa yang belum aktivasi atau belum pencairan sesuai kriteria filter saat ini.</p>
+      </div>
+
+      <!-- Pagination -->
+      <div id="belumPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/30">
+        <span id="belumPaginationInfo" class="text-xs text-light-on-surface-variant"></span>
+        <div id="belumPaginationControls" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+  </main>
+
   <!-- VIEW 3: MENU ADMIN VERIFIKASI -->
   <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
     <!-- Login Card -->
@@ -892,7 +1049,7 @@
   </section>
 
   <!-- Mobile Bottom Navigation -->
-  <nav aria-label="Navigasi bawah" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/30 px-2 h-16 grid grid-cols-3 gap-1 items-center">
+  <nav aria-label="Navigasi bawah" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/30 px-2 h-16 grid grid-cols-4 gap-1 items-center">
     <button type="button" data-nav="rekap" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
       <span class="font-label font-semibold text-[11px]">Beranda</span>
@@ -900,6 +1057,10 @@
     <button type="button" data-nav="lapor" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_document</span>
       <span class="font-label font-semibold text-[11px]">Lapor</span>
+    </button>
+    <button type="button" data-nav="belum" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">pending_actions</span>
+      <span class="font-label font-semibold text-[11px]">Belum Lapor</span>
     </button>
     <button type="button" data-nav="admin" class="nav-mobile nav-trigger flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant">
       <span class="material-symbols-outlined text-xl" aria-hidden="true">admin_panel_settings</span>
@@ -1029,12 +1190,19 @@
         adminPageSize: 10,
         adminSelectedIds: new Set(),
         editingReportId: null,
-        selectedStudentJenis: null
+        selectedStudentJenis: null,
+        belumKategori: 'semua',
+        belumKelas: 'Semua',
+        belumTahap: 'Semua',
+        belumSearch: '',
+        belumPage: 1,
+        belumPageSize: 15
       };
 
       // DOM Elements
       const viewRekap = document.getElementById('viewRekap');
       const viewLapor = document.getElementById('viewLapor');
+      const viewBelum = document.getElementById('viewBelum');
       const viewAdmin = document.getElementById('viewAdmin');
       const syncDot = document.getElementById('syncDot');
       const syncText = document.getElementById('syncText');
@@ -1106,7 +1274,11 @@
         state.view = target;
         viewRekap.classList.toggle('hidden', target !== 'rekap');
         viewLapor.classList.toggle('hidden', target !== 'lapor');
+        if (viewBelum) viewBelum.classList.toggle('hidden', target !== 'belum');
         viewAdmin.classList.toggle('hidden', target !== 'admin');
+        if (target === 'belum') {
+          renderBelumView();
+        }
         if (target === 'admin' && state.adminUnlocked) {
           renderAdminList();
         }
@@ -1309,6 +1481,7 @@
         syncActiveYearUI();
         populateKelasDropdown();
         renderReports();
+        renderBelumView();
         if (state.adminUnlocked) {
           renderAdminList();
         }
@@ -2463,6 +2636,7 @@
             syncActiveYearUI();
             populateKelasDropdown();
             renderReports();
+        renderBelumView();
             renderAdminList();
           }
           document.getElementById('adminCustomYearInput').value = '';
@@ -2889,6 +3063,434 @@
           '</a>'
         ).join('');
       }
+
+
+      // ============================================================
+      // STATISTIK & TRACKING SISWA BELUM AKTIVASI / BELUM PENCAIRAN
+      // ============================================================
+      function computeBelumTracking() {
+        const students = getStudentsForActiveYear();
+        const reports = getReportsForActiveYear();
+
+        const reportsByNisn = new Map();
+        const reportsByNama = new Map();
+        reports.forEach(r => {
+          const nisnKey = String(r.nisn || '').trim();
+          const namaKey = String(r.nama || '').trim().toLowerCase();
+          if (nisnKey) {
+            if (!reportsByNisn.has(nisnKey)) reportsByNisn.set(nisnKey, []);
+            reportsByNisn.get(nisnKey).push(r);
+          }
+          if (namaKey) {
+            if (!reportsByNama.has(namaKey)) reportsByNama.set(namaKey, []);
+            reportsByNama.get(namaKey).push(r);
+          }
+        });
+
+        let totalStudents = students.length;
+        let sudahLaporCount = 0;
+        let targetAktivasiCount = 0;
+        let belumAktivasiCount = 0;
+        let targetPencairanCount = 0;
+        let belumPencairanCount = 0;
+
+        const belumList = [];
+        const tahapStats = new Map();
+        const kelasBelumStats = new Map();
+
+        students.forEach(s => {
+          const nisnKey = String(s.nisn || '').trim();
+          const namaKey = String(s.nama || '').trim().toLowerCase();
+          const matched = nisnKey && reportsByNisn.has(nisnKey)
+            ? reportsByNisn.get(nisnKey)
+            : (namaKey && reportsByNama.has(namaKey) ? reportsByNama.get(namaKey) : []);
+
+          const hasAktivasi = matched.some(r => String(r.jenis || '').toLowerCase().includes('aktivasi'));
+          const hasPencairan = matched.some(r => String(r.jenis || '').toLowerCase().includes('pencairan'));
+
+          const sJenis = String(s.jenis || '').trim().toLowerCase();
+          const isTargetPencairan = sJenis.includes('pencairan') || sJenis.includes('pemberian');
+          const isTargetAktivasi = sJenis.includes('aktivasi') || sJenis.includes('nominasi');
+
+          let needsAktivasi = false;
+          let needsPencairan = false;
+          if (isTargetPencairan) {
+            needsPencairan = true;
+          } else if (isTargetAktivasi) {
+            needsAktivasi = true;
+          } else {
+            needsAktivasi = true;
+            needsPencairan = true;
+          }
+
+          if (needsAktivasi) targetAktivasiCount++;
+          if (needsPencairan) targetPencairanCount++;
+
+          const missAktivasi = needsAktivasi && !hasAktivasi;
+          const missPencairan = needsPencairan && !hasPencairan;
+
+          let isMissing = false;
+          let missingType = '';
+          if (isTargetPencairan) {
+            isMissing = missPencairan;
+            missingType = 'pencairan';
+          } else if (isTargetAktivasi) {
+            isMissing = missAktivasi;
+            missingType = 'aktivasi';
+          } else {
+            isMissing = !hasAktivasi && !hasPencairan;
+            missingType = 'keduanya';
+          }
+
+          if (isTargetAktivasi && missAktivasi) belumAktivasiCount++;
+          if (isTargetPencairan && missPencairan) belumPencairanCount++;
+          if (!isTargetAktivasi && !isTargetPencairan && isMissing) {
+            belumAktivasiCount++;
+            belumPencairanCount++;
+          }
+
+          if (!isMissing) sudahLaporCount++;
+
+          const tKey = String(s.tahap || 'Tanpa Tahap').trim() || 'Tanpa Tahap';
+          if (!tahapStats.has(tKey)) {
+            tahapStats.set(tKey, { total: 0, sudah: 0, belumAktivasi: 0, belumPencairan: 0, belumTotal: 0 });
+          }
+          const ts = tahapStats.get(tKey);
+          ts.total++;
+          if (!isMissing) {
+            ts.sudah++;
+          } else {
+            ts.belumTotal++;
+            if (missingType === 'aktivasi' || missingType === 'keduanya') ts.belumAktivasi++;
+            if (missingType === 'pencairan' || missingType === 'keduanya') ts.belumPencairan++;
+          }
+
+          if (isMissing) {
+            const kKey = String(s.kelas || 'Tanpa Kelas').trim() || 'Tanpa Kelas';
+            kelasBelumStats.set(kKey, (kelasBelumStats.get(kKey) || 0) + 1);
+            belumList.push({
+              student: s,
+              missingType: missingType
+            });
+          }
+        });
+
+        return {
+          totalStudents,
+          sudahLaporCount,
+          targetAktivasiCount,
+          belumAktivasiCount,
+          targetPencairanCount,
+          belumPencairanCount,
+          belumList,
+          tahapStats,
+          kelasBelumStats
+        };
+      }
+
+      function populateBelumFilters() {
+        const kelasSel = document.getElementById('belumKelasFilter');
+        const tahapSel = document.getElementById('belumTahapFilter');
+        if (!kelasSel || !tahapSel) return;
+
+        const kelasSet = new Set();
+        const tahapSet = new Set();
+        getStudentsForActiveYear().forEach(s => {
+          if (s.kelas) kelasSet.add(s.kelas);
+          if (s.tahap) tahapSet.add(s.tahap);
+        });
+
+        const sortedKelas = Array.from(kelasSet).sort();
+        kelasSel.innerHTML = '<option value="Semua">Semua Kelas</option>' +
+          sortedKelas.map(k => '<option value="' + escapeHtml(k) + '">Kelas ' + escapeHtml(k) + '</option>').join('');
+        kelasSel.value = sortedKelas.includes(state.belumKelas) ? state.belumKelas : 'Semua';
+        state.belumKelas = kelasSel.value;
+
+        const sortedTahap = Array.from(tahapSet).sort();
+        tahapSel.innerHTML = '<option value="Semua">Semua Tahap</option>' +
+          sortedTahap.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('');
+        tahapSel.value = sortedTahap.includes(state.belumTahap) ? state.belumTahap : 'Semua';
+        state.belumTahap = tahapSel.value;
+      }
+
+      function getFilteredBelumList(belumList) {
+        const q = state.belumSearch.trim().toLowerCase();
+        return belumList.filter(item => {
+          const s = item.student;
+          if (state.belumKategori === 'aktivasi' && item.missingType !== 'aktivasi' && item.missingType !== 'keduanya') return false;
+          if (state.belumKategori === 'pencairan' && item.missingType !== 'pencairan' && item.missingType !== 'keduanya') return false;
+          if (state.belumKelas !== 'Semua' && s.kelas !== state.belumKelas) return false;
+          if (state.belumTahap !== 'Semua' && s.tahap !== state.belumTahap) return false;
+          if (q) {
+            const hay = (s.nama + ' ' + s.nisn + ' ' + s.kelas + ' ' + (s.tahap || '') + ' ' + (s.rekening || '')).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function formatWaLink(hp) {
+        const digits = String(hp || '').replace(/[^0-9]/g, '');
+        if (!digits || digits.length < 9) return '';
+        const intl = digits.startsWith('0') ? ('62' + digits.slice(1)) : (digits.startsWith('62') ? digits : ('62' + digits));
+        return 'https://wa.me/' + intl;
+      }
+
+      function quickReportStudent(s, targetJenis) {
+        cancelEditMode();
+        document.getElementById('pipForm').reset();
+        syncActiveYearUI();
+        document.getElementById('submitSuccessBanner').classList.add('hidden');
+        document.getElementById('submitErrorBanner').classList.add('hidden');
+        setJenis(targetJenis === 'aktivasi' ? 'aktivasi' : 'pencairan');
+        switchView('lapor');
+        selectStudent(s);
+      }
+
+      function renderBelumView() {
+        const data = computeBelumTracking();
+        populateBelumFilters();
+
+        const pctSudah = data.totalStudents > 0 ? Math.round((data.sudahLaporCount / data.totalStudents) * 100) : 0;
+        const pctAktivasi = data.targetAktivasiCount > 0 ? Math.round((data.belumAktivasiCount / data.targetAktivasiCount) * 100) : 0;
+        const pctPencairan = data.targetPencairanCount > 0 ? Math.round((data.belumPencairanCount / data.targetPencairanCount) * 100) : 0;
+
+        document.getElementById('belumStatTotal').textContent = data.totalStudents;
+        document.getElementById('belumStatSudah').textContent = data.sudahLaporCount;
+        document.getElementById('belumStatSudahPct').textContent = pctSudah + '%';
+        document.getElementById('belumProgressBar').style.width = pctSudah + '%';
+        document.getElementById('belumStatAktivasi').textContent = data.belumAktivasiCount;
+        document.getElementById('belumStatAktivasiPct').textContent = pctAktivasi + '%';
+        document.getElementById('belumStatAktivasiSub').textContent = 'Dari ' + data.targetAktivasiCount + ' siswa aktivasi';
+        document.getElementById('belumStatPencairan').textContent = data.belumPencairanCount;
+        document.getElementById('belumStatPencairanPct').textContent = pctPencairan + '%';
+        document.getElementById('belumStatPencairanSub').textContent = 'Dari ' + data.targetPencairanCount + ' siswa pencairan';
+
+        // Breakdown Per Tahap
+        const tahapBox = document.getElementById('belumTahapBreakdown');
+        const sortedTahapKeys = Array.from(data.tahapStats.keys()).sort();
+        if (!sortedTahapKeys.length) {
+          tahapBox.innerHTML = '<p class="text-xs text-light-on-surface-variant py-2">Belum ada data siswa pada Tahun Anggaran &amp; Tahap aktif.</p>';
+        } else {
+          tahapBox.innerHTML = sortedTahapKeys.map(tKey => {
+            const st = data.tahapStats.get(tKey);
+            const pct = st.total > 0 ? Math.round((st.sudah / st.total) * 100) : 0;
+            return '<div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/25 flex flex-col gap-1.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(tKey) + '</span>' +
+                '<span class="font-mono font-bold text-xs text-light-primary">' + st.sudah + '/' + st.total + ' sudah (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">' +
+                '<div class="h-full bg-light-primary transition-all" style="width:' + pct + '%"></div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-3 text-[11px] text-light-on-surface-variant pt-0.5">' +
+                '<span>Belum Aktivasi: <strong class="text-cyan-700">' + st.belumAktivasi + '</strong></span>' +
+                '<span>Belum Pencairan: <strong class="text-warning">' + st.belumPencairan + '</strong></span>' +
+                '<span>Total Belum: <strong class="text-light-error">' + st.belumTotal + '</strong></span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Breakdown Per Kelas
+        const kelasBox = document.getElementById('belumKelasBreakdown');
+        const sortedKelasKeys = Array.from(data.kelasBelumStats.keys()).sort();
+        if (!sortedKelasKeys.length) {
+          kelasBox.innerHTML = '<p class="text-xs text-success font-semibold py-2">Semua kelas sudah 100% melapor pada tahap aktif!</p>';
+        } else {
+          kelasBox.innerHTML = sortedKelasKeys.map(kKey => {
+            const count = data.kelasBelumStats.get(kKey);
+            const active = state.belumKelas === kKey;
+            return '<button type="button" data-belum-kelas="' + escapeHtml(kKey) + '" class="belum-kelas-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
+              (active ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant/40 hover:bg-light-surface-container') + '">' +
+              '<span>Kelas ' + escapeHtml(kKey) + '</span>' +
+              '<span class="px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold ' + (active ? 'bg-white/20 text-white' : 'bg-light-error-container text-light-on-error-container') + '">' + count + '</span>' +
+            '</button>';
+          }).join('');
+
+          kelasBox.querySelectorAll('.belum-kelas-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const k = btn.getAttribute('data-belum-kelas');
+              state.belumKelas = state.belumKelas === k ? 'Semua' : k;
+              state.belumPage = 1;
+              renderBelumView();
+            });
+          });
+        }
+
+        // Filtered list & Pagination
+        const filtered = getFilteredBelumList(data.belumList);
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.belumPageSize));
+        if (state.belumPage > totalPages) state.belumPage = totalPages;
+        if (state.belumPage < 1) state.belumPage = 1;
+        const startIdx = (state.belumPage - 1) * state.belumPageSize;
+        const endIdx = Math.min(startIdx + state.belumPageSize, totalItems);
+        const rows = filtered.slice(startIdx, endIdx);
+
+        const tbody = document.getElementById('belumTableBody');
+        const mobileList = document.getElementById('belumMobileList');
+        const emptyEl = document.getElementById('belumEmptyState');
+        const pagBox = document.getElementById('belumPagination');
+
+        emptyEl.classList.toggle('hidden', totalItems > 0);
+        pagBox.classList.toggle('hidden', totalItems === 0);
+
+        function statusMissingBadge(missingType) {
+          if (missingType === 'aktivasi') {
+            return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-label font-bold text-xs">Belum Aktivasi</span>';
+          }
+          if (missingType === 'pencairan') {
+            return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label font-bold text-xs">Belum Pencairan</span>';
+          }
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label font-bold text-xs">Belum Lapor</span>';
+        }
+
+        tbody.innerHTML = rows.map((item, idx) => {
+          const s = item.student;
+          const wa = formatWaLink(s.hp);
+          const hpHtml = s.hp
+            ? (wa ? '<a href="' + escapeHtml(wa) + '" target="_blank" rel="noopener" class="font-mono text-xs text-light-primary hover:underline">' + escapeHtml(s.hp) + '</a>' : '<span class="font-mono text-xs">' + escapeHtml(s.hp) + '</span>')
+            : '<span class="text-xs text-light-outline">—</span>';
+          const targetActionJenis = item.missingType === 'aktivasi' ? 'aktivasi' : 'pencairan';
+
+          return '<tr class="hover:bg-light-surface-container-low/60 transition-colors">' +
+            '<td class="py-3 px-3 whitespace-nowrap"><div class="flex flex-col"><span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(s.nama) + '</span><span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(s.nisn || '—') + '</span></div></td>' +
+            '<td class="py-3 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label font-bold text-xs">' + escapeHtml(s.kelas || '—') + '</span></td>' +
+            '<td class="py-3 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label font-semibold text-xs">' + escapeHtml(s.tahap || '—') + '</span></td>' +
+            '<td class="py-3 px-3 whitespace-nowrap font-mono text-xs text-light-on-surface tabular-nums">' + escapeHtml(s.rekening || '—') + '</td>' +
+            '<td class="py-3 px-3 whitespace-nowrap">' + hpHtml + '</td>' +
+            '<td class="py-3 px-3 whitespace-nowrap">' + statusMissingBadge(item.missingType) + '</td>' +
+            '<td class="py-3 px-3 whitespace-nowrap text-right">' +
+              '<button type="button" data-quick-idx="' + (startIdx + idx) + '" data-quick-jenis="' + targetActionJenis + '" class="belum-quick-report inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs transition-colors">' +
+                '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit_document</span><span>Laporkan</span>' +
+              '</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        mobileList.innerHTML = rows.map((item, idx) => {
+          const s = item.student;
+          const targetActionJenis = item.missingType === 'aktivasi' ? 'aktivasi' : 'pencairan';
+          return '<article class="bg-light-surface-container-low rounded-lg p-4 flex flex-col gap-2.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="flex flex-col min-w-0">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="font-title font-bold text-sm text-light-on-surface">' + escapeHtml(s.nama) + '</span>' +
+                  (s.kelas ? '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-bold text-[11px]">' + escapeHtml(s.kelas) + '</span>' : '') +
+                  (s.tahap ? '<span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold text-[11px]">' + escapeHtml(s.tahap) + '</span>' : '') +
+                '</div>' +
+                '<span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(s.nisn || '—') + ' • Rek ' + escapeHtml(s.rekening || '—') + '</span>' +
+              '</div>' +
+              statusMissingBadge(item.missingType) +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/25">' +
+              '<span class="font-mono text-xs text-light-on-surface-variant">' + (s.hp ? 'HP: ' + escapeHtml(s.hp) : 'HP: —') + '</span>' +
+              '<button type="button" data-quick-idx="' + (startIdx + idx) + '" data-quick-jenis="' + targetActionJenis + '" class="belum-quick-report inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs">' +
+                '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit_document</span><span>Laporkan</span>' +
+              '</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('.belum-quick-report').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-quick-idx'), 10);
+            const targetJenis = btn.getAttribute('data-quick-jenis');
+            if (filtered[idx]) {
+              quickReportStudent(filtered[idx].student, targetJenis);
+            }
+          });
+        });
+
+        if (totalItems > 0) {
+          document.getElementById('belumPaginationInfo').textContent =
+            'Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + totalItems + ' siswa belum lapor (Hal. ' + state.belumPage + '/' + totalPages + ')';
+          const ctrl = document.getElementById('belumPaginationControls');
+          ctrl.innerHTML = '';
+          const addPageBtn = (label, pageNum, disabled, active) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.disabled = disabled;
+            b.className = 'min-w-[34px] h-8 px-2.5 rounded-full text-xs font-bold transition-colors ' +
+              (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant disabled:opacity-40');
+            if (!disabled && !active) {
+              b.addEventListener('click', () => { state.belumPage = pageNum; renderBelumView(); });
+            }
+            ctrl.appendChild(b);
+          };
+          addPageBtn('‹', state.belumPage - 1, state.belumPage === 1, false);
+          for (let p = 1; p <= totalPages; p++) {
+            if (totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - state.belumPage) <= 1) {
+              addPageBtn(String(p), p, false, p === state.belumPage);
+            } else if (p === 2 && state.belumPage > 3) {
+              const sp = document.createElement('span'); sp.textContent = '…'; sp.className = 'px-1 text-xs text-light-outline'; ctrl.appendChild(sp);
+            } else if (p === totalPages - 1 && state.belumPage < totalPages - 2) {
+              const sp = document.createElement('span'); sp.textContent = '…'; sp.className = 'px-1 text-xs text-light-outline'; ctrl.appendChild(sp);
+            }
+          }
+          addPageBtn('›', state.belumPage + 1, state.belumPage === totalPages, false);
+        }
+      }
+
+      document.querySelectorAll('.belum-kat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.belumKategori = btn.getAttribute('data-belum-kat');
+          state.belumPage = 1;
+          document.querySelectorAll('.belum-kat-pill').forEach(b => {
+            const active = b.getAttribute('data-belum-kat') === state.belumKategori;
+            b.className = 'belum-kat-pill px-3.5 py-1.5 rounded-full font-label font-bold text-xs transition-colors ' +
+              (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant');
+          });
+          renderBelumView();
+        });
+      });
+
+      document.getElementById('belumSearchInput').addEventListener('input', (e) => {
+        state.belumSearch = e.target.value;
+        state.belumPage = 1;
+        renderBelumView();
+      });
+      document.getElementById('belumKelasFilter').addEventListener('change', (e) => {
+        state.belumKelas = e.target.value;
+        state.belumPage = 1;
+        renderBelumView();
+      });
+      document.getElementById('belumTahapFilter').addEventListener('change', (e) => {
+        state.belumTahap = e.target.value;
+        state.belumPage = 1;
+        renderBelumView();
+      });
+
+      document.getElementById('btnBelumExportCsv').addEventListener('click', () => {
+        const data = computeBelumTracking();
+        const filtered = getFilteredBelumList(data.belumList);
+        if (!filtered.length) {
+          showToast('Tidak ada data siswa belum lapor untuk diexport.', 'error');
+          return;
+        }
+        const headers = ['No', 'Nama Siswa', 'NISN', 'Kelas', 'Tahap', 'Tahun Anggaran', 'No Rekening', 'No HP', 'Status Belum Lapor'];
+        const csvEscape = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const rows = filtered.map((item, idx) => {
+          const s = item.student;
+          const stLabel = item.missingType === 'aktivasi'
+            ? 'Belum Aktivasi Rekening'
+            : (item.missingType === 'pencairan' ? 'Belum Pencairan Dana' : 'Belum Aktivasi / Pencairan');
+          return [idx + 1, s.nama, s.nisn, s.kelas, s.tahap, s.tahunAnggaran || state.activeYear, s.rekening, s.hp, stLabel].map(csvEscape).join(',');
+        });
+        const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Siswa_Belum_Lapor_PIP_TA_' + state.activeYear + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Daftar siswa belum lapor (' + filtered.length + ' siswa) berhasil diunduh.', 'success');
+      });
 
       // Init
       renderAktivasiDownloadList();
