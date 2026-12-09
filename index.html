@@ -643,7 +643,7 @@
 
           <div id="nominalGroup" class="flex flex-col gap-2">
             <label class="flex flex-col gap-1.5">
-              <span class="font-label font-semibold text-xs text-light-on-surface">
+              <span id="labelNominalTitle" class="font-label font-semibold text-xs text-light-on-surface">
                 Nominal Pencairan <span class="text-light-error font-normal">(Khusus pencairan dana)</span>
               </span>
               <div class="relative flex items-center">
@@ -1536,7 +1536,13 @@
         }
 
         labelTanggal.innerHTML = (isP ? 'Tanggal Pencairan Dana' : 'Tanggal Aktivasi Rekening') + ' <span class="text-light-error">*</span>';
-        nominalGroup.classList.toggle('hidden', !isP);
+        nominalGroup.classList.remove('hidden');
+        const lblNom = document.getElementById('labelNominalTitle');
+        if (lblNom) {
+          lblNom.innerHTML = isP
+            ? 'Nominal Pencairan <span class="text-light-error font-normal">(Khusus pencairan dana)</span>'
+            : 'Nominal Pencairan <span class="text-light-on-surface-variant font-normal">(Opsional — jika dana sudah masuk)</span>';
+        }
         uploadPencairanGroup.classList.remove('hidden');
         const lblUploadP = document.getElementById('labelUploadPencairanTitle');
         if (lblUploadP) {
@@ -2685,7 +2691,7 @@
             jenis: state.jenis,
             tahunAnggaran: state.activeYear,
             nama, kelas, tahap, skPenetapan, pengusul, nisn, jk, nik, ortu, hp, rekening, va, tanggal,
-            nominal: state.jenis === 'aktivasi' ? '-' : (nominal || '-'),
+            nominal: nominal || '-',
             keterangan,
             fileRekening,
             filePencairan
@@ -3900,7 +3906,7 @@
             items: [
               'Periksa atau perbarui kolom <strong>No. HP / WhatsApp Aktif</strong>.',
               'Isi <strong>Tanggal Aktivasi Rekening</strong> sesuai tanggal aktivasi yang tertera pada buku tabungan atau resi bank.',
-              'Kolom <em>Nominal Pencairan</em> dan <em>Bukti Pencairan</em> otomatis disembunyikan karena kategori Aktivasi belum melakukan penarikan dana.'
+              'Kolom <em>Nominal Pencairan (jika dana sudah masuk)</em> bersifat <strong>opsional</strong> — kosongkan jika baru aktivasi, atau isi/pilih nominal jika dana sudah masuk.'
             ]
           },
           {
