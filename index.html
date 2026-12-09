@@ -1430,6 +1430,7 @@
       // Pengaturan default Surat Keterangan Aktivasi PIP (diambil dari sheet Pengaturan)
       const DEFAULT_SUKET_SETTINGS = {
         nomorSurat: '400.3.5.6/   /35.07.33.2007/2026',
+        tanggalSurat: '9 Desember 2026',
         kepsekNama: 'NUNUK PUJI RAHAYU, S.Pd., M.Pd.',
         kepsekNip: '196804161989012003',
         kepsekPangkat: 'Pembina Utama Muda, IV/c',
@@ -3697,7 +3698,7 @@
 
         // 6. Blok Tanda Tangan & Stempel
         const sigX = 118;
-        doc.text('Tumpang, ' + formatTanggalIndonesia(new Date()), sigX, y);
+        doc.text('Tumpang, ' + (suket.tanggalSurat || formatTanggalIndonesia(new Date())), sigX, y);
         y += 6;
         doc.text((suket.kepsekJabatan || 'Kepala Sekolah') + ',', sigX, y);
 
