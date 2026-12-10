@@ -111,7 +111,7 @@
 
   <!-- Top Navigation Shell -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4">
       <button type="button" data-nav="rekap" class="nav-trigger flex items-center gap-2.5 sm:gap-3 min-w-0 text-left focus:outline-none">
         <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
           <span class="material-symbols-outlined text-lg sm:text-xl" aria-hidden="true">school</span>
@@ -162,7 +162,7 @@
 
   <!-- Global Sync Progress Banner -->
   <div id="syncStatusBanner" class="hidden bg-accent-container/90 border-b border-accent/25 text-on-accent-container px-4 py-2.5 no-print" role="status" aria-live="polite">
-    <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2.5 text-xs sm:text-sm">
+    <div class="max-w-[1680px] mx-auto px-0 sm:px-2 lg:px-4 flex items-center justify-center sm:justify-between gap-2.5 text-xs sm:text-sm">
       <div class="flex items-center gap-2.5">
         <span class="material-symbols-outlined text-lg animate-spin shrink-0" aria-hidden="true">sync</span>
         <span class="font-semibold">Sedang menyinkronkan data dengan database Spreadsheet...</span>
@@ -178,7 +178,7 @@
   </div>
 
   <!-- VIEW 1: PORTAL & REKAP DASHBOARD -->
-  <main id="viewRekap" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
+  <main id="viewRekap" class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Print Header -->
     <div class="print-only mb-4 border-b pb-3">
       <h1 class="text-xl font-bold">Rekapitulasi Pelaporan Aktivasi &amp; Pencairan Dana PIP</h1>
@@ -197,7 +197,7 @@
           <h1 class="font-display font-bold text-xl sm:text-4xl text-light-on-surface tracking-tight leading-snug break-words">
             Pelaporan Aktivasi &amp; Pencairan Dana PIP
           </h1>
-          <p class="font-body text-sm sm:text-base text-light-on-surface-variant max-w-xl leading-relaxed">
+          <p class="font-body text-sm sm:text-base text-light-on-surface-variant max-w-2xl leading-relaxed">
             Laporkan aktivasi rekening Simpanan Pelajar (SimPel) dan Laporan Pencairan dana Program Indonesia Pintar secara mandiri secara real-time. Semua data nominasi dan penerima yang ditampilkan berdasarkan SK yang telah ditetapkan Kemendikdasmen.
           </p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -503,7 +503,7 @@
   </main>
 
   <!-- VIEW 2: FORMULIR PELAPORAN PIP -->
-  <main id="viewLapor" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
+  <main id="viewLapor" class="hidden flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <div class="flex items-center gap-3">
       <button type="button" data-nav="rekap" aria-label="Kembali ke beranda" class="nav-trigger inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors">
         <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
@@ -808,7 +808,7 @@
   </main>
 
   <!-- VIEW 2B: STATISTIK & SISWA BELUM AKTIVASI / BELUM PENCAIRAN -->
-  <main id="viewBelum" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
+  <main id="viewBelum" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Header Banner -->
     <section class="bg-light-surface-container-lowest rounded-xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex flex-col gap-1.5">
@@ -1022,7 +1022,7 @@
   </main>
 
   <!-- VIEW 2C: PANDUAN PENGISIAN PELAPORAN PIP -->
-  <main id="viewPanduan" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
+  <main id="viewPanduan" class="hidden flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Keterangan Pembuatan Surat Keterangan Aktivasi PIP (Paling Atas Panduan) -->
     <section aria-label="Panduan Pembuatan Surat Keterangan Aktivasi PIP" class="card-depth bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-50 rounded-xl p-5 sm:p-6 shadow-sm border border-cyan-200/80 flex flex-col gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1108,7 +1108,7 @@
   </main>
 
   <!-- VIEW 3: MENU ADMIN VERIFIKASI -->
-  <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
+  <main id="viewAdmin" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Login Card -->
     <section id="adminLoginCard" class="max-w-md w-full mx-auto bg-light-surface-container-lowest rounded-lg p-6 sm:p-8 shadow-sm border border-light-outline-variant/30 flex flex-col gap-5 my-4">
       <div class="flex flex-col items-center text-center gap-2">
@@ -1358,7 +1358,7 @@
   </main>
 
   <!-- Contact Person Pengelola PIP -->
-  <section aria-label="Contact Person Pengelola PIP" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-24 md:pb-8 no-print">
+  <section aria-label="Contact Person Pengelola PIP" class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pb-24 md:pb-8 no-print">
     <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
@@ -1970,7 +1970,7 @@
   </div>
 
   <footer class="hidden md:block border-t border-light-outline-variant/30 bg-light-surface-container-low/50 py-5 mt-auto">
-    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
       <span>&copy; 2026 opit_espero. Hak cipta dilindungi Undang-undang.</span>
       <span>Terintegrasi dengan Google Spreadsheet &amp; Google Drive</span>
     </div>
