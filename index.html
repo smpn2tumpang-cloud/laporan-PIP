@@ -1441,6 +1441,17 @@
         </div>
       </div>
 
+      <!-- Loading Card saat Mengecek Database -->
+      <div id="verifyLoadingCard" class="hidden bg-white rounded-xl shadow-xl border border-slate-200 p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-3">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sky-100 text-sky-700">
+          <span class="material-symbols-outlined text-3xl animate-spin" aria-hidden="true">sync</span>
+        </span>
+        <div class="font-headline font-bold text-base sm:text-lg text-slate-900">Sedang Memproses &amp; Mengecek Data...</div>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
+          Mohon tunggu beberapa detik. Sistem sedang memverifikasi keaslian surat langsung ke database resmi <strong>SMP Negeri 2 Tumpang</strong>.
+        </p>
+      </div>
+
       <!-- Pratinjau Isi Surat -->
       <div id="verifyLetterCard" class="bg-white rounded-xl shadow-xl border border-slate-200 p-5 sm:p-9 font-[Arial,Helvetica,sans-serif] text-black">
         <div class="flex items-center gap-3 sm:gap-4 pb-3 border-b-[3px] border-double border-black">
@@ -1895,6 +1906,7 @@
           }
         } finally {
           state.isSyncing = false;
+          hasCompletedInitialSync = true;
           if (syncStatusBanner) syncStatusBanner.classList.add('hidden');
           if (btnRefresh) btnRefresh.disabled = false;
           if (refreshIcon) refreshIcon.classList.remove('animate-spin');
@@ -4831,6 +4843,7 @@
       }
 
       let verifiedStudentForModal = null;
+      let hasCompletedInitialSync = false;
 
       function getVerifyParams() {
         try {
@@ -4850,6 +4863,29 @@
         if (!modal) return;
         modal.classList.remove('hidden');
 
+        const banner = document.getElementById('verifyStatusBanner');
+        const iconEl = document.getElementById('verifyStatusIcon');
+        const titleEl = document.getElementById('verifySuketTitle');
+        const descEl = document.getElementById('verifyStatusDesc');
+        const nisnBadge = document.getElementById('verifyNisnBadge');
+        const loadingCard = document.getElementById('verifyLoadingCard');
+        const letterCard = document.getElementById('verifyLetterCard');
+        const btnDl = document.getElementById('btnVerifyDownloadPdf');
+
+        if (!hasCompletedInitialSync || state.isSyncing) {
+          verifiedStudentForModal = null;
+          banner.className = 'rounded-2xl bg-gradient-to-r from-sky-700 to-cyan-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          iconEl.textContent = 'sync';
+          iconEl.classList.add('animate-spin');
+          titleEl.textContent = 'SEDANG MEMERIKSA KEASLIAN DOKUMEN...';
+          descEl.textContent = 'Mohon tunggu sebentar, data sedang dicek ke database resmi SMP Negeri 2 Tumpang.';
+          nisnBadge.textContent = 'ID: ' + vp.key;
+          if (loadingCard) loadingCard.classList.remove('hidden');
+          letterCard.classList.add('hidden');
+          if (btnDl) btnDl.classList.add('hidden');
+          return;
+        }
+
         const suket = { ...DEFAULT_SUKET_SETTINGS, ...(state.suket || {}) };
         const q = vp.key.toLowerCase();
         const student = state.students.find(s => {
@@ -4860,30 +4896,18 @@
           String(s.nisn || '').trim().toLowerCase() === q || String(s.nama || '').trim().toLowerCase() === q
         );
 
-        const banner = document.getElementById('verifyStatusBanner');
-        const iconEl = document.getElementById('verifyStatusIcon');
-        const titleEl = document.getElementById('verifySuketTitle');
-        const descEl = document.getElementById('verifyStatusDesc');
-        const nisnBadge = document.getElementById('verifyNisnBadge');
-        const letterCard = document.getElementById('verifyLetterCard');
-        const btnDl = document.getElementById('btnVerifyDownloadPdf');
+        if (loadingCard) loadingCard.classList.add('hidden');
+        iconEl.classList.remove('animate-spin');
 
         if (!student) {
           verifiedStudentForModal = null;
-          if (state.isSyncing) {
-            banner.className = 'rounded-2xl bg-gradient-to-r from-sky-700 to-cyan-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-            iconEl.textContent = 'sync';
-            titleEl.textContent = 'MEMERIKSA KEASLIAN DOKUMEN...';
-            descEl.textContent = 'Sedang mencocokkan data siswa dengan database Spreadsheet sekolah.';
-          } else {
-            banner.className = 'rounded-2xl bg-gradient-to-r from-red-700 to-rose-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-            iconEl.textContent = 'gpp_bad';
-            titleEl.textContent = 'DATA TIDAK DITEMUKAN';
-            descEl.textContent = 'NISN/Nama pada QR Code tidak terdaftar pada database resmi SMP Negeri 2 Tumpang.';
-            nisnBadge.textContent = 'ID: ' + vp.key;
-            letterCard.classList.add('hidden');
-            if (btnDl) btnDl.classList.add('hidden');
-          }
+          banner.className = 'rounded-2xl bg-gradient-to-r from-red-700 to-rose-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          iconEl.textContent = 'gpp_bad';
+          titleEl.textContent = 'DATA TIDAK DITEMUKAN';
+          descEl.textContent = 'NISN/Nama pada QR Code tidak terdaftar pada database resmi SMP Negeri 2 Tumpang.';
+          nisnBadge.textContent = 'ID: ' + vp.key;
+          letterCard.classList.add('hidden');
+          if (btnDl) btnDl.classList.add('hidden');
           return;
         }
 
