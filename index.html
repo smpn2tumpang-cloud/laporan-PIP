@@ -835,7 +835,7 @@
         </button>
         <button type="button" id="btnExportBelumStatPdf" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 font-label font-bold text-xs sm:text-sm transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
-          <span>Export Statistik (PDF)</span>
+          <span>Export Belum Lapor (PDF)</span>
         </button>
         <button type="button" id="btnBelumExportCsv" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm hover:bg-light-primary-container transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
@@ -6388,31 +6388,229 @@
         showToast('Statistik lengkap Portrait (PNG) berhasil diunduh.', 'success');
       });
 
-      document.getElementById('btnExportBelumStatPdf')?.addEventListener('click', () => {
-        const canvas = buildBelumFullDashboardCanvas();
-        if (!canvas) {
-          showToast('Data statistik belum tersedia untuk diekspor.', 'error');
-          return;
-        }
+      document.getElementById('btnExportBelumStatPdf')?.addEventListener('click', async () => {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           showToast('Library PDF belum termuat, silakan coba lagi.', 'error');
           return;
         }
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-        const pageW = doc.internal.pageSize.getWidth();
-        const pageH = doc.internal.pageSize.getHeight();
-        const margin = 8;
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
-        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-        const drawW = canvas.width * ratio;
-        const drawH = canvas.height * ratio;
-        const x = (pageW - drawW) / 2;
-        const y = (pageH - drawH) / 2;
-        doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, drawW, drawH);
-        doc.save('Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '_Portrait.pdf');
-        showToast('Statistik lengkap A4 Portrait (PDF) berhasil diunduh.', 'success');
+        const btn = document.getElementById('btnExportBelumStatPdf');
+        if (btn) btn.disabled = true;
+
+        try {
+          const data = computeBelumTracking();
+          const list = getFilteredBelumList(data.belumList);
+          if (!list.length) {
+            showToast('Tidak ada data siswa belum lapor pada filter saat ini.', 'info');
+            return;
+          }
+
+          // Kelompokkan berdasarkan Kelas
+          const grouped = new Map();
+          list.forEach(item => {
+            const k = String(item.kelas || 'Tanpa Kelas').trim() || 'Tanpa Kelas';
+            if (!grouped.has(k)) grouped.set(k, []);
+            grouped.get(k).push(item);
+          });
+
+          const sortedKelas = Array.from(grouped.keys()).sort((a, b) =>
+            a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
+          );
+
+          let totalAkt = 0;
+          let totalCair = 0;
+          list.forEach(item => {
+            if (item._missingType === 'aktivasi') totalAkt++;
+            else totalCair++;
+          });
+
+          const logoAsset = await loadImageAsset('./logo.png', 240).catch(() => null);
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const margin = 14;
+          const usableW = pageW - margin * 2; // 182mm
+
+          // Kop Surat Sekolah
+          if (logoAsset && logoAsset.dataUrl) {
+            const logoH = 21;
+            const logoW = logoAsset.width && logoAsset.height ? logoH * (logoAsset.width / logoAsset.height) : 17;
+            doc.addImage(logoAsset.dataUrl, 'PNG', margin + 2, 11, logoW, logoH);
+          }
+
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.text('PEMERINTAH KABUPATEN MALANG', pageW / 2, 15, { align: 'center' });
+          doc.setFontSize(11);
+          doc.text('DINAS PENDIDIKAN', pageW / 2, 20, { align: 'center' });
+          doc.setFontSize(14);
+          doc.text('SMP NEGERI 2 TUMPANG', pageW / 2, 25.5, { align: 'center' });
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text('Jl. Pulungdowo RT. 7 RW. 1 Desa Pulungdowo Kecamatan Tumpang Kabupaten Malang 65156', pageW / 2, 30, { align: 'center' });
+          doc.text('Pos El: espero_tumpang@yahoo.co.id', pageW / 2, 33.8, { align: 'center' });
+
+          doc.setDrawColor(15, 23, 42);
+          doc.setLineWidth(0.7);
+          doc.line(margin, 36.5, pageW - margin, 36.5);
+          doc.setLineWidth(0.25);
+          doc.line(margin, 37.5, pageW - margin, 37.5);
+
+          // Judul Dokumen
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11.5);
+          doc.text('DAFTAR SISWA BELUM MELAPOR PIP (PER KELAS)', pageW / 2, 44.5, { align: 'center' });
+
+          const filterNotes = [];
+          if (state.belumKategori === 'aktivasi') filterNotes.push('Kategori: Belum Aktivasi');
+          else if (state.belumKategori === 'pencairan') filterNotes.push('Kategori: Belum Pencairan');
+          if (state.belumKelas !== 'Semua') filterNotes.push('Kelas: ' + state.belumKelas);
+          if (state.belumTahap !== 'Semua') filterNotes.push('Tahap: ' + state.belumTahap);
+          const subLine = 'Tahun Anggaran ' + state.activeYear + '  •  ' + getActiveTahapLabel() +
+            (filterNotes.length ? '  •  ' + filterNotes.join(' | ') : '');
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.8);
+          doc.setTextColor(71, 85, 105);
+          doc.text(subLine, pageW / 2, 49.5, { align: 'center' });
+
+          // Ringkasan 4 Kotak Proporsional
+          const boxY = 53.5;
+          const boxGap = 3.5;
+          const boxW = (usableW - boxGap * 3) / 4;
+          const boxH = 14;
+          const summaryBoxes = [
+            { label: 'TOTAL BELUM LAPOR', val: list.length + ' Siswa', bg: [238, 242, 255], border: [199, 210, 254], text: [30, 58, 138] },
+            { label: 'BELUM AKTIVASI', val: totalAkt + ' Siswa', bg: [236, 254, 255], border: [165, 243, 252], text: [14, 116, 144] },
+            { label: 'BELUM PENCAIRAN', val: totalCair + ' Siswa', bg: [255, 251, 235], border: [253, 230, 138], text: [180, 83, 9] },
+            { label: 'JUMLAH KELAS', val: sortedKelas.length + ' Kelas', bg: [241, 245, 249], border: [203, 213, 225], text: [30, 41, 59] }
+          ];
+
+          summaryBoxes.forEach((sb, i) => {
+            const bx = margin + i * (boxW + boxGap);
+            doc.setFillColor(...sb.bg);
+            doc.setDrawColor(...sb.border);
+            doc.setLineWidth(0.3);
+            doc.roundedRect(bx, boxY, boxW, boxH, 2, 2, 'FD');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7);
+            doc.setTextColor(...sb.text);
+            doc.text(sb.label, bx + boxW / 2, boxY + 5, { align: 'center' });
+            doc.setFontSize(10.5);
+            doc.text(sb.val, bx + boxW / 2, boxY + 10.8, { align: 'center' });
+          });
+
+          // Susun baris tabel dikelompokkan per Kelas
+          const tableBody = [];
+          sortedKelas.forEach(kKey => {
+            const members = grouped.get(kKey).slice().sort((a, b) =>
+              String(a.nama || '').localeCompare(String(b.nama || ''), 'id')
+            );
+            let kAkt = 0;
+            let kCair = 0;
+            members.forEach(m => {
+              if (m._missingType === 'aktivasi') kAkt++;
+              else kCair++;
+            });
+
+            const parts = [];
+            if (kAkt > 0) parts.push(kAkt + ' Belum Aktivasi');
+            if (kCair > 0) parts.push(kCair + ' Belum Pencairan');
+
+            // Header Grup Kelas
+            tableBody.push([{
+              content: 'KELAS ' + kKey.toUpperCase() + '  —  ' + members.length + ' Siswa (' + parts.join(', ') + ')',
+              colSpan: 7,
+              styles: {
+                fillColor: [224, 231, 255],
+                textColor: [30, 58, 138],
+                fontStyle: 'bold',
+                fontSize: 8.5,
+                halign: 'left',
+                cellPadding: { top: 2.6, right: 3, bottom: 2.6, left: 3 }
+              }
+            }]);
+
+            members.forEach((m, idx) => {
+              const isAkt = m._missingType === 'aktivasi';
+              tableBody.push([
+                String(idx + 1),
+                String(m.nama || '-'),
+                String(m.nisn || '-'),
+                String(m.tahap || '-'),
+                String(m.rekening || '-'),
+                String(m.hp || '-'),
+                {
+                  content: isAkt ? 'Belum Aktivasi' : 'Belum Pencairan',
+                  styles: {
+                    textColor: isAkt ? [14, 116, 144] : [180, 83, 9],
+                    fontStyle: 'bold'
+                  }
+                }
+              ]);
+            });
+          });
+
+          const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+          doc.autoTable({
+            startY: boxY + boxH + 5,
+            margin: { left: margin, right: margin, bottom: 16 },
+            head: [['No', 'Nama Siswa', 'NISN', 'Tahap', 'No. Rekening', 'No. HP', 'Status']],
+            body: tableBody,
+            theme: 'grid',
+            showHead: 'everyPage',
+            rowPageBreak: 'avoid',
+            styles: {
+              font: 'helvetica',
+              fontSize: 8.2,
+              cellPadding: { top: 2.1, right: 2.2, bottom: 2.1, left: 2.2 },
+              lineColor: [203, 213, 225],
+              lineWidth: 0.2,
+              textColor: [30, 41, 59],
+              valign: 'middle'
+            },
+            headStyles: {
+              fillColor: [30, 58, 138],
+              textColor: [255, 255, 255],
+              fontStyle: 'bold',
+              fontSize: 8.3,
+              halign: 'center',
+              cellPadding: { top: 2.6, right: 2.2, bottom: 2.6, left: 2.2 }
+            },
+            alternateRowStyles: {
+              fillColor: [248, 250, 252]
+            },
+            columnStyles: {
+              0: { cellWidth: 9, halign: 'center' },
+              1: { cellWidth: 44, halign: 'left', fontStyle: 'bold' },
+              2: { cellWidth: 23, halign: 'center' },
+              3: { cellWidth: 24, halign: 'center' },
+              4: { cellWidth: 30, halign: 'center' },
+              5: { cellWidth: 25, halign: 'center' },
+              6: { cellWidth: 27, halign: 'center' }
+            },
+            didDrawPage: function (hookData) {
+              const pageCount = doc.internal.getNumberOfPages();
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(7.8);
+              doc.setTextColor(100, 116, 139);
+              doc.text('Dicetak dari LaporPIP SMP Negeri 2 Tumpang  •  ' + nowStr, margin, pageH - 8);
+              doc.text('Halaman ' + hookData.pageNumber + ' dari ' + pageCount, pageW - margin, pageH - 8, { align: 'right' });
+            }
+          });
+
+          doc.save('Daftar_Siswa_Belum_Lapor_PIP_TA_' + state.activeYear + '_Per_Kelas.pdf');
+          showToast('PDF Daftar Siswa Belum Lapor per Kelas berhasil diunduh.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal membuat PDF Belum Lapor: ' + (err.message || 'Kesalahan'), 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
 
       document.getElementById('btnExportBelumChartPng')?.addEventListener('click', () => {
