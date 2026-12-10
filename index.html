@@ -844,117 +844,129 @@
       </div>
     </section>
 
-    <!-- 4 KPI Cards + Progress Bar -->
-    <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-      <!-- Total Target (Indigo) -->
-      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-4 sm:p-5 border border-indigo-200/80 border-l-4 border-l-indigo-600 flex flex-col justify-between gap-3">
-        <span class="material-symbols-outlined text-7xl text-indigo-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">groups</span>
-        <div class="flex items-start justify-between gap-2 relative z-10">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-label font-bold text-xs text-indigo-800">Total Siswa Target</span>
-            <span id="belumStatTotal" class="font-headline font-bold text-2xl sm:text-3xl text-indigo-950 tabular-nums">0</span>
+    <!-- 3 Kartu Utama + Cabang Rincian Belum Lapor (Belum Pencairan & Belum Aktivasi) -->
+    <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+      <!-- 3 Kartu Utama: Total Target, Sudah Melapor, Belum Lapor -->
+      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
+        <!-- Total Target (Indigo) -->
+        <article class="card-depth relative overflow-hidden bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-4 sm:p-5 border border-indigo-200/80 border-l-4 border-l-indigo-600 flex flex-col justify-between gap-3">
+          <span class="material-symbols-outlined text-7xl text-indigo-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">groups</span>
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label font-bold text-xs text-indigo-800">Total Siswa Target</span>
+              <span id="belumStatTotal" class="font-headline font-bold text-2xl sm:text-3xl text-indigo-950 tabular-nums">0</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
+            </span>
           </div>
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 shrink-0">
-            <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
-          </span>
-        </div>
-        <div class="flex items-center justify-between gap-2 pt-2 border-t border-indigo-100 relative z-10">
-          <span class="text-xs text-indigo-700/90 font-medium">Sesuai TA &amp; Tahap aktif</span>
-          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-mono font-bold text-[11px]">100%</span>
-        </div>
-      </article>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-indigo-100 relative z-10">
+            <span class="text-xs text-indigo-700/90 font-medium">Sesuai TA &amp; Tahap aktif</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-mono font-bold text-[11px]">100%</span>
+          </div>
+        </article>
 
-      <!-- Sudah Melapor (Emerald) -->
-      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-4 sm:p-5 border border-emerald-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between gap-3">
-        <span class="material-symbols-outlined text-7xl text-emerald-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">task_alt</span>
-        <div class="flex items-start justify-between gap-2 relative z-10">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-label font-bold text-xs text-emerald-800">Sudah Melapor</span>
-            <span id="belumStatSudah" class="font-headline font-bold text-2xl sm:text-3xl text-emerald-900 tabular-nums">0</span>
+        <!-- Sudah Melapor (Emerald) -->
+        <article class="card-depth relative overflow-hidden bg-gradient-to-br from-emerald-50/90 to-white rounded-xl p-4 sm:p-5 border border-emerald-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between gap-3">
+          <span class="material-symbols-outlined text-7xl text-emerald-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">task_alt</span>
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label font-bold text-xs text-emerald-800">Sudah Melapor</span>
+              <span id="belumStatSudah" class="font-headline font-bold text-2xl sm:text-3xl text-emerald-900 tabular-nums">0</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">task_alt</span>
+            </span>
           </div>
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 shrink-0">
-            <span class="material-symbols-outlined text-xl" aria-hidden="true">task_alt</span>
-          </span>
-        </div>
-        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-emerald-700/90 font-medium">Progres selesai</span>
-            <span id="belumStatSudahPct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px]">0%</span>
+          <div class="flex flex-col gap-1.5 pt-1 relative z-10">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-emerald-700/90 font-medium">Progres selesai</span>
+              <span id="belumStatSudahPct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px]">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-emerald-100 overflow-hidden">
+              <div id="belumProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="w-full h-2 rounded-full bg-emerald-100 overflow-hidden">
-            <div id="belumProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Belum Lapor (Merah Muda / Magenta) -->
-      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-rose-50/95 via-pink-50/70 to-white rounded-xl p-4 sm:p-5 border border-rose-200/80 border-l-4 border-l-rose-500 flex flex-col justify-between gap-3">
-        <span class="material-symbols-outlined text-7xl text-rose-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">pending_actions</span>
-        <div class="flex items-start justify-between gap-2 relative z-10">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-label font-bold text-xs text-rose-800">Belum Lapor</span>
-            <span id="belumStatBelumTotal" class="font-headline font-bold text-2xl sm:text-3xl text-rose-950 tabular-nums">0</span>
+        <!-- Belum Lapor (Merah Muda / Magenta) -->
+        <article class="card-depth relative overflow-hidden bg-gradient-to-br from-rose-50/95 via-pink-50/70 to-white rounded-xl p-4 sm:p-5 border border-rose-200/80 border-l-4 border-l-rose-500 flex flex-col justify-between gap-3">
+          <span class="material-symbols-outlined text-7xl text-rose-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">pending_actions</span>
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label font-bold text-xs text-rose-800">Belum Lapor</span>
+              <span id="belumStatBelumTotal" class="font-headline font-bold text-2xl sm:text-3xl text-rose-950 tabular-nums">0</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-100 text-rose-700 shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">pending_actions</span>
+            </span>
           </div>
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-100 text-rose-700 shrink-0">
-            <span class="material-symbols-outlined text-xl" aria-hidden="true">pending_actions</span>
-          </span>
-        </div>
-        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
-          <div class="flex items-center justify-between text-xs">
-            <span id="belumStatBelumTotalSub" class="text-rose-800/80 font-medium truncate">Dari 0 siswa target</span>
-            <span id="belumStatBelumTotalPct" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono font-bold text-[11px] shrink-0">0%</span>
+          <div class="flex flex-col gap-1.5 pt-1 relative z-10">
+            <div class="flex items-center justify-between text-xs">
+              <span id="belumStatBelumTotalSub" class="text-rose-800/80 font-medium truncate">Dari 0 siswa target</span>
+              <span id="belumStatBelumTotalPct" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono font-bold text-[11px] shrink-0">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-rose-100 overflow-hidden">
+              <div id="belumTotalBar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="w-full h-2 rounded-full bg-rose-100 overflow-hidden">
-            <div id="belumTotalBar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
 
-      <!-- Belum Aktivasi (Cyan) -->
-      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-4 sm:p-5 border border-cyan-200/80 border-l-4 border-l-cyan-600 flex flex-col justify-between gap-3">
-        <span class="material-symbols-outlined text-7xl text-cyan-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">credit_card</span>
-        <div class="flex items-start justify-between gap-2 relative z-10">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-label font-bold text-xs text-cyan-800">Belum Aktivasi</span>
-            <span id="belumStatAktivasi" class="font-headline font-bold text-2xl sm:text-3xl text-cyan-900 tabular-nums">0</span>
-          </div>
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-100 text-cyan-800 shrink-0">
-            <span class="material-symbols-outlined text-xl" aria-hidden="true">credit_card</span>
-          </span>
+      <!-- Cabang Rincian Belum Lapor (Bertingkat Vertikal di Kanan) -->
+      <div class="lg:col-span-3 relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:pl-7 items-stretch">
+        <!-- Garis Cabang Konektor (Desktop) -->
+        <div class="hidden lg:block pointer-events-none absolute left-0 inset-y-0 w-7" aria-hidden="true">
+          <span class="absolute -left-4 top-1/2 -translate-y-1/2 w-7 h-[1.5px] bg-rose-300"></span>
+          <span class="absolute left-3 top-[24%] bottom-[24%] w-[1.5px] bg-slate-300"></span>
+          <span class="absolute left-3 top-[24%] w-4 h-[1.5px] bg-amber-300"></span>
+          <span class="absolute left-3 bottom-[24%] w-4 h-[1.5px] bg-cyan-300"></span>
         </div>
-        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
-          <div class="flex items-center justify-between text-xs">
-            <span id="belumStatAktivasiSub" class="text-cyan-800/80 font-medium truncate">Dari 0 siswa aktivasi</span>
-            <span id="belumStatAktivasiPct" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-mono font-bold text-[11px] shrink-0">0%</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-cyan-100 overflow-hidden">
-            <div id="belumAktivasiBar" class="h-full bg-cyan-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </article>
 
-      <!-- Belum Pencairan (Amber) -->
-      <article class="col-span-2 sm:col-span-1 card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-4 sm:p-5 border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-3">
-        <span class="material-symbols-outlined text-7xl text-amber-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">payments</span>
-        <div class="flex items-start justify-between gap-2 relative z-10">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-label font-bold text-xs text-amber-800">Belum Pencairan</span>
-            <span id="belumStatPencairan" class="font-headline font-bold text-2xl sm:text-3xl text-amber-900 tabular-nums">0</span>
+        <!-- Cabang Atas: Belum Pencairan (Amber) -->
+        <article class="card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-3 sm:p-3.5 border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 relative z-10">
+            <div class="flex flex-col">
+              <span class="font-label font-bold text-[11px] text-amber-800">Belum Pencairan</span>
+              <span id="belumStatPencairan" class="font-headline font-bold text-xl text-amber-900 tabular-nums leading-tight">0</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-800 shrink-0">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">payments</span>
+            </span>
           </div>
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-amber-800 shrink-0">
-            <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
-          </span>
-        </div>
-        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
-          <div class="flex items-center justify-between text-xs">
-            <span id="belumStatPencairanSub" class="text-amber-800/80 font-medium truncate">Dari 0 siswa pencairan</span>
-            <span id="belumStatPencairanPct" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono font-bold text-[11px] shrink-0">0%</span>
+          <div class="flex flex-col gap-1 relative z-10">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="belumStatPencairanSub" class="text-amber-800/80 font-medium truncate">Dari 0 siswa pencairan</span>
+              <span id="belumStatPencairanPct" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono font-bold text-[10px] shrink-0">0%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-amber-100 overflow-hidden">
+              <div id="belumPencairanBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="w-full h-2 rounded-full bg-amber-100 overflow-hidden">
-            <div id="belumPencairanBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </article>
+
+        <!-- Cabang Bawah: Belum Aktivasi (Cyan) -->
+        <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-3 sm:p-3.5 border border-cyan-200/80 border-l-4 border-l-cyan-600 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 relative z-10">
+            <div class="flex flex-col">
+              <span class="font-label font-bold text-[11px] text-cyan-800">Belum Aktivasi</span>
+              <span id="belumStatAktivasi" class="font-headline font-bold text-xl text-cyan-900 tabular-nums leading-tight">0</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 shrink-0">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">credit_card</span>
+            </span>
           </div>
-        </div>
-      </article>
+          <div class="flex flex-col gap-1 relative z-10">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="belumStatAktivasiSub" class="text-cyan-800/80 font-medium truncate">Dari 0 siswa aktivasi</span>
+              <span id="belumStatAktivasiPct" class="px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-mono font-bold text-[10px] shrink-0">0%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-cyan-100 overflow-hidden">
+              <div id="belumAktivasiBar" class="h-full bg-cyan-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Statistik Per Tahap & Diagram Batang Per Kelas -->
@@ -5993,9 +6005,8 @@
         const headerY = 28;
         const headerH = 114;
         const kpiY = headerY + headerH + 20;
-        const kpiRowH = 124;
-        const kpiGap = 16;
-        const kpiTotalH = kpiRowH * 2 + kpiGap;
+        const kpiGap = 14;
+        const kpiTotalH = 176;
         const tahapY = kpiY + kpiTotalH + 22;
         const chartY = tahapY + tahapCardH + 22;
         const H = Math.max(1754, chartY + chartCardH + 58);
@@ -6048,15 +6059,18 @@
         ctx.textAlign = 'center';
         ctx.fillText(dateTxt, W - padX - 24 - dateW / 2, headerY + 59);
 
-        // 2. 5 KPI Cards (Baris 1: 3 kartu, Baris 2: 2 kartu rapi untuk Portrait)
-        const kpiWRow1 = (innerW - kpiGap * 2) / 3;
-        const kpiWRow2 = (innerW - kpiGap) / 2;
+        // 2. 3 Kartu Utama + Cabang 2 Sub-Kartu Bertingkat (sesuai tampilan layar)
         const belumTot = dash.belumTotalCount !== undefined ? dash.belumTotalCount : (dash.belumAktivasiCount + dash.belumPencairanCount);
         const pctBelumTot = dash.pctBelumTotal !== undefined ? dash.pctBelumTotal : (dash.totalStudents > 0 ? Math.round((belumTot / dash.totalStudents) * 100) : 0);
 
-        const kpiDefs = [
+        const mainZoneW = Math.round(innerW * 0.72);
+        const branchGap = 24;
+        const subZoneX = padX + mainZoneW + branchGap;
+        const subZoneW = innerW - mainZoneW - branchGap;
+        const mainCardW = (mainZoneW - kpiGap * 2) / 3;
+
+        const mainCards = [
           {
-            row: 0, col: 0, w: kpiWRow1,
             title: 'Total Siswa Target',
             val: String(dash.totalStudents),
             sub: 'Sesuai TA & Tahap aktif',
@@ -6071,7 +6085,6 @@
             hasBar: false
           },
           {
-            row: 0, col: 1, w: kpiWRow1,
             title: 'Sudah Melapor',
             val: String(dash.sudahLaporCount),
             sub: 'Progres selesai',
@@ -6086,7 +6099,6 @@
             hasBar: true
           },
           {
-            row: 0, col: 2, w: kpiWRow1,
             title: 'Belum Lapor',
             val: String(belumTot),
             sub: 'Dari ' + dash.totalStudents + ' siswa target',
@@ -6099,24 +6111,81 @@
             pillBg: '#FFE4E6',
             pillText: '#9F1239',
             hasBar: true
-          },
+          }
+        ];
+
+        mainCards.forEach((k, idx) => {
+          const x = padX + idx * (mainCardW + kpiGap);
+          const y = kpiY;
+          ctx.fillStyle = k.bg;
+          ctx.strokeStyle = k.border;
+          ctx.lineWidth = 1.5;
+          drawRoundedRectPath(ctx, x, y, mainCardW, kpiTotalH, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = k.accent;
+          drawRoundedRectPath(ctx, x, y + 8, 6, kpiTotalH - 16, 3);
+          ctx.fill();
+
+          ctx.fillStyle = k.pillText;
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(k.title, x + 20, y + 32);
+
+          ctx.fillStyle = k.textDark;
+          ctx.font = 'bold 38px Arial, sans-serif';
+          ctx.fillText(k.val, x + 20, y + 84);
+
+          ctx.fillStyle = k.pillText;
+          ctx.font = '13px Arial, sans-serif';
+          ctx.fillText(k.sub, x + 20, y + 132);
+
+          ctx.font = 'bold 12px Arial, sans-serif';
+          const pw = ctx.measureText(k.pctText).width + 16;
+          ctx.fillStyle = k.pillBg;
+          drawRoundedRectPath(ctx, x + mainCardW - 16 - pw, y + 114, pw, 22, 11);
+          ctx.fill();
+          ctx.fillStyle = k.pillText;
+          ctx.textAlign = 'center';
+          ctx.fillText(k.pctText, x + mainCardW - 16 - pw / 2, y + 129);
+
+          if (k.hasBar) {
+            ctx.fillStyle = k.pillBg;
+            drawRoundedRectPath(ctx, x + 20, y + 148, mainCardW - 36, 8, 4);
+            ctx.fill();
+            if (k.pctNum > 0) {
+              ctx.fillStyle = k.accent;
+              drawRoundedRectPath(ctx, x + 20, y + 148, Math.max(8, ((mainCardW - 36) * k.pctNum) / 100), 8, 4);
+              ctx.fill();
+            }
+          }
+        });
+
+        // Garis Cabang Konektor
+        const subH = (kpiTotalH - 12) / 2;
+        const stemX = padX + mainZoneW;
+        const midX = stemX + branchGap / 2;
+        const midY = kpiY + kpiTotalH / 2;
+        const topSubMidY = kpiY + subH / 2;
+        const botSubMidY = kpiY + subH + 12 + subH / 2;
+
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(stemX, midY);
+        ctx.lineTo(midX, midY);
+        ctx.moveTo(midX, topSubMidY);
+        ctx.lineTo(midX, botSubMidY);
+        ctx.moveTo(midX, topSubMidY);
+        ctx.lineTo(subZoneX, topSubMidY);
+        ctx.moveTo(midX, botSubMidY);
+        ctx.lineTo(subZoneX, botSubMidY);
+        ctx.stroke();
+
+        const subCards = [
           {
-            row: 1, col: 0, w: kpiWRow2,
-            title: 'Belum Aktivasi',
-            val: String(dash.belumAktivasiCount),
-            sub: 'Dari ' + dash.targetAktivasiCount + ' siswa aktivasi',
-            pctText: dash.pctAktivasi + '%',
-            pctNum: dash.pctAktivasi,
-            bg: '#ECFEFF',
-            border: '#A5F3FC',
-            accent: '#0891B2',
-            textDark: '#164E63',
-            pillBg: '#CFFAFE',
-            pillText: '#155E75',
-            hasBar: true
-          },
-          {
-            row: 1, col: 1, w: kpiWRow2,
+            y: kpiY,
             title: 'Belum Pencairan',
             val: String(dash.belumPencairanCount),
             sub: 'Dari ' + dash.targetPencairanCount + ' siswa pencairan',
@@ -6127,58 +6196,65 @@
             accent: '#F59E0B',
             textDark: '#78350F',
             pillBg: '#FEF3C7',
-            pillText: '#92400E',
-            hasBar: true
+            pillText: '#92400E'
+          },
+          {
+            y: kpiY + subH + 12,
+            title: 'Belum Aktivasi',
+            val: String(dash.belumAktivasiCount),
+            sub: 'Dari ' + dash.targetAktivasiCount + ' siswa aktivasi',
+            pctText: dash.pctAktivasi + '%',
+            pctNum: dash.pctAktivasi,
+            bg: '#ECFEFF',
+            border: '#A5F3FC',
+            accent: '#0891B2',
+            textDark: '#164E63',
+            pillBg: '#CFFAFE',
+            pillText: '#155E75'
           }
         ];
 
-        kpiDefs.forEach((k) => {
-          const kpiW = k.w;
-          const x = padX + k.col * (kpiW + kpiGap);
-          const y = kpiY + k.row * (kpiRowH + kpiGap);
-
-          ctx.fillStyle = k.bg;
-          ctx.strokeStyle = k.border;
+        subCards.forEach((sc) => {
+          ctx.fillStyle = sc.bg;
+          ctx.strokeStyle = sc.border;
           ctx.lineWidth = 1.5;
-          drawRoundedRectPath(ctx, x, y, kpiW, kpiRowH, 16);
+          drawRoundedRectPath(ctx, subZoneX, sc.y, subZoneW, subH, 12);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = k.accent;
-          drawRoundedRectPath(ctx, x, y + 8, 6, kpiRowH - 16, 3);
+          ctx.fillStyle = sc.accent;
+          drawRoundedRectPath(ctx, subZoneX, sc.y + 6, 5, subH - 12, 2.5);
           ctx.fill();
 
-          ctx.fillStyle = k.pillText;
-          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillStyle = sc.pillText;
+          ctx.font = 'bold 12px Arial, sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText(k.title, x + 24, y + 30);
+          ctx.fillText(sc.title, subZoneX + 16, sc.y + 22);
 
-          ctx.fillStyle = k.textDark;
-          ctx.font = 'bold 36px Arial, sans-serif';
-          ctx.fillText(k.val, x + 24, y + 72);
+          ctx.fillStyle = sc.textDark;
+          ctx.font = 'bold 24px Arial, sans-serif';
+          ctx.fillText(sc.val, subZoneX + 16, sc.y + 48);
 
-          ctx.fillStyle = k.pillText;
-          ctx.font = '14px Arial, sans-serif';
-          ctx.fillText(k.sub, x + 24, y + 98);
+          ctx.fillStyle = sc.pillText;
+          ctx.font = '11.5px Arial, sans-serif';
+          ctx.fillText(sc.sub, subZoneX + 16, sc.y + 66);
 
-          ctx.font = 'bold 13px Arial, sans-serif';
-          const pw = ctx.measureText(k.pctText).width + 20;
-          ctx.fillStyle = k.pillBg;
-          drawRoundedRectPath(ctx, x + kpiW - 22 - pw, y + 78, pw, 25, 12.5);
+          ctx.font = 'bold 11px Arial, sans-serif';
+          const pw = ctx.measureText(sc.pctText).width + 14;
+          ctx.fillStyle = sc.pillBg;
+          drawRoundedRectPath(ctx, subZoneX + subZoneW - 14 - pw, sc.y + 49, pw, 19, 9.5);
           ctx.fill();
-          ctx.fillStyle = k.pillText;
+          ctx.fillStyle = sc.pillText;
           ctx.textAlign = 'center';
-          ctx.fillText(k.pctText, x + kpiW - 22 - pw / 2, y + 95);
+          ctx.fillText(sc.pctText, subZoneX + subZoneW - 14 - pw / 2, sc.y + 62);
 
-          if (k.hasBar) {
-            ctx.fillStyle = k.pillBg;
-            drawRoundedRectPath(ctx, x + 24, y + 108, kpiW - 46, 8, 4);
+          ctx.fillStyle = sc.pillBg;
+          drawRoundedRectPath(ctx, subZoneX + 16, sc.y + 72, subZoneW - 30, 5, 2.5);
+          ctx.fill();
+          if (sc.pctNum > 0) {
+            ctx.fillStyle = sc.accent;
+            drawRoundedRectPath(ctx, subZoneX + 16, sc.y + 72, Math.max(5, ((subZoneW - 30) * sc.pctNum) / 100), 5, 2.5);
             ctx.fill();
-            if (k.pctNum > 0) {
-              ctx.fillStyle = k.accent;
-              drawRoundedRectPath(ctx, x + 24, y + 108, Math.max(8, ((kpiW - 46) * k.pctNum) / 100), 8, 4);
-              ctx.fill();
-            }
           }
         });
 
