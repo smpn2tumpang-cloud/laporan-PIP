@@ -5943,11 +5943,26 @@
         const sumCair = chartData ? chartData.sumCair : dash.belumPencairanCount;
         const scaleMax = chartData ? chartData.scaleMax : 4;
 
-        const W = Math.max(1620, 760 + keys.length * 64);
-        const tahapCount = Math.max(1, dash.tahapItems.length);
-        const tahapListH = tahapCount * 104 + 24;
-        const bodyPanelH = Math.max(520, tahapListH + 92);
-        const H = 310 + bodyPanelH + 74;
+        // Layout Portrait A4 (rasio ~1 : 1.414, lebar 1240px)
+        const W = 1240;
+        const padX = 36;
+        const innerW = W - padX * 2;
+
+        const tahapItems = dash.tahapItems || [];
+        const tahapCols = tahapItems.length > 1 ? 2 : 1;
+        const tahapRows = Math.max(1, Math.ceil(tahapItems.length / tahapCols));
+        const tahapCardH = 82 + tahapRows * 96 + (tahapRows - 1) * 12 + 20;
+
+        const chartCardH = 470;
+        const headerY = 28;
+        const headerH = 114;
+        const kpiY = headerY + headerH + 20;
+        const kpiRowH = 124;
+        const kpiGap = 16;
+        const kpiTotalH = kpiRowH * 2 + kpiGap;
+        const tahapY = kpiY + kpiTotalH + 22;
+        const chartY = tahapY + tahapCardH + 22;
+        const H = Math.max(1754, chartY + chartCardH + 58);
 
         const canvas = document.createElement('canvas');
         canvas.width = W;
@@ -5958,51 +5973,47 @@
         ctx.fillStyle = '#F8FAFC';
         ctx.fillRect(0, 0, W, H);
 
-        // Top Header Card
+        // 1. Header Card
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#E2E8F0';
         ctx.lineWidth = 2;
-        drawRoundedRectPath(ctx, 28, 24, W - 56, 114, 18);
+        drawRoundedRectPath(ctx, padX, headerY, innerW, headerH, 18);
         ctx.fill();
         ctx.stroke();
 
-        // Accent top stripe on Header Card
-        const topGrad = ctx.createLinearGradient(28, 0, W - 28, 0);
+        const topGrad = ctx.createLinearGradient(padX, 0, W - padX, 0);
         topGrad.addColorStop(0, '#1E3A8A');
         topGrad.addColorStop(0.5, '#0891B2');
         topGrad.addColorStop(1, '#0F766E');
         ctx.fillStyle = topGrad;
-        drawRoundedRectPath(ctx, 28, 24, W - 56, 8, 4);
+        drawRoundedRectPath(ctx, padX, headerY, innerW, 8, 4);
         ctx.fill();
 
         ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 28px Arial, sans-serif';
+        ctx.font = 'bold 26px Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Statistik & Data Siswa Belum Aktivasi / Belum Pencairan PIP', 56, 74);
+        ctx.fillText('Statistik & Data Siswa Belum Aktivasi / Pencairan PIP', padX + 26, headerY + 50);
 
         ctx.fillStyle = '#475569';
-        ctx.font = '16px Arial, sans-serif';
-        ctx.fillText('SMP Negeri 2 Tumpang  •  Tahun Anggaran ' + state.activeYear + '  •  ' + getActiveTahapLabel(), 56, 108);
+        ctx.font = '15px Arial, sans-serif';
+        ctx.fillText('SMP Negeri 2 Tumpang  •  Tahun Anggaran ' + state.activeYear + '  •  ' + getActiveTahapLabel(), padX + 26, headerY + 82);
 
         const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-        ctx.font = 'bold 14px Arial, sans-serif';
+        ctx.font = 'bold 13px Arial, sans-serif';
         const dateTxt = 'Dicetak: ' + nowStr;
-        const dateW = ctx.measureText(dateTxt).width + 32;
+        const dateW = ctx.measureText(dateTxt).width + 28;
         ctx.fillStyle = '#EEF2FF';
         ctx.strokeStyle = '#C7D2FE';
-        drawRoundedRectPath(ctx, W - 56 - dateW, 56, dateW, 38, 19);
+        ctx.lineWidth = 1.5;
+        drawRoundedRectPath(ctx, W - padX - 24 - dateW, headerY + 36, dateW, 36, 18);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#1E3A8A';
         ctx.textAlign = 'center';
-        ctx.fillText(dateTxt, W - 56 - dateW / 2, 80);
+        ctx.fillText(dateTxt, W - padX - 24 - dateW / 2, headerY + 59);
 
-        // 4 KPI Cards
-        const kpiY = 158;
-        const kpiH = 130;
-        const kpiGap = 18;
-        const kpiW = (W - 56 - kpiGap * 3) / 4;
-
+        // 2. 4 KPI Cards (Grid 2x2 rapi untuk Portrait)
+        const kpiW = (innerW - kpiGap) / 2;
         const kpiDefs = [
           {
             title: 'Total Siswa Target',
@@ -6063,176 +6074,175 @@
         ];
 
         kpiDefs.forEach((k, idx) => {
-          const x = 28 + idx * (kpiW + kpiGap);
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = padX + col * (kpiW + kpiGap);
+          const y = kpiY + row * (kpiRowH + kpiGap);
+
           ctx.fillStyle = k.bg;
           ctx.strokeStyle = k.border;
           ctx.lineWidth = 1.5;
-          drawRoundedRectPath(ctx, x, kpiY, kpiW, kpiH, 16);
+          drawRoundedRectPath(ctx, x, y, kpiW, kpiRowH, 16);
           ctx.fill();
           ctx.stroke();
 
-          // Left thick accent bar
           ctx.fillStyle = k.accent;
-          drawRoundedRectPath(ctx, x, kpiY + 8, 6, kpiH - 16, 3);
+          drawRoundedRectPath(ctx, x, y + 8, 6, kpiRowH - 16, 3);
           ctx.fill();
 
           ctx.fillStyle = k.pillText;
-          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.font = 'bold 15px Arial, sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText(k.title, x + 22, kpiY + 30);
+          ctx.fillText(k.title, x + 24, y + 30);
 
           ctx.fillStyle = k.textDark;
-          ctx.font = 'bold 34px Arial, sans-serif';
-          ctx.fillText(k.val, x + 22, kpiY + 72);
+          ctx.font = 'bold 36px Arial, sans-serif';
+          ctx.fillText(k.val, x + 24, y + 72);
 
           ctx.fillStyle = k.pillText;
-          ctx.font = '13px Arial, sans-serif';
-          ctx.fillText(k.sub, x + 22, kpiY + 100);
+          ctx.font = '14px Arial, sans-serif';
+          ctx.fillText(k.sub, x + 24, y + 98);
 
-          // Pct pill
           ctx.font = 'bold 13px Arial, sans-serif';
-          const pw = ctx.measureText(k.pctText).width + 18;
+          const pw = ctx.measureText(k.pctText).width + 20;
           ctx.fillStyle = k.pillBg;
-          drawRoundedRectPath(ctx, x + kpiW - 18 - pw, kpiY + 82, pw, 24, 12);
+          drawRoundedRectPath(ctx, x + kpiW - 22 - pw, y + 78, pw, 25, 12.5);
           ctx.fill();
           ctx.fillStyle = k.pillText;
           ctx.textAlign = 'center';
-          ctx.fillText(k.pctText, x + kpiW - 18 - pw / 2, kpiY + 99);
+          ctx.fillText(k.pctText, x + kpiW - 22 - pw / 2, y + 95);
 
           if (k.hasBar) {
             ctx.fillStyle = k.pillBg;
-            drawRoundedRectPath(ctx, x + 22, kpiY + 112, kpiW - 40, 8, 4);
+            drawRoundedRectPath(ctx, x + 24, y + 108, kpiW - 46, 8, 4);
             ctx.fill();
             if (k.pctNum > 0) {
               ctx.fillStyle = k.accent;
-              drawRoundedRectPath(ctx, x + 22, kpiY + 112, Math.max(8, ((kpiW - 40) * k.pctNum) / 100), 8, 4);
+              drawRoundedRectPath(ctx, x + 24, y + 108, Math.max(8, ((kpiW - 46) * k.pctNum) / 100), 8, 4);
               ctx.fill();
             }
           }
         });
 
-        // Row 2: Left (Progres Per Tahap Aktif) + Right (Diagram Batang Per Kelas)
-        const bodyY = 308;
-        const leftW = Math.round((W - 56 - 20) * 0.42);
-        const rightX = 28 + leftW + 20;
-        const rightW = W - 28 - rightX;
-
-        // Left Card
+        // 3. Progres Per Tahap Aktif (Full-width Card, Grid 2 Kolom Rapi)
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#E2E8F0';
         ctx.lineWidth = 1.5;
-        drawRoundedRectPath(ctx, 28, bodyY, leftW, bodyPanelH, 18);
+        drawRoundedRectPath(ctx, padX, tahapY, innerW, tahapCardH, 18);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 19px Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Progres Per Tahap Aktif', 50, bodyY + 38);
+        ctx.fillText('Progres Per Tahap Aktif', padX + 24, tahapY + 38);
 
         ctx.fillStyle = '#64748B';
         ctx.font = '13px Arial, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Sesuai pengaturan', 28 + leftW - 22, bodyY + 38);
+        ctx.fillText('Berdasarkan pengaturan Admin', W - padX - 24, tahapY + 38);
 
         ctx.strokeStyle = '#E2E8F0';
         ctx.beginPath();
-        ctx.moveTo(50, bodyY + 54);
-        ctx.lineTo(28 + leftW - 22, bodyY + 54);
+        ctx.moveTo(padX + 24, tahapY + 54);
+        ctx.lineTo(W - padX - 24, tahapY + 54);
         ctx.stroke();
 
-        if (!dash.tahapItems.length) {
+        if (!tahapItems.length) {
           ctx.fillStyle = '#64748B';
           ctx.font = '14px Arial, sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText('Belum ada data siswa pada TA & Tahap aktif.', 50, bodyY + 90);
+          ctx.fillText('Belum ada data siswa pada Tahun Anggaran & Tahap aktif.', padX + 24, tahapY + 90);
         } else {
-          dash.tahapItems.forEach((item, idx) => {
-            const iy = bodyY + 70 + idx * 104;
-            const iw = leftW - 44;
-            const ih = 92;
+          const itemGap = 14;
+          const itemW = tahapCols === 2 ? (innerW - 48 - itemGap) / 2 : (innerW - 48);
+          const itemH = 96;
+
+          tahapItems.forEach((item, idx) => {
+            const col = idx % tahapCols;
+            const row = Math.floor(idx / tahapCols);
+            const ix = padX + 24 + col * (itemW + itemGap);
+            const iy = tahapY + 72 + row * (itemH + 12);
 
             ctx.fillStyle = item.isAkt ? '#ECFEFF' : '#FFFBEB';
             ctx.strokeStyle = item.isAkt ? '#A5F3FC' : '#FDE68A';
             ctx.lineWidth = 1.5;
-            drawRoundedRectPath(ctx, 50, iy, iw, ih, 12);
+            drawRoundedRectPath(ctx, ix, iy, itemW, itemH, 12);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = item.isAkt ? '#0891B2' : '#F59E0B';
-            drawRoundedRectPath(ctx, 50, iy + 6, 5, ih - 12, 2.5);
+            drawRoundedRectPath(ctx, ix, iy + 6, 5, itemH - 12, 2.5);
             ctx.fill();
 
             ctx.fillStyle = '#0F172A';
             ctx.font = 'bold 15px Arial, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText(item.tKey, 68, iy + 26);
+            ctx.fillText(item.tKey, ix + 18, iy + 27);
 
             const tWidth = ctx.measureText(item.tKey).width;
             const bLabel = item.isAkt ? 'Aktivasi' : 'Pencairan';
             ctx.font = 'bold 11px Arial, sans-serif';
             const bw = ctx.measureText(bLabel).width + 16;
             ctx.fillStyle = item.isAkt ? '#CFFAFE' : '#FEF3C7';
-            drawRoundedRectPath(ctx, 68 + tWidth + 10, iy + 12, bw, 20, 10);
+            drawRoundedRectPath(ctx, ix + 18 + tWidth + 10, iy + 13, bw, 20, 10);
             ctx.fill();
             ctx.fillStyle = item.isAkt ? '#155E75' : '#92400E';
             ctx.textAlign = 'center';
-            ctx.fillText(bLabel, 68 + tWidth + 10 + bw / 2, iy + 26);
+            ctx.fillText(bLabel, ix + 18 + tWidth + 10 + bw / 2, iy + 27);
 
             ctx.fillStyle = '#0F172A';
             ctx.font = 'bold 13px Arial, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText(item.st.sudah + '/' + item.st.total + ' sudah (' + item.pct + '%)', 50 + iw - 14, iy + 26);
+            ctx.fillText(item.st.sudah + '/' + item.st.total + ' sudah (' + item.pct + '%)', ix + itemW - 14, iy + 27);
 
-            // Progress bar
             ctx.fillStyle = item.isAkt ? '#CFFAFE' : '#FEF3C7';
-            drawRoundedRectPath(ctx, 68, iy + 42, iw - 32, 9, 4.5);
+            drawRoundedRectPath(ctx, ix + 18, iy + 44, itemW - 32, 9, 4.5);
             ctx.fill();
             if (item.pct > 0) {
               ctx.fillStyle = item.isAkt ? '#0891B2' : '#F59E0B';
-              drawRoundedRectPath(ctx, 68, iy + 42, Math.max(9, ((iw - 32) * item.pct) / 100), 9, 4.5);
+              drawRoundedRectPath(ctx, ix + 18, iy + 44, Math.max(9, ((itemW - 32) * item.pct) / 100), 9, 4.5);
               ctx.fill();
             }
 
-            // Subtext
             ctx.fillStyle = '#475569';
-            ctx.font = '12px Arial, sans-serif';
+            ctx.font = '12.5px Arial, sans-serif';
             ctx.textAlign = 'left';
             const subLine = item.st.belumTotal === 0
               ? 'Semua siswa sudah melapor'
               : 'Belum Aktivasi: ' + item.st.belumAktivasi + '  •  Belum Pencairan: ' + item.st.belumPencairan + '  •  Total Belum: ' + item.st.belumTotal;
-            ctx.fillText(subLine, 68, iy + 74);
+            ctx.fillText(subLine, ix + 18, iy + 77);
           });
         }
 
-        // Right Card (Diagram Batang + Legenda)
+        // 4. Diagram Batang Belum Lapor Per Kelas + Legenda (Full-width Card)
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#E2E8F0';
         ctx.lineWidth = 1.5;
-        drawRoundedRectPath(ctx, rightX, bodyY, rightW, bodyPanelH, 18);
+        drawRoundedRectPath(ctx, padX, chartY, innerW, chartCardH, 18);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 19px Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Diagram Batang Belum Lapor Per Kelas', rightX + 24, bodyY + 38);
+        ctx.fillText('Diagram Batang Belum Lapor Per Kelas', padX + 24, chartY + 38);
 
         ctx.fillStyle = '#64748B';
-        ctx.font = '13px Arial, sans-serif';
+        ctx.font = '13.5px Arial, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Total Belum Lapor: ' + (sumAkt + sumCair) + ' siswa', rightX + rightW - 24, bodyY + 38);
+        ctx.fillText('Total Belum Lapor: ' + (sumAkt + sumCair) + ' siswa', W - padX - 24, chartY + 38);
 
         ctx.strokeStyle = '#E2E8F0';
         ctx.beginPath();
-        ctx.moveTo(rightX + 24, bodyY + 54);
-        ctx.lineTo(rightX + rightW - 24, bodyY + 54);
+        ctx.moveTo(padX + 24, chartY + 54);
+        ctx.lineTo(W - padX - 24, chartY + 54);
         ctx.stroke();
 
         // Legend Strip
-        const legX = rightX + 24;
-        const legY = bodyY + 70;
-        const legW = rightW - 48;
+        const legX = padX + 24;
+        const legY = chartY + 70;
+        const legW = innerW - 48;
         const legH = 46;
         ctx.fillStyle = '#F8FAFC';
         ctx.strokeStyle = '#E2E8F0';
@@ -6241,30 +6251,34 @@
         ctx.stroke();
 
         ctx.fillStyle = '#0891B2';
-        drawRoundedRectPath(ctx, legX + 16, legY + 14, 18, 18, 4);
+        drawRoundedRectPath(ctx, legX + 18, legY + 14, 18, 18, 4);
         ctx.fill();
         ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 14px Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Belum Aktivasi (' + sumAkt + ')', legX + 42, legY + 28);
+        ctx.fillText('Belum Aktivasi (' + sumAkt + ' siswa)', legX + 44, legY + 28);
 
         ctx.fillStyle = '#F59E0B';
-        drawRoundedRectPath(ctx, legX + 230, legY + 14, 18, 18, 4);
+        drawRoundedRectPath(ctx, legX + 280, legY + 14, 18, 18, 4);
         ctx.fill();
         ctx.fillStyle = '#0F172A';
-        ctx.fillText('Belum Pencairan (' + sumCair + ')', legX + 256, legY + 28);
+        ctx.fillText('Belum Pencairan (' + sumCair + ' siswa)', legX + 306, legY + 28);
 
-        // Plot Area inside Right Card
+        ctx.fillStyle = '#64748B';
+        ctx.font = '12.5px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Angka di atas batang = total siswa belum lapor per kelas', legX + legW - 18, legY + 28);
+
         if (!keys.length) {
           ctx.fillStyle = '#047857';
           ctx.font = 'bold 16px Arial, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Semua kelas sudah 100% melapor pada tahap aktif!', rightX + rightW / 2, bodyY + bodyPanelH / 2 + 20);
+          ctx.fillText('Semua kelas sudah 100% melapor pada tahap aktif!', padX + innerW / 2, chartY + chartCardH / 2 + 30);
         } else {
-          const plotLeft = rightX + 64;
-          const plotRight = rightX + rightW - 28;
+          const plotLeft = padX + 68;
+          const plotRight = W - padX - 30;
           const plotTop = legY + legH + 42;
-          const plotBottom = bodyY + bodyPanelH - 64;
+          const plotBottom = chartY + chartCardH - 64;
           const plotW = plotRight - plotLeft;
           const plotH = plotBottom - plotTop;
 
@@ -6283,11 +6297,11 @@
             ctx.stroke();
             ctx.setLineDash([]);
             ctx.fillStyle = '#64748B';
-            ctx.fillText(String(val), plotLeft - 10, yPos + 4);
+            ctx.fillText(String(val), plotLeft - 12, yPos + 4);
           }
 
           const colW = plotW / keys.length;
-          const barW = Math.min(50, Math.max(22, colW * 0.56));
+          const barW = Math.min(54, Math.max(22, colW * 0.56));
           keys.forEach((kKey, idx) => {
             const ks = statsMap.get(kKey);
             const cx = plotLeft + colW * idx + colW / 2;
@@ -6310,7 +6324,7 @@
               }
               if (aktH >= 20) {
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.font = 'bold 12.5px Arial, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText(String(ks.aktivasi), cx, ay + aktH / 2 + 4);
               }
@@ -6329,24 +6343,24 @@
               }
               if (cairH >= 20) {
                 ctx.fillStyle = '#451A03';
-                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.font = 'bold 12.5px Arial, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText(String(ks.pencairan), cx, cy + cairH / 2 + 4);
               }
             }
 
             ctx.fillStyle = '#0F172A';
-            ctx.font = 'bold 14px Arial, sans-serif';
+            ctx.font = 'bold 15px Arial, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(String(ks.total), cx, topY - 8);
 
-            const pillW = Math.min(colW - 6, Math.max(38, ctx.measureText(kKey).width + 16));
+            const pillW = Math.min(colW - 6, Math.max(40, ctx.measureText(kKey).width + 18));
             ctx.fillStyle = '#F1F5F9';
-            drawRoundedRectPath(ctx, cx - pillW / 2, plotBottom + 12, pillW, 26, 13);
+            drawRoundedRectPath(ctx, cx - pillW / 2, plotBottom + 12, pillW, 28, 14);
             ctx.fill();
             ctx.fillStyle = '#1E293B';
-            ctx.font = 'bold 12px Arial, sans-serif';
-            ctx.fillText(kKey, cx, plotBottom + 29);
+            ctx.font = 'bold 12.5px Arial, sans-serif';
+            ctx.fillText(kKey, cx, plotBottom + 31);
           });
         }
 
@@ -6354,7 +6368,7 @@
         ctx.fillStyle = '#64748B';
         ctx.font = '13px Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Sumber Data: LaporPIP SMP Negeri 2 Tumpang  •  Otomatis mengikuti Tahun Anggaran & Tahap Aktif', 28, H - 24);
+        ctx.fillText('Sumber Data: LaporPIP SMP Negeri 2 Tumpang  •  Otomatis mengikuti Tahun Anggaran & Tahap Aktif', padX, H - 24);
 
         return canvas;
       }
@@ -6367,11 +6381,11 @@
         }
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
-        a.download = 'Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '.png';
+        a.download = 'Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '_Portrait.png';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showToast('Statistik lengkap (PNG) berhasil diunduh.', 'success');
+        showToast('Statistik lengkap Portrait (PNG) berhasil diunduh.', 'success');
       });
 
       document.getElementById('btnExportBelumStatPdf')?.addEventListener('click', () => {
@@ -6385,7 +6399,7 @@
           return;
         }
         const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
         const pageW = doc.internal.pageSize.getWidth();
         const pageH = doc.internal.pageSize.getHeight();
         const margin = 8;
@@ -6397,8 +6411,8 @@
         const x = (pageW - drawW) / 2;
         const y = (pageH - drawH) / 2;
         doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, drawW, drawH);
-        doc.save('Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '.pdf');
-        showToast('Statistik lengkap (PDF) berhasil diunduh.', 'success');
+        doc.save('Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '_Portrait.pdf');
+        showToast('Statistik lengkap A4 Portrait (PDF) berhasil diunduh.', 'success');
       });
 
       document.getElementById('btnExportBelumChartPng')?.addEventListener('click', () => {
