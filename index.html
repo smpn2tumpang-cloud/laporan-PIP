@@ -6407,7 +6407,8 @@
           // Kelompokkan berdasarkan Kelas
           const grouped = new Map();
           list.forEach(item => {
-            const k = String(item.kelas || 'Tanpa Kelas').trim() || 'Tanpa Kelas';
+            const s = item.student || item;
+            const k = String(s.kelas || 'Tanpa Kelas').trim() || 'Tanpa Kelas';
             if (!grouped.has(k)) grouped.set(k, []);
             grouped.get(k).push(item);
           });
@@ -6419,8 +6420,8 @@
           let totalAkt = 0;
           let totalCair = 0;
           list.forEach(item => {
-            if (item._missingType === 'aktivasi') totalAkt++;
-            else totalCair++;
+            if (item.missingType === 'aktivasi' || item.missingType === 'keduanya') totalAkt++;
+            if (item.missingType === 'pencairan' || item.missingType === 'keduanya') totalCair++;
           });
 
           const logoAsset = await loadImageAsset('./logo.png', 240).catch(() => null);
@@ -6506,14 +6507,16 @@
           // Susun baris tabel dikelompokkan per Kelas
           const tableBody = [];
           sortedKelas.forEach(kKey => {
-            const members = grouped.get(kKey).slice().sort((a, b) =>
-              String(a.nama || '').localeCompare(String(b.nama || ''), 'id')
-            );
+            const members = grouped.get(kKey).slice().sort((a, b) => {
+              const sa = a.student || a;
+              const sb = b.student || b;
+              return String(sa.nama || '').localeCompare(String(sb.nama || ''), 'id');
+            });
             let kAkt = 0;
             let kCair = 0;
             members.forEach(m => {
-              if (m._missingType === 'aktivasi') kAkt++;
-              else kCair++;
+              if (m.missingType === 'aktivasi' || m.missingType === 'keduanya') kAkt++;
+              if (m.missingType === 'pencairan' || m.missingType === 'keduanya') kCair++;
             });
 
             const parts = [];
@@ -6535,18 +6538,25 @@
             }]);
 
             members.forEach((m, idx) => {
-              const isAkt = m._missingType === 'aktivasi';
+              const s = m.student || m;
+              const mType = m.missingType;
+              const statusLabel = mType === 'aktivasi'
+                ? 'Belum Aktivasi'
+                : (mType === 'keduanya' ? 'Belum Lapor' : 'Belum Pencairan');
+              const statusColor = mType === 'aktivasi'
+                ? [14, 116, 144]
+                : (mType === 'keduanya' ? [185, 28, 28] : [180, 83, 9]);
               tableBody.push([
                 String(idx + 1),
-                String(m.nama || '-'),
-                String(m.nisn || '-'),
-                String(m.tahap || '-'),
-                String(m.rekening || '-'),
-                String(m.hp || '-'),
+                String(s.nama || '-'),
+                String(s.nisn || '-'),
+                String(s.tahap || '-'),
+                String(s.rekening || '-'),
+                String(s.hp || '-'),
                 {
-                  content: isAkt ? 'Belum Aktivasi' : 'Belum Pencairan',
+                  content: statusLabel,
                   styles: {
-                    textColor: isAkt ? [14, 116, 144] : [180, 83, 9],
+                    textColor: statusColor,
                     fontStyle: 'bold'
                   }
                 }
