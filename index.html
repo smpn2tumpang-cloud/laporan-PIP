@@ -945,12 +945,20 @@
             <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">bar_chart</span>
             <h2 class="font-headline font-semibold text-base text-light-on-surface">Diagram Batang Belum Lapor Per Kelas</h2>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button type="button" id="btnResetBelumKelas" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary/10 text-light-primary hover:bg-light-primary/20 font-label font-bold text-[11px] transition-colors">
               <span class="material-symbols-outlined text-xs" aria-hidden="true">filter_alt_off</span>
               <span>Reset Filter</span>
             </button>
-            <span class="text-[11px] font-medium text-light-on-surface-variant">Klik batang untuk filter</span>
+            <button type="button" id="btnExportBelumChartPng" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 hover:bg-cyan-100 font-label font-bold text-[11px] transition-colors disabled:opacity-40 disabled:pointer-events-none" title="Unduh Grafik sebagai Gambar PNG">
+              <span class="material-symbols-outlined text-xs" aria-hidden="true">image</span>
+              <span>Export PNG</span>
+            </button>
+            <button type="button" id="btnExportBelumChartPdf" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-[11px] transition-colors disabled:opacity-40 disabled:pointer-events-none" title="Unduh Grafik sebagai PDF">
+              <span class="material-symbols-outlined text-xs" aria-hidden="true">picture_as_pdf</span>
+              <span>Export PDF</span>
+            </button>
+            <span class="hidden sm:inline text-[11px] font-medium text-light-on-surface-variant">Klik batang untuk filter</span>
           </div>
         </div>
         <div id="belumKelasBreakdown" class="flex-1 flex flex-col justify-between gap-3"></div>
@@ -5443,7 +5451,13 @@
           a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
         );
 
+        const btnPng = document.getElementById('btnExportBelumChartPng');
+        const btnPdf = document.getElementById('btnExportBelumChartPdf');
+        if (btnPng) btnPng.disabled = !sortedKelasKeys.length;
+        if (btnPdf) btnPdf.disabled = !sortedKelasKeys.length;
+
         if (!sortedKelasKeys.length) {
+          window.__belumChartExportData = null;
           kelasBox.innerHTML = '<div class="flex-1 flex items-center justify-center py-8"><p class="text-xs sm:text-sm text-emerald-700 font-semibold">Semua kelas sudah 100% melapor pada tahap aktif!</p></div>';
         } else {
           let maxVal = 0;
@@ -5457,6 +5471,14 @@
           });
           const scaleMax = Math.max(4, Math.ceil(maxVal / 2) * 2);
           const midVal = Math.round(scaleMax / 2);
+          window.__belumChartExportData = {
+            keys: sortedKelasKeys,
+            statsMap: data.kelasBelumStats,
+            sumAkt,
+            sumCair,
+            scaleMax,
+            midVal
+          };
 
           const legendHtml =
             '<div class="flex flex-wrap items-center justify-between gap-2 bg-light-surface-container-low/80 border border-light-outline-variant/25 rounded-xl px-3.5 py-2.5">' +
@@ -5654,6 +5676,275 @@
           addPageBtn('›', state.belumPage + 1, state.belumPage === totalPages, false);
         }
       }
+
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function buildBelumChartCanvas() {
+        const chartData = window.__belumChartExportData;
+        if (!chartData || !chartData.keys || !chartData.keys.length) return null;
+
+        const { keys, statsMap, sumAkt, sumCair, scaleMax, midVal } = chartData;
+        const W = Math.max(1400, 240 + keys.length * 96);
+        const H = 840;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle outer border
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
+        drawRoundedRectPath(ctx, 18, 18, W - 36, H - 36, 20);
+        ctx.stroke();
+
+        // Top accent bar
+        const topGrad = ctx.createLinearGradient(18, 0, W - 18, 0);
+        topGrad.addColorStop(0, '#1E3A8A');
+        topGrad.addColorStop(0.5, '#0891B2');
+        topGrad.addColorStop(1, '#0F766E');
+        ctx.fillStyle = topGrad;
+        drawRoundedRectPath(ctx, 18, 18, W - 36, 10, 5);
+        ctx.fill();
+
+        // Header Title & Subtitle
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 30px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Statistik Siswa Belum Lapor PIP Per Kelas', 52, 78);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '17px Arial, sans-serif';
+        ctx.fillText('SMP Negeri 2 Tumpang  •  Tahun Anggaran ' + state.activeYear + '  •  ' + getActiveTahapLabel(), 52, 108);
+
+        // Total Badge (top right)
+        const totalAll = sumAkt + sumCair;
+        const badgeText = 'Total Belum Lapor: ' + totalAll + ' Siswa';
+        ctx.font = 'bold 17px Arial, sans-serif';
+        const badgeW = ctx.measureText(badgeText).width + 38;
+        ctx.fillStyle = '#EEF2FF';
+        ctx.strokeStyle = '#C7D2FE';
+        ctx.lineWidth = 1.5;
+        drawRoundedRectPath(ctx, W - 52 - badgeW, 50, badgeW, 42, 21);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#1E3A8A';
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeText, W - 52 - badgeW / 2, 77);
+
+        // Legend Box
+        const legX = 52;
+        const legY = 132;
+        const legW = W - 104;
+        const legH = 56;
+        ctx.fillStyle = '#F8FAFC';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1.5;
+        drawRoundedRectPath(ctx, legX, legY, legW, legH, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // Legend Item 1: Belum Aktivasi (Cyan)
+        const lx1 = legX + 22;
+        const ly1 = legY + 18;
+        const cyanLegGrad = ctx.createLinearGradient(0, ly1 + 20, 0, ly1);
+        cyanLegGrad.addColorStop(0, '#0E7490');
+        cyanLegGrad.addColorStop(1, '#06B6D4');
+        ctx.fillStyle = cyanLegGrad;
+        drawRoundedRectPath(ctx, lx1, ly1, 20, 20, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 16px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Belum Aktivasi Rekening (' + sumAkt + ' siswa)', lx1 + 30, legY + 34);
+
+        // Legend Item 2: Belum Pencairan (Amber)
+        const lx2 = lx1 + 370;
+        const amberLegGrad = ctx.createLinearGradient(0, ly1 + 20, 0, ly1);
+        amberLegGrad.addColorStop(0, '#D97706');
+        amberLegGrad.addColorStop(1, '#FBBF24');
+        ctx.fillStyle = amberLegGrad;
+        drawRoundedRectPath(ctx, lx2, ly1, 20, 20, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText('Belum Pencairan Dana (' + sumCair + ' siswa)', lx2 + 30, legY + 34);
+
+        // Timestamp on right side of Legend Box
+        const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        ctx.fillStyle = '#64748B';
+        ctx.font = '14px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Sumber: LaporPIP SMPN 2 Tumpang  •  ' + nowStr, legX + legW - 22, legY + 33);
+
+        // Plot Area
+        const plotLeft = 104;
+        const plotRight = W - 58;
+        const plotTop = 232;
+        const plotBottom = H - 108;
+        const plotW = plotRight - plotLeft;
+        const plotH = plotBottom - plotTop;
+
+        // Horizontal gridlines & Y-axis labels
+        const steps = 4;
+        ctx.font = 'bold 14px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        for (let s = 0; s <= steps; s++) {
+          const val = Math.round((scaleMax / steps) * s);
+          const yPos = plotBottom - (plotH * (s / steps));
+
+          ctx.strokeStyle = s === 0 ? '#94A3B8' : '#E2E8F0';
+          ctx.lineWidth = s === 0 ? 2 : 1.5;
+          ctx.setLineDash(s === 0 ? [] : [6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(plotLeft, yPos);
+          ctx.lineTo(plotRight, yPos);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#64748B';
+          ctx.fillText(String(val), plotLeft - 14, yPos + 5);
+        }
+
+        // Bars
+        const colW = plotW / keys.length;
+        const barW = Math.min(62, Math.max(28, colW * 0.56));
+
+        keys.forEach((kKey, idx) => {
+          const ks = statsMap.get(kKey);
+          const cx = plotLeft + colW * idx + colW / 2;
+          const bx = cx - barW / 2;
+
+          const aktH = (ks.aktivasi / scaleMax) * plotH;
+          const cairH = (ks.pencairan / scaleMax) * plotH;
+          const totalH = aktH + cairH;
+          const topY = plotBottom - totalH;
+
+          // Draw Belum Aktivasi (bottom)
+          if (ks.aktivasi > 0) {
+            const ay = plotBottom - aktH;
+            const cGrad = ctx.createLinearGradient(0, plotBottom, 0, ay);
+            cGrad.addColorStop(0, '#0E7490');
+            cGrad.addColorStop(1, '#06B6D4');
+            ctx.fillStyle = cGrad;
+            if (ks.pencairan === 0) {
+              drawRoundedRectPath(ctx, bx, ay, barW, aktH, 8);
+              ctx.fill();
+            } else {
+              ctx.fillRect(bx, ay, barW, aktH);
+            }
+            if (aktH >= 24) {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.font = 'bold 14px Arial, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(String(ks.aktivasi), cx, ay + aktH / 2 + 5);
+            }
+          }
+
+          // Draw Belum Pencairan (top)
+          if (ks.pencairan > 0) {
+            const cy = plotBottom - aktH - cairH;
+            const aGrad = ctx.createLinearGradient(0, cy + cairH, 0, cy);
+            aGrad.addColorStop(0, '#D97706');
+            aGrad.addColorStop(1, '#FBBF24');
+            ctx.fillStyle = aGrad;
+            drawRoundedRectPath(ctx, bx, cy, barW, cairH, 8);
+            ctx.fill();
+            if (ks.aktivasi > 0 && cairH > 8) {
+              ctx.fillRect(bx, cy + cairH - 6, barW, 6);
+            }
+            if (cairH >= 24) {
+              ctx.fillStyle = '#451A03';
+              ctx.font = 'bold 14px Arial, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(String(ks.pencairan), cx, cy + cairH / 2 + 5);
+            }
+          }
+
+          // Total count above bar
+          ctx.fillStyle = '#0F172A';
+          ctx.font = 'bold 17px Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(ks.total), cx, topY - 10);
+
+          // X-axis Class pill
+          const pillW = Math.min(colW - 8, Math.max(46, ctx.measureText(kKey).width + 22));
+          ctx.fillStyle = '#F1F5F9';
+          drawRoundedRectPath(ctx, cx - pillW / 2, plotBottom + 14, pillW, 30, 15);
+          ctx.fill();
+          ctx.fillStyle = '#1E293B';
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.fillText(kKey, cx, plotBottom + 34);
+        });
+
+        // Footer note
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Keterangan: Angka di atas batang menunjukkan total siswa yang belum melaporkan aktivasi/pencairan pada kelas tersebut.', 52, H - 36);
+
+        return canvas;
+      }
+
+      document.getElementById('btnExportBelumChartPng')?.addEventListener('click', () => {
+        const canvas = buildBelumChartCanvas();
+        if (!canvas) {
+          showToast('Tidak ada data grafik untuk diekspor.', 'error');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'Grafik_Belum_Lapor_PIP_TA_' + state.activeYear + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Grafik PNG lengkap dengan legenda berhasil diunduh.', 'success');
+      });
+
+      document.getElementById('btnExportBelumChartPdf')?.addEventListener('click', () => {
+        const canvas = buildBelumChartCanvas();
+        if (!canvas) {
+          showToast('Tidak ada data grafik untuk diekspor.', 'error');
+          return;
+        }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Library PDF belum termuat, silakan coba lagi.', 'error');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 10;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const drawW = canvas.width * ratio;
+        const drawH = canvas.height * ratio;
+        const x = (pageW - drawW) / 2;
+        const y = (pageH - drawH) / 2;
+        doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, drawW, drawH);
+        doc.save('Grafik_Belum_Lapor_PIP_TA_' + state.activeYear + '.pdf');
+        showToast('Grafik PDF lengkap dengan legenda berhasil diunduh.', 'success');
+      });
 
       document.querySelectorAll('.belum-kat-pill').forEach(btn => {
         btn.addEventListener('click', () => {
