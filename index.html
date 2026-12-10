@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script>
     globalThis.tailwind = globalThis.tailwind || {};
     globalThis.tailwind.config = {
@@ -375,6 +376,11 @@
           <span id="btnDownloadSuketPdfText">Unduh Surat Keterangan (PDF)</span>
         </button>
       </div>
+
+      <label class="inline-flex items-center gap-2 self-start text-xs text-light-on-surface-variant cursor-pointer select-none">
+        <input type="checkbox" id="chkSuketCapBasah" class="w-4 h-4 rounded border-cyan-300 text-cyan-700 focus:ring-cyan-600">
+        <span>Kosongkan gambar TTD &amp; Stempel (untuk cetak &amp; minta cap basah di sekolah)</span>
+      </label>
 
       <div id="suketSelectedPreview" class="hidden rounded-lg bg-white/95 border border-cyan-200/80 p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
         <div class="flex flex-col gap-0.5 min-w-0">
@@ -1415,6 +1421,112 @@
     </div>
   </div>
 
+  <!-- Modal Verifikasi QR Code Surat Keterangan PIP -->
+  <div id="verifySuketModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 no-print" role="dialog" aria-modal="true" aria-labelledby="verifySuketTitle">
+    <div class="max-w-3xl mx-auto my-2 flex flex-col gap-4">
+      <!-- Status Banner -->
+      <div id="verifyStatusBanner" class="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <span id="verifyStatusIconBox" class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 shrink-0">
+            <span id="verifyStatusIcon" class="material-symbols-outlined text-3xl">verified</span>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Verifikasi Elektronik Resmi • LaporPIP</span>
+            <h3 id="verifySuketTitle" class="font-headline font-bold text-base sm:text-lg leading-snug">DOKUMEN RESMI TERVERIFIKASI</h3>
+            <p id="verifyStatusDesc" class="text-xs text-emerald-50">Memeriksa data siswa pada database SMP Negeri 2 Tumpang...</p>
+          </div>
+        </div>
+        <div id="verifyNisnBadge" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg bg-white/15 border border-white/25 text-xs font-mono font-bold">
+          NISN: -
+        </div>
+      </div>
+
+      <!-- Pratinjau Isi Surat -->
+      <div id="verifyLetterCard" class="bg-white rounded-xl shadow-xl border border-slate-200 p-5 sm:p-9 font-[Arial,Helvetica,sans-serif] text-black">
+        <div class="flex items-center gap-3 sm:gap-4 pb-3 border-b-[3px] border-double border-black">
+          <img src="./logo.png" alt="Logo SMPN 2 Tumpang" class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0" onerror="this.style.display='none'">
+          <div class="flex-1 text-center leading-tight">
+            <div class="text-xs sm:text-sm font-bold">PEMERINTAH KABUPATEN MALANG</div>
+            <div class="text-xs sm:text-sm font-bold">DINAS PENDIDIKAN</div>
+            <div class="text-sm sm:text-lg font-bold tracking-wide">SMP NEGERI 2 TUMPANG</div>
+            <div class="text-[10px] sm:text-xs mt-0.5">Jl. Pulungdowo RT. 7 RW. 1 Desa Pulungdowo Kecamatan Tumpang Kabupaten Malang 65156</div>
+            <div class="text-[10px] sm:text-xs">Pos El: espero_tumpang@yahoo.co.id</div>
+          </div>
+        </div>
+
+        <div class="text-center my-5">
+          <div class="text-sm sm:text-base font-bold">SURAT KETERANGAN</div>
+          <div class="text-sm sm:text-base font-bold">AKTIVASI REKENING TABUNGAN PIP</div>
+          <div id="vSuketNomor" class="text-xs sm:text-sm mt-1">Nomor : -</div>
+        </div>
+
+        <div class="text-xs sm:text-sm flex flex-col gap-1.5 mb-4">
+          <p>Yang bertanda tangan di bawah ini:</p>
+          <table class="w-full max-w-xl text-xs sm:text-sm ml-2 sm:ml-4">
+            <tr><td class="w-36 sm:w-44 py-0.5">Nama</td><td class="w-3">:</td><td id="vKepsekNama" class="font-bold">-</td></tr>
+            <tr><td class="py-0.5">NIP.</td><td>:</td><td id="vKepsekNip">-</td></tr>
+            <tr><td class="py-0.5">Pangkat/Golongan</td><td>:</td><td id="vKepsekPangkat">-</td></tr>
+            <tr><td class="py-0.5">Jabatan</td><td>:</td><td id="vKepsekJabatan">-</td></tr>
+            <tr><td class="py-0.5">Satuan Pendidikan</td><td>:</td><td id="vKepsekSatuan">-</td></tr>
+          </table>
+        </div>
+
+        <div class="text-xs sm:text-sm flex flex-col gap-1.5 mb-4">
+          <p>dengan ini menerangkan bahwa:</p>
+          <table class="w-full max-w-xl text-xs sm:text-sm ml-2 sm:ml-4">
+            <tr><td class="w-36 sm:w-44 py-0.5">Nama Siswa</td><td class="w-3">:</td><td id="vSiswaNama" class="font-bold">-</td></tr>
+            <tr><td class="py-0.5">Jenis Kelamin</td><td>:</td><td id="vSiswaJk">-</td></tr>
+            <tr><td class="py-0.5">Kelas</td><td>:</td><td id="vSiswaKelas">-</td></tr>
+            <tr><td class="py-0.5">Nomor Virtual Account</td><td>:</td><td id="vSiswaVa" class="font-mono">-</td></tr>
+            <tr><td class="py-0.5">Nomor Rekening</td><td>:</td><td id="vSiswaRek" class="font-mono">-</td></tr>
+            <tr><td class="py-0.5">Nomor SK Nominasi</td><td>:</td><td id="vSiswaSk" class="font-mono">-</td></tr>
+          </table>
+        </div>
+
+        <div class="text-xs sm:text-sm leading-relaxed flex flex-col gap-2.5 mb-6">
+          <p id="vSuketParagraf1">dengan ini menerangkan bahwa siswa tersebut adalah benar Siswa SMP Negeri 2 Tumpang dan yang bersangkutan sebagai Penerima PIP Tahun 2026:</p>
+          <p>Demikian surat keterangan ini dibuat untuk digunakan sebagai salah satu persyaratan untuk melakukan aktivasi rekening tabungan SimPel PIP di bank penyalur (Bank BRI).</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pt-2">
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 max-w-xs">
+            <span class="material-symbols-outlined text-2xl text-emerald-700 shrink-0">qr_code_2</span>
+            <div class="text-[11px] leading-snug">
+              <div class="font-bold">Terverifikasi Elektronik</div>
+              <div>Sesuai database resmi SMP Negeri 2 Tumpang.</div>
+            </div>
+          </div>
+
+          <div class="text-xs sm:text-sm min-w-[230px]">
+            <div id="vSuketTanggal">Tumpang, -</div>
+            <div id="vKepsekJabatan2">Kepala Sekolah,</div>
+            <div class="relative h-16 my-1">
+              <img src="./stempel.png" alt="Stempel Sekolah" class="absolute -left-5 -top-2 w-20 h-20 object-contain opacity-90 pointer-events-none" onerror="this.style.display='none'">
+              <img src="./ttd.png" alt="Tanda Tangan Kepala Sekolah" class="absolute left-1 top-1 w-28 h-14 object-contain pointer-events-none" onerror="this.style.display='none'">
+            </div>
+            <div id="vKepsekNama2" class="font-bold underline">-</div>
+            <div id="vKepsekPangkat2">-</div>
+            <div id="vKepsekNip2">NIP. -</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Verifikasi -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl p-4 border border-slate-200 shadow-lg">
+        <span class="text-xs text-slate-600">Pratinjau surat resmi langsung dari database sekolah.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnCloseVerifyModal" class="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors">
+            <span>Buka Beranda LaporPIP</span>
+          </button>
+          <button type="button" id="btnVerifyDownloadPdf" class="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-xs transition-colors">
+            <span class="material-symbols-outlined text-base">download</span>
+            <span>Unduh Salinan PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="hidden md:block border-t border-light-outline-variant/30 bg-light-surface-container-low/50 py-5 mt-auto">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
       <span>&copy; 2026 opit_espero. Hak cipta dilindungi Undang-undang.</span>
@@ -1790,6 +1902,7 @@
         }
         syncActiveYearUI();
         renderSuketAktivasiPanel();
+        checkVerifyUrlAndRender();
         populateKelasDropdown();
         renderReports();
         renderBelumView();
@@ -3651,7 +3764,31 @@
         dropdown.classList.remove('hidden');
       }
 
-      async function generateSuketAktivasiPdf(student) {
+      function drawQrOnPdf(doc, text, xMm, yMm, sizeMm) {
+        if (typeof window.qrcode !== 'function') return false;
+        try {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          const count = qr.getModuleCount();
+          const cell = sizeMm / count;
+          doc.setFillColor(255, 255, 255);
+          doc.rect(xMm - 0.8, yMm - 0.8, sizeMm + 1.6, sizeMm + 1.6, 'F');
+          doc.setFillColor(15, 23, 42);
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                doc.rect(xMm + c * cell, yMm + r * cell, cell + 0.05, cell + 0.05, 'F');
+              }
+            }
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function generateSuketAktivasiPdf(student, options = {}) {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           showToast('Library PDF belum termuat. Silakan muat ulang halaman.', 'error');
           return;
@@ -3659,11 +3796,12 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
         const suket = { ...DEFAULT_SUKET_SETTINGS, ...(state.suket || {}) };
+        const blankSig = Boolean(options.blankSig);
 
         const [logoData, stempelData, ttdData] = await Promise.all([
           loadImageAsset('./logo.png', 320),
-          loadImageAsset('./stempel.png', 480),
-          loadImageAsset('./ttd.png', 420)
+          blankSig ? Promise.resolve(null) : loadImageAsset('./stempel.png', 480),
+          blankSig ? Promise.resolve(null) : loadImageAsset('./ttd.png', 420)
         ]);
 
         const pageW = 210;
@@ -3745,6 +3883,7 @@
         drawKvRow('Kelas', student.kelas || '-', false);
         drawKvRow('Nomor Virtual Account', student.va || '-', false);
         drawKvRow('Nomor Rekening', student.rekening || '-', false);
+        drawKvRow('Nomor SK Nominasi', student.skPenetapan || '-', false);
 
         // 5. Paragraf Keterangan & Penutup
         y += 6;
@@ -3767,27 +3906,47 @@
         doc.text((suket.kepsekJabatan || 'Kepala Sekolah') + ',', sigX, y);
 
         const sigImgY = y + 1;
-        if (stempelData) {
-          addImageProportional(doc, stempelData, sigX - 30, sigImgY - 6, 40, 40);
+        if (!blankSig) {
+          if (stempelData) {
+            addImageProportional(doc, stempelData, sigX - 30, sigImgY - 6, 40, 40);
+          }
+          if (ttdData) {
+            addImageProportional(doc, ttdData, sigX + 2, sigImgY + 2, 42, 23);
+          }
         }
-        if (ttdData) {
-          addImageProportional(doc, ttdData, sigX + 2, sigImgY + 2, 42, 23);
+
+        // QR Code Verifikasi Keaslian Surat di pojok kiri bawah
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const verifyKey = student.nisn ? String(student.nisn).trim() : String(student.nama || '').trim();
+        const verifyUrl = baseUrl + '?verify=' + encodeURIComponent(verifyKey) + '&ta=' + encodeURIComponent(tahunPip);
+        const qrDrawn = drawQrOnPdf(doc, verifyUrl, marginL, sigImgY, 22);
+        if (qrDrawn) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.5);
+          doc.text('Verifikasi Keaslian Surat', marginL + 24, sigImgY + 4);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7);
+          doc.text('Pindai QR Code untuk melihat', marginL + 24, sigImgY + 8);
+          doc.text('pratinjau surat resmi pada sistem', marginL + 24, sigImgY + 11.5);
+          doc.text('LaporPIP SMP Negeri 2 Tumpang.', marginL + 24, sigImgY + 15);
         }
 
         y += 28;
         doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
         const kepsekNama = suket.kepsekNama || '-';
         doc.text(kepsekNama, sigX, y);
         const namaW = doc.getTextWidth(kepsekNama);
         doc.setLineWidth(0.35);
         doc.line(sigX, y + 0.8, sigX + namaW, y + 0.8);
 
-        y += 5.5;
+        y += 4.4;
         doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
         const pangkatUtama = String(suket.kepsekPangkat || '').split(',')[0].trim() || '-';
         doc.text(pangkatUtama, sigX, y);
 
-        y += 5.5;
+        y += 4.4;
         doc.text('NIP. ' + (suket.kepsekNip || '-'), sigX, y);
 
         const safeNama = String(student.nama || 'Siswa').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
@@ -3797,8 +3956,8 @@
 
         const missingAssets = [];
         if (!logoData) missingAssets.push('logo.png');
-        if (!ttdData) missingAssets.push('ttd.png');
-        if (!stempelData) missingAssets.push('stempel.png');
+        if (!blankSig && !ttdData) missingAssets.push('ttd.png');
+        if (!blankSig && !stempelData) missingAssets.push('stempel.png');
         if (missingAssets.length > 0) {
           showToast('PDF diunduh! Catatan: file ' + missingAssets.join(', ') + ' belum ditemukan di repositori.', 'warning');
         } else {
@@ -3856,7 +4015,8 @@
             btnDownload.disabled = true;
             if (labelEl) labelEl.textContent = 'Membuat PDF...';
             try {
-              await generateSuketAktivasiPdf(state.suketSelectedStudent);
+              const chkCapBasah = document.getElementById('chkSuketCapBasah');
+              await generateSuketAktivasiPdf(state.suketSelectedStudent, { blankSig: chkCapBasah ? chkCapBasah.checked : false });
             } finally {
               btnDownload.disabled = !state.suketSelectedStudent;
               if (labelEl) labelEl.textContent = 'Unduh Surat Keterangan (PDF)';
@@ -4670,9 +4830,126 @@
         panduanModal.classList.add('hidden');
       }
 
+      let verifiedStudentForModal = null;
+
+      function getVerifyParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const v = params.get('verify');
+          const ta = params.get('ta');
+          return v ? { key: v.trim(), ta: (ta || '').trim() } : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function checkVerifyUrlAndRender() {
+        const vp = getVerifyParams();
+        if (!vp) return;
+        const modal = document.getElementById('verifySuketModal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+
+        const suket = { ...DEFAULT_SUKET_SETTINGS, ...(state.suket || {}) };
+        const q = vp.key.toLowerCase();
+        const student = state.students.find(s => {
+          const matchTa = !vp.ta || String(s.tahunAnggaran || state.activeYear).trim() === vp.ta;
+          const matchKey = String(s.nisn || '').trim().toLowerCase() === q || String(s.nama || '').trim().toLowerCase() === q;
+          return matchTa && matchKey;
+        }) || state.students.find(s =>
+          String(s.nisn || '').trim().toLowerCase() === q || String(s.nama || '').trim().toLowerCase() === q
+        );
+
+        const banner = document.getElementById('verifyStatusBanner');
+        const iconEl = document.getElementById('verifyStatusIcon');
+        const titleEl = document.getElementById('verifySuketTitle');
+        const descEl = document.getElementById('verifyStatusDesc');
+        const nisnBadge = document.getElementById('verifyNisnBadge');
+        const letterCard = document.getElementById('verifyLetterCard');
+        const btnDl = document.getElementById('btnVerifyDownloadPdf');
+
+        if (!student) {
+          verifiedStudentForModal = null;
+          if (state.isSyncing) {
+            banner.className = 'rounded-2xl bg-gradient-to-r from-sky-700 to-cyan-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+            iconEl.textContent = 'sync';
+            titleEl.textContent = 'MEMERIKSA KEASLIAN DOKUMEN...';
+            descEl.textContent = 'Sedang mencocokkan data siswa dengan database Spreadsheet sekolah.';
+          } else {
+            banner.className = 'rounded-2xl bg-gradient-to-r from-red-700 to-rose-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+            iconEl.textContent = 'gpp_bad';
+            titleEl.textContent = 'DATA TIDAK DITEMUKAN';
+            descEl.textContent = 'NISN/Nama pada QR Code tidak terdaftar pada database resmi SMP Negeri 2 Tumpang.';
+            nisnBadge.textContent = 'ID: ' + vp.key;
+            letterCard.classList.add('hidden');
+            if (btnDl) btnDl.classList.add('hidden');
+          }
+          return;
+        }
+
+        verifiedStudentForModal = student;
+        banner.className = 'rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 text-white p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        iconEl.textContent = 'verified';
+        titleEl.textContent = 'DOKUMEN RESMI TERVERIFIKASI';
+        descEl.textContent = 'Data siswa tercatat aktif pada database SMP Negeri 2 Tumpang (TA ' + (student.tahunAnggaran || state.activeYear) + (student.tahap ? ' • ' + student.tahap : '') + ').';
+        nisnBadge.textContent = 'NISN: ' + (student.nisn || '-');
+        letterCard.classList.remove('hidden');
+        if (btnDl) btnDl.classList.remove('hidden');
+
+        document.getElementById('vSuketNomor').textContent = 'Nomor : ' + (suket.nomorSurat || '-');
+        document.getElementById('vKepsekNama').textContent = suket.kepsekNama || '-';
+        document.getElementById('vKepsekNip').textContent = suket.kepsekNip || '-';
+        document.getElementById('vKepsekPangkat').textContent = suket.kepsekPangkat || '-';
+        document.getElementById('vKepsekJabatan').textContent = suket.kepsekJabatan || '-';
+        document.getElementById('vKepsekSatuan').textContent = suket.kepsekSatuanPendidikan || '-';
+
+        document.getElementById('vSiswaNama').textContent = student.nama || '-';
+        document.getElementById('vSiswaJk').textContent = formatJenisKelaminLengkap(student.jk);
+        document.getElementById('vSiswaKelas').textContent = student.kelas || '-';
+        document.getElementById('vSiswaVa').textContent = student.va || '-';
+        document.getElementById('vSiswaRek').textContent = student.rekening || '-';
+        document.getElementById('vSiswaSk').textContent = student.skPenetapan || '-';
+
+        const tahunPip = student.tahunAnggaran || state.activeYear || '2026';
+        document.getElementById('vSuketParagraf1').textContent =
+          'dengan ini menerangkan bahwa siswa tersebut adalah benar Siswa SMP Negeri 2 Tumpang dan yang bersangkutan sebagai Penerima PIP Tahun ' + tahunPip + ':';
+        document.getElementById('vSuketTanggal').textContent = 'Tumpang, ' + (suket.tanggalSurat || formatTanggalIndonesia(new Date()));
+        document.getElementById('vKepsekJabatan2').textContent = (suket.kepsekJabatan || 'Kepala Sekolah') + ',';
+        document.getElementById('vKepsekNama2').textContent = suket.kepsekNama || '-';
+        document.getElementById('vKepsekPangkat2').textContent = String(suket.kepsekPangkat || '').split(',')[0].trim() || '-';
+        document.getElementById('vKepsekNip2').textContent = 'NIP. ' + (suket.kepsekNip || '-');
+      }
+
+      const btnCloseVerifyModal = document.getElementById('btnCloseVerifyModal');
+      if (btnCloseVerifyModal) {
+        btnCloseVerifyModal.addEventListener('click', () => {
+          document.getElementById('verifySuketModal').classList.add('hidden');
+          try {
+            const cleanUrl = window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+          } catch (e) {}
+        });
+      }
+      const btnVerifyDownloadPdf = document.getElementById('btnVerifyDownloadPdf');
+      if (btnVerifyDownloadPdf) {
+        btnVerifyDownloadPdf.addEventListener('click', async () => {
+          if (!verifiedStudentForModal) return;
+          btnVerifyDownloadPdf.disabled = true;
+          try {
+            await generateSuketAktivasiPdf(verifiedStudentForModal, { blankSig: false });
+          } finally {
+            btnVerifyDownloadPdf.disabled = false;
+          }
+        });
+      }
+
       function openPanduanPopupOnLoad() {
         renderGuidePage('aktivasi');
         renderGuideModal('aktivasi');
+        if (getVerifyParams()) {
+          checkVerifyUrlAndRender();
+          return;
+        }
         let hidePopup = false;
         try { hidePopup = localStorage.getItem(PANDUAN_HIDE_KEY) === '1'; } catch (e) {}
         if (!hidePopup && panduanModal) {
