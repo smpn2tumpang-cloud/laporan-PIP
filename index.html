@@ -1553,6 +1553,175 @@
     </div>
   </div>
 
+
+  <!-- Modal Edit Laporan PIP (Admin Verifikasi) -->
+  <div id="reportCrudModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reportCrudModalTitle">
+    <div class="bg-light-surface-container-lowest w-full sm:max-w-2xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-light-primary to-teal-800 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/15 shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_document</span>
+          </span>
+          <div>
+            <span class="font-label font-bold text-[10px] uppercase tracking-wider text-sky-100">Laporan_PIP • Google Spreadsheet</span>
+            <h3 id="reportCrudModalTitle" class="font-headline font-bold text-base sm:text-lg leading-tight">Edit Data Laporan PIP</h3>
+          </div>
+        </div>
+        <button type="button" id="btnCloseReportCrudModal" aria-label="Tutup modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="reportCrudForm" class="p-5 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3.5" novalidate>
+        <input type="hidden" id="repCrudId">
+
+        <div class="sm:col-span-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/30 text-xs">
+          <span class="text-light-on-surface-variant">ID Laporan: <strong id="repCrudIdLabel" class="font-mono text-light-on-surface">-</strong></span>
+          <span class="text-light-on-surface-variant">Waktu Lapor: <strong id="repCrudWaktuLabel" class="font-mono text-light-on-surface">-</strong></span>
+        </div>
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Lengkap Siswa <span class="text-light-error">*</span></span>
+          <input id="repCrudNama" type="text" required class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NISN</span>
+          <input id="repCrudNisn" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NIK</span>
+          <input id="repCrudNik" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Kelas <span class="text-light-error">*</span></span>
+          <input id="repCrudKelas" type="text" required class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin</span>
+          <select id="repCrudJk" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="L">L (Laki-laki)</option>
+            <option value="P">P (Perempuan)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tahap <span class="text-light-error">*</span></span>
+          <input id="repCrudTahap" type="text" required class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tahun Anggaran <span class="text-light-error">*</span></span>
+          <input id="repCrudTahun" type="text" inputmode="numeric" maxlength="4" required class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan <span class="text-light-error">*</span></span>
+          <select id="repCrudJenis" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="Aktivasi Rekening">Aktivasi Rekening</option>
+            <option value="Pencairan Dana">Pencairan Dana</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Status Verifikasi <span class="text-light-error">*</span></span>
+          <select id="repCrudStatus" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tanggal Transaksi</span>
+          <input id="repCrudTanggal" type="date" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nominal Pencairan</span>
+          <input id="repCrudNominal" type="text" placeholder="Contoh: 750.000 atau -" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Orang Tua / Wali</span>
+          <input id="repCrudOrtu" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">No. HP / WhatsApp</span>
+          <input id="repCrudHp" type="text" inputmode="tel" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening</span>
+          <input id="repCrudRekening" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">No. Virtual Account</span>
+          <input id="repCrudVa" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
+          <input id="repCrudSk" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
+          <input id="repCrudPengusul" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Keterangan / Catatan Verifikasi</span>
+          <input id="repCrudKeterangan" type="text" placeholder="Catatan admin atau keterangan laporan" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <p id="repCrudError" class="sm:col-span-2 hidden text-xs font-semibold text-light-error bg-light-error-container/40 px-3 py-2 rounded-lg"></p>
+
+        <div class="sm:col-span-2 flex items-center justify-end gap-2.5 pt-3 border-t border-light-outline-variant/25">
+          <button type="button" id="btnCancelReportCrud" class="min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant font-label font-bold text-xs transition-colors">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveReportCrud" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-5 py-2 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label font-bold text-xs shadow-xs transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+            <span>Simpan Perubahan Laporan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Laporan -->
+  <div id="reportDeleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reportDeleteModalTitle">
+    <div class="bg-light-surface-container-lowest w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">delete_forever</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="reportDeleteModalTitle" class="font-headline font-bold text-base sm:text-lg text-light-on-surface">Hapus Laporan PIP?</h3>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
+            Laporan berikut akan dihapus permanen dari sheet <strong>Laporan_PIP</strong> di Google Spreadsheet:
+          </p>
+        </div>
+      </div>
+      <div id="reportDeleteTargetInfo" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/40 p-3.5 text-xs flex flex-col gap-1"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" id="btnCancelDeleteReport" class="min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant font-label font-bold text-xs transition-colors">
+          Batal
+        </button>
+        <button type="button" id="btnConfirmDeleteReport" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-5 py-2 rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label font-bold text-xs transition-opacity">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">delete</span>
+          <span>Ya, Hapus Laporan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Export Resmi Modal (PDF / Word dengan Kop Surat) -->
   <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
     <div class="bg-light-surface-container-lowest w-full sm:max-w-md rounded-t-xl sm:rounded-lg p-5 sm:p-6 shadow-xl flex flex-col gap-4">
@@ -2470,7 +2639,17 @@
                 '</div>' +
                 '<span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span>' +
               '</div>' +
-              statusBadgeHtml(r.status) +
+              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                statusBadgeHtml(r.status) +
+                '<button type="button" data-admin-edit-report="' + escapeHtml(r.id) + '" class="admin-edit-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs transition-colors" title="Edit Data Laporan">' +
+                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>' +
+                  '<span>Edit</span>' +
+                '</button>' +
+                '<button type="button" data-admin-del-report="' + escapeHtml(r.id) + '" class="admin-del-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs transition-opacity" title="Hapus Laporan">' +
+                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>' +
+                  '<span>Hapus</span>' +
+                '</button>' +
+              '</div>' +
             '</div>' +
             '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/30 text-xs gap-2">' +
               '<div class="flex flex-wrap items-center gap-1.5">' + jenisBadgeHtml(r.jenis) + '<span class="text-light-on-surface-variant">' + escapeHtml(r.tanggal || '—') + '</span></div>' +
@@ -4085,6 +4264,190 @@
         }
       });
 
+
+      // =====================================================
+      // ADMIN EDIT & HAPUS LAPORAN PIP (CRUD LAPORAN_PIP)
+      // =====================================================
+      const reportCrudModal = document.getElementById('reportCrudModal');
+      const reportCrudForm = document.getElementById('reportCrudForm');
+      const repCrudError = document.getElementById('repCrudError');
+
+      function openReportCrudModal(r) {
+        repCrudError.classList.add('hidden');
+        document.getElementById('repCrudId').value = r.id || '';
+        document.getElementById('repCrudIdLabel').textContent = r.id || '-';
+        document.getElementById('repCrudWaktuLabel').textContent = r.waktuLapor || '-';
+
+        document.getElementById('repCrudNama').value = r.nama || '';
+        document.getElementById('repCrudNisn').value = r.nisn || '';
+        document.getElementById('repCrudNik').value = r.nik || '';
+        document.getElementById('repCrudKelas').value = r.kelas || '';
+        document.getElementById('repCrudJk').value = (r.jk || 'L').toUpperCase() === 'P' ? 'P' : 'L';
+        document.getElementById('repCrudTahap').value = r.tahap || '';
+        document.getElementById('repCrudTahun').value = r.tahunAnggaran || state.activeYear;
+        document.getElementById('repCrudJenis').value = String(r.jenis || '').toLowerCase().includes('aktivasi') ? 'Aktivasi Rekening' : 'Pencairan Dana';
+        document.getElementById('repCrudStatus').value = r.status || 'Menunggu Verifikasi';
+        document.getElementById('repCrudTanggal').value = r.tanggal || '';
+        document.getElementById('repCrudNominal').value = r.nominal || '';
+        document.getElementById('repCrudOrtu').value = r.ortu || '';
+        document.getElementById('repCrudHp').value = r.hp || '';
+        document.getElementById('repCrudRekening').value = r.rekening || '';
+        document.getElementById('repCrudVa').value = r.va || '';
+        document.getElementById('repCrudSk').value = r.skPenetapan || '';
+        document.getElementById('repCrudPengusul').value = r.pengusul || '';
+        document.getElementById('repCrudKeterangan').value = r.keterangan || '';
+
+        reportCrudModal.classList.remove('hidden');
+      }
+
+      function closeReportCrudModal() {
+        reportCrudModal.classList.add('hidden');
+      }
+
+      document.getElementById('btnCloseReportCrudModal')?.addEventListener('click', closeReportCrudModal);
+      document.getElementById('btnCancelReportCrud')?.addEventListener('click', closeReportCrudModal);
+      reportCrudModal?.addEventListener('click', (e) => {
+        if (e.target === reportCrudModal) closeReportCrudModal();
+      });
+
+      function refreshAllAfterReportMutation() {
+        populateKelasDropdown();
+        renderReports();
+        renderBelumView();
+        renderAdminList();
+        updateAdminTabCounts();
+      }
+
+      reportCrudForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        repCrudError.classList.add('hidden');
+        const payload = {
+          action: 'adminUpdateReport',
+          pin: state.adminPin,
+          id: document.getElementById('repCrudId').value.trim(),
+          nama: document.getElementById('repCrudNama').value.trim(),
+          nisn: document.getElementById('repCrudNisn').value.trim(),
+          nik: document.getElementById('repCrudNik').value.trim(),
+          kelas: document.getElementById('repCrudKelas').value.trim(),
+          jk: document.getElementById('repCrudJk').value,
+          tahap: document.getElementById('repCrudTahap').value.trim(),
+          tahunAnggaran: document.getElementById('repCrudTahun').value.trim() || state.activeYear,
+          jenis: document.getElementById('repCrudJenis').value,
+          status: document.getElementById('repCrudStatus').value,
+          tanggal: document.getElementById('repCrudTanggal').value.trim(),
+          nominal: document.getElementById('repCrudNominal').value.trim() || '-',
+          ortu: document.getElementById('repCrudOrtu').value.trim(),
+          hp: document.getElementById('repCrudHp').value.trim(),
+          rekening: document.getElementById('repCrudRekening').value.trim(),
+          va: document.getElementById('repCrudVa').value.trim(),
+          skPenetapan: document.getElementById('repCrudSk').value.trim(),
+          pengusul: document.getElementById('repCrudPengusul').value.trim(),
+          keterangan: document.getElementById('repCrudKeterangan').value.trim()
+        };
+
+        if (!payload.nama || !payload.kelas || !payload.tahap) {
+          repCrudError.textContent = 'Nama Siswa, Kelas, dan Tahap wajib diisi.';
+          repCrudError.classList.remove('hidden');
+          return;
+        }
+
+        const btnSave = document.getElementById('btnSaveReportCrud');
+        btnSave.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal memperbarui laporan.');
+            if (Array.isArray(json.reports)) {
+              state.reports = json.reports;
+            } else if (json.report) {
+              const idx = state.reports.findIndex(x => x.id === payload.id);
+              if (idx !== -1) state.reports[idx] = json.report;
+            }
+            showToast(json.message || 'Laporan berhasil diperbarui di Spreadsheet.', 'success');
+          } else {
+            const idx = state.reports.findIndex(x => x.id === payload.id);
+            if (idx !== -1) {
+              state.reports[idx] = { ...state.reports[idx], ...payload };
+            }
+            showToast('Laporan diperbarui (Mode Pratinjau).', 'success');
+          }
+          closeReportCrudModal();
+          refreshAllAfterReportMutation();
+        } catch (err) {
+          repCrudError.textContent = err.message || 'Terjadi kesalahan saat memperbarui laporan.';
+          repCrudError.classList.remove('hidden');
+        } finally {
+          btnSave.disabled = false;
+        }
+      });
+
+      let pendingDeleteReport = null;
+      const reportDeleteModal = document.getElementById('reportDeleteModal');
+
+      function openReportDeleteModal(r) {
+        pendingDeleteReport = r;
+        const info = document.getElementById('reportDeleteTargetInfo');
+        info.innerHTML =
+          '<div class="font-bold text-sm text-light-on-surface">' + escapeHtml(r.nama) + '</div>' +
+          '<div class="font-mono text-light-on-surface-variant">ID: ' + escapeHtml(r.id) + ' • NISN: ' + escapeHtml(r.nisn || '-') + '</div>' +
+          '<div class="text-light-on-surface-variant">Kelas ' + escapeHtml(r.kelas || '-') + ' • ' + escapeHtml(r.tahap || '-') + ' • ' + escapeHtml(r.jenis || '-') + '</div>' +
+          '<div class="text-light-on-surface-variant">Status: <strong>' + escapeHtml(r.status || 'Menunggu Verifikasi') + '</strong></div>';
+        reportDeleteModal.classList.remove('hidden');
+      }
+
+      function closeReportDeleteModal() {
+        pendingDeleteReport = null;
+        reportDeleteModal.classList.add('hidden');
+      }
+
+      document.getElementById('btnCancelDeleteReport')?.addEventListener('click', closeReportDeleteModal);
+      reportDeleteModal?.addEventListener('click', (e) => {
+        if (e.target === reportDeleteModal) closeReportDeleteModal();
+      });
+
+      document.getElementById('btnConfirmDeleteReport')?.addEventListener('click', async () => {
+        if (!pendingDeleteReport) return;
+        const target = pendingDeleteReport;
+        const btn = document.getElementById('btnConfirmDeleteReport');
+        btn.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'deleteReport',
+                pin: state.adminPin,
+                id: target.id
+              })
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal menghapus laporan.');
+            if (Array.isArray(json.reports)) {
+              state.reports = json.reports;
+            } else {
+              state.reports = state.reports.filter(x => x.id !== target.id);
+            }
+            showToast(json.message || 'Laporan berhasil dihapus.', 'success');
+          } else {
+            state.reports = state.reports.filter(x => x.id !== target.id);
+            showToast('Laporan dihapus (Mode Pratinjau).', 'success');
+          }
+          state.adminSelectedIds.delete(target.id);
+          closeReportDeleteModal();
+          refreshAllAfterReportMutation();
+        } catch (err) {
+          showToast(err.message || 'Gagal menghapus laporan.', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
       function renderAdminList() {
         const allItems = getAdminFilteredItems();
         const totalItems = allItems.length;
@@ -4172,6 +4535,22 @@
             const noteInput = adminReportList.querySelector('.admin-note-input[data-note-id="' + CSS.escape(id) + '"]');
             const catatan = noteInput ? noteInput.value.trim() : '';
             handleAdminUpdateStatus(id, newStatus, catatan, btn);
+          });
+        });
+
+        adminReportList.querySelectorAll('.admin-edit-report-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-admin-edit-report');
+            const rep = state.reports.find(x => x.id === id);
+            if (rep) openReportCrudModal(rep);
+          });
+        });
+
+        adminReportList.querySelectorAll('.admin-del-report-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-admin-del-report');
+            const rep = state.reports.find(x => x.id === id);
+            if (rep) openReportDeleteModal(rep);
           });
         });
 
