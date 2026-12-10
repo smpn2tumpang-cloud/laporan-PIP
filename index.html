@@ -178,7 +178,7 @@
   </div>
 
   <!-- VIEW 1: PORTAL & REKAP DASHBOARD -->
-  <main id="viewRekap" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6 sm:gap-8">
+  <main id="viewRekap" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Print Header -->
     <div class="print-only mb-4 border-b pb-3">
       <h1 class="text-xl font-bold">Rekapitulasi Pelaporan Aktivasi &amp; Pencairan Dana PIP</h1>
@@ -361,8 +361,8 @@
         </div>
       </div>
 
-      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
-        <div class="relative flex-1">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-stretch md:items-center gap-3">
+        <div class="relative md:col-span-8">
           <span class="material-symbols-outlined text-lg text-cyan-700 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person_search</span>
           <input id="suketSearchInput" type="text" autocomplete="off" placeholder="Ketik nama atau NISN siswa berstatus Aktivasi..." class="w-full min-h-11 pl-10 pr-10 py-2.5 rounded-lg bg-white border border-cyan-200 text-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-cyan-600">
           <button type="button" id="btnClearSuketStudent" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full items-center justify-center text-light-on-surface-variant hover:bg-cyan-100" title="Hapus pilihan">
@@ -371,7 +371,7 @@
           <div id="suketStudentDropdown" class="hidden absolute z-50 left-0 right-0 mt-1.5 max-h-64 overflow-y-auto rounded-xl bg-white border border-cyan-200 shadow-xl divide-y divide-light-surface-container"></div>
         </div>
 
-        <button type="button" id="btnDownloadSuketPdf" disabled class="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 disabled:bg-cyan-700/40 disabled:cursor-not-allowed text-white font-label font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs transition-colors">
+        <button type="button" id="btnDownloadSuketPdf" disabled class="md:col-span-4 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 disabled:bg-cyan-700/40 disabled:cursor-not-allowed text-white font-label font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs transition-colors">
           <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
           <span id="btnDownloadSuketPdfText">Unduh Surat Keterangan (PDF)</span>
         </button>
@@ -503,7 +503,7 @@
   </main>
 
   <!-- VIEW 2: FORMULIR PELAPORAN PIP -->
-  <main id="viewLapor" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+  <main id="viewLapor" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <div class="flex items-center gap-3">
       <button type="button" data-nav="rekap" aria-label="Kembali ke beranda" class="nav-trigger inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors">
         <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
@@ -808,7 +808,7 @@
   </main>
 
   <!-- VIEW 2B: STATISTIK & SISWA BELUM AKTIVASI / BELUM PENCAIRAN -->
-  <main id="viewBelum" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+  <main id="viewBelum" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Header Banner -->
     <section class="bg-light-surface-container-lowest rounded-xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex flex-col gap-1.5">
@@ -926,28 +926,34 @@
       </article>
     </section>
 
-    <!-- Statistik Per Tahap & Per Kelas -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-      <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border border-light-outline-variant/25 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-2.5">
+    <!-- Statistik Per Tahap & Diagram Batang Per Kelas -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+      <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-2xl p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-3">
           <h2 class="font-headline font-semibold text-base text-light-on-surface flex items-center gap-2">
             <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">layers</span>
             <span>Progres Per Tahap Aktif</span>
           </h2>
-          <span class="text-xs text-light-on-surface-variant">Berdasarkan pengaturan</span>
+          <span class="text-[11px] font-medium text-light-on-surface-variant">Sesuai pengaturan</span>
         </div>
-        <div id="belumTahapBreakdown" class="flex flex-col gap-2.5 text-xs"></div>
+        <div id="belumTahapBreakdown" class="flex flex-col gap-2.5 text-xs flex-1"></div>
       </div>
 
-      <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm border border-light-outline-variant/25 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-2.5">
-          <h2 class="font-headline font-semibold text-base text-light-on-surface flex items-center gap-2">
-            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">groups</span>
-            <span>Siswa Belum Lapor Per Kelas</span>
-          </h2>
-          <span class="text-xs text-light-on-surface-variant">Klik kelas untuk filter</span>
+      <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-2xl p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/25 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">bar_chart</span>
+            <h2 class="font-headline font-semibold text-base text-light-on-surface">Diagram Batang Belum Lapor Per Kelas</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnResetBelumKelas" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary/10 text-light-primary hover:bg-light-primary/20 font-label font-bold text-[11px] transition-colors">
+              <span class="material-symbols-outlined text-xs" aria-hidden="true">filter_alt_off</span>
+              <span>Reset Filter</span>
+            </button>
+            <span class="text-[11px] font-medium text-light-on-surface-variant">Klik batang untuk filter</span>
+          </div>
         </div>
-        <div id="belumKelasBreakdown" class="flex flex-wrap gap-2"></div>
+        <div id="belumKelasBreakdown" class="flex-1 flex flex-col justify-between gap-3"></div>
       </div>
     </section>
 
@@ -1016,7 +1022,7 @@
   </main>
 
   <!-- VIEW 2C: PANDUAN PENGISIAN PELAPORAN PIP -->
-  <main id="viewPanduan" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+  <main id="viewPanduan" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Keterangan Pembuatan Surat Keterangan Aktivasi PIP (Paling Atas Panduan) -->
     <section aria-label="Panduan Pembuatan Surat Keterangan Aktivasi PIP" class="card-depth bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-50 rounded-xl p-5 sm:p-6 shadow-sm border border-cyan-200/80 flex flex-col gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1102,7 +1108,7 @@
   </main>
 
   <!-- VIEW 3: MENU ADMIN VERIFIKASI -->
-  <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-6 md:pb-8 flex flex-col gap-6">
+  <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-6 md:pb-8 flex flex-col gap-5 sm:gap-6">
     <!-- Login Card -->
     <section id="adminLoginCard" class="max-w-md w-full mx-auto bg-light-surface-container-lowest rounded-lg p-6 sm:p-8 shadow-sm border border-light-outline-variant/30 flex flex-col gap-5 my-4">
       <div class="flex flex-col items-center text-center gap-2">
@@ -1126,117 +1132,227 @@
     </section>
 
     <!-- Admin Panel (Unlocked) -->
-    <section id="adminPanel" class="hidden flex flex-col gap-6">
-      <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-light-primary">
-        <div class="flex flex-col gap-1">
-          <div class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-xs font-bold">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">verified_user</span>
-            <span>Mode Admin Aktif</span>
-          </div>
-          <h1 class="font-display font-bold text-2xl text-light-on-surface">Verifikasi Laporan PIP</h1>
-          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Periksa berkas foto dari Google Drive, tulis catatan bila perlu, lalu klik status verifikasi.</p>
-        </div>
-        <button type="button" id="btnAdminLogout" class="self-start sm:self-center inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs whitespace-nowrap transition-opacity">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
-          <span>Keluar Admin</span>
-        </button>
-      </div>
-
-      <!-- Pengaturan Tahun Anggaran & Tahap Aktif -->
-      <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <section id="adminPanel" class="hidden flex flex-col gap-5">
+      <!-- Admin Header & Quick Metrics -->
+      <div class="bg-light-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 border-l-4 border-l-light-primary flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-col gap-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">calendar_month</span>
-              <h2 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahun Anggaran</h2>
-              <span id="adminActiveYearBadge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-mono font-bold text-xs">TA 2026</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-xs font-bold">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">verified_user</span>
+                <span>Mode Admin Aktif</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-mono font-bold text-xs">
+                TA <span class="active-year-label">2026</span><span class="active-tahap-badge"></span>
+              </span>
             </div>
-            <p class="font-body text-xs text-light-on-surface-variant">
-              Hanya data siswa dan laporan pada Tahun Anggaran &amp; Tahap yang diaktifkan yang akan ditampilkan di Beranda &amp; Rekap, Formulir Pelaporan, dan Verifikasi Admin.
-            </p>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-light-on-surface">Panel Pengelola &amp; Verifikasi PIP</h1>
+            <p class="font-body text-xs sm:text-sm text-light-on-surface-variant">Verifikasi laporan masuk, kelola data siswa (CRUD) di Spreadsheet, dan atur Tahun Anggaran &amp; Tahap aktif.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="adminYearSelect" aria-label="Pilih Tahun Anggaran" class="min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm font-mono font-bold text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
-            <input id="adminCustomYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun lain (mis. 2029)" class="w-40 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-            <button type="button" id="btnSaveActiveYear" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
-              <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
-              <span>Aktifkan Tahun</span>
+          <button type="button" id="btnAdminLogout" class="self-start sm:self-center inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs whitespace-nowrap transition-opacity">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span>Keluar Admin</span>
+          </button>
+        </div>
+
+        <!-- Admin Sub-Navigation Tabs -->
+        <div id="adminTabNav" class="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant/25" role="tablist" aria-label="Menu Panel Admin">
+          <button type="button" data-admin-tab="verifikasi" class="admin-subtab-btn inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm shadow-xs transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">fact_check</span>
+            <span>Verifikasi Laporan</span>
+            <span id="adminTabVerifBadge" class="px-2 py-0.5 rounded-full bg-white/20 text-white font-mono text-[11px]">0</span>
+          </button>
+          <button type="button" data-admin-tab="siswa" class="admin-subtab-btn inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-bold text-xs sm:text-sm transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">manage_accounts</span>
+            <span>Edit Data Siswa (CRUD)</span>
+            <span id="adminTabSiswaBadge" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-[11px]">0</span>
+          </button>
+          <button type="button" data-admin-tab="pengaturan" class="admin-subtab-btn inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-bold text-xs sm:text-sm transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">tune</span>
+            <span>Pengaturan TA &amp; Tahap</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: VERIFIKASI LAPORAN -->
+      <div id="adminTabVerifikasi" class="flex flex-col gap-4">
+        <!-- Admin Filter & Search -->
+        <div class="bg-light-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-light-outline-variant/30 flex flex-col gap-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <label class="relative flex items-center flex-1">
+              <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="adminSearchInput" type="search" placeholder="Cari siswa, NISN, atau kelas untuk diverifikasi..." class="w-full min-h-11 pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
+            </label>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status admin">
+              <button type="button" data-admin-filter="Semua" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-xs">Semua</button>
+              <button type="button" data-admin-filter="Menunggu Verifikasi" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Menunggu</button>
+              <button type="button" data-admin-filter="Terverifikasi" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Terverifikasi</button>
+              <button type="button" data-admin-filter="Perlu Perbaikan" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Perbaikan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Bulk Action Bar -->
+        <div id="adminBulkBar" class="bg-light-surface-container-lowest rounded-2xl px-4 py-3 shadow-sm border border-light-outline-variant/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="adminSelectAll" type="checkbox" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Pilih Semua</span>
+            </label>
+            <span id="adminSelectedCount" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">0 dipilih</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="adminBulkNote" type="text" placeholder="Catatan massal (opsional)..." class="min-h-9 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none w-full sm:w-52">
+            <button type="button" data-bulk-status="Terverifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-success text-on-success font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+              <span class="material-symbols-outlined text-sm">done_all</span>
+              <span>Verifikasi Terpilih</span>
+            </button>
+            <button type="button" data-bulk-status="Perlu Perbaikan" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+              <span class="material-symbols-outlined text-sm">edit_note</span>
+              <span>Perlu Perbaikan</span>
+            </button>
+            <button type="button" data-bulk-status="Menunggu Verifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none transition-opacity">
+              <span>Reset</span>
             </button>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-light-outline-variant/25 flex flex-col gap-3">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Admin Report Cards -->
+        <div id="adminReportList" class="flex flex-col gap-4"></div>
+
+        <!-- Admin Pagination Controls -->
+        <div id="adminPagination" class="hidden bg-light-surface-container-lowest rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 border border-light-outline-variant/30">
+          <span id="adminPaginationInfo" class="text-xs text-light-on-surface-variant font-medium text-center sm:text-left"></span>
+          <div class="flex flex-wrap items-center justify-center gap-1.5" id="adminPaginationButtons"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: KELOLA DATA SISWA (CRUD DATABASE SPREADSHEET) -->
+      <div id="adminTabSiswa" class="hidden flex flex-col gap-4">
+        <div class="bg-light-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant/25 pb-4">
             <div class="flex flex-col gap-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="material-symbols-outlined text-lg text-teal-700" aria-hidden="true">layers</span>
-                <h3 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahap Aktif</h3>
-                <span id="adminActiveTahapBadge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 font-mono font-bold text-xs">Semua Tahap</span>
+                <h2 class="font-headline font-bold text-lg text-light-on-surface">Database Siswa Penerima PIP</h2>
+                <span id="adminSiswaCountBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-mono font-bold text-xs">0 siswa</span>
               </div>
               <p class="font-body text-xs text-light-on-surface-variant">
-                Pilihan Tahap diambil otomatis dari sheet <strong>Database_Siswa</strong>. Centang satu atau beberapa Tahap untuk ditampilkan, atau pilih <strong>Semua Tahap</strong>.
+                Tambah, edit, atau hapus data siswa langsung pada sheet <strong>Database_Siswa</strong> di Google Spreadsheet.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <input id="adminCustomTahapInput" type="text" maxlength="30" placeholder="Tambah tahap (mis. Tahap 5)" class="w-48 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-body text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-              <button type="button" id="btnSaveActiveTahap" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 font-label font-bold text-xs whitespace-nowrap transition-colors">
-                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
-                <span>Aktifkan Tahap</span>
+              <button type="button" id="btnAdminRefreshSiswa" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label font-semibold text-xs transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
+                <span>Sinkron</span>
+              </button>
+              <button type="button" id="btnAdminAddStudent" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label font-bold text-xs shadow-xs transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">person_add</span>
+                <span>Tambah Siswa</span>
               </button>
             </div>
           </div>
-          <div id="adminTahapCheckboxes" role="group" aria-label="Pilihan Tahap Aktif" class="flex flex-wrap items-center gap-2"></div>
-        </div>
-      </div>
 
-      <!-- Admin Filter & Search -->
-      <div class="bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-sm flex flex-col gap-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <label class="relative flex items-center flex-1">
-            <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
-            <input id="adminSearchInput" type="search" placeholder="Cari siswa, NISN, atau kelas untuk diverifikasi..." class="w-full min-h-11 pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-white focus:outline-none">
-          </label>
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status admin">
-            <button type="button" data-admin-filter="Semua" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-xs">Semua</button>
-            <button type="button" data-admin-filter="Menunggu Verifikasi" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Menunggu</button>
-            <button type="button" data-admin-filter="Terverifikasi" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Terverifikasi</button>
-            <button type="button" data-admin-filter="Perlu Perbaikan" class="admin-filter-btn min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs">Perbaikan</button>
+          <!-- Filter Bar Data Siswa -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <label class="relative flex items-center sm:col-span-5">
+              <span class="material-symbols-outlined text-lg text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="adminSiswaSearch" type="search" placeholder="Cari nama, NISN, NIK, atau No. Rekening..." class="w-full min-h-10 pl-10 pr-4 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            </label>
+            <select id="adminSiswaKelasFilter" aria-label="Filter Kelas Siswa" class="sm:col-span-2 min-h-10 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs sm:text-sm font-semibold text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option value="Semua">Semua Kelas</option>
+            </select>
+            <select id="adminSiswaTahapFilter" aria-label="Filter Tahap Siswa" class="sm:col-span-2 min-h-10 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs sm:text-sm font-semibold text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option value="Semua">Semua Tahap</option>
+            </select>
+            <select id="adminSiswaJenisFilter" aria-label="Filter Jenis Pelaporan Siswa" class="sm:col-span-3 min-h-10 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs sm:text-sm font-semibold text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Aktivasi Rekening">Aktivasi Rekening</option>
+              <option value="Pencairan Dana">Pencairan Dana</option>
+            </select>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/40 bg-light-surface-container-low text-xs font-label font-semibold text-light-on-surface-variant">
+                  <th class="py-3 px-3 rounded-l-md">Siswa &amp; NISN</th>
+                  <th class="py-3 px-3">Kelas &amp; JK</th>
+                  <th class="py-3 px-3">Tahap</th>
+                  <th class="py-3 px-3">Rekening &amp; VA</th>
+                  <th class="py-3 px-3">SK &amp; Pengusul</th>
+                  <th class="py-3 px-3">Kategori</th>
+                  <th class="py-3 px-3 rounded-r-md text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminSiswaTableBody" class="divide-y divide-light-outline-variant/25 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile List -->
+          <div id="adminSiswaMobileList" class="md:hidden flex flex-col gap-3"></div>
+
+          <!-- Empty State -->
+          <div id="adminSiswaEmpty" class="hidden py-10 text-center flex flex-col items-center gap-2 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-4xl text-light-outline">person_off</span>
+            <p class="text-sm font-semibold">Tidak ada data siswa yang sesuai filter.</p>
+          </div>
+
+          <!-- Pagination -->
+          <div id="adminSiswaPagination" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/30">
+            <span id="adminSiswaPaginationInfo" class="text-xs text-light-on-surface-variant font-medium"></span>
+            <div id="adminSiswaPaginationButtons" class="flex flex-wrap items-center justify-center gap-1.5"></div>
           </div>
         </div>
       </div>
 
-      <!-- Admin Bulk Action Bar -->
-      <div id="adminBulkBar" class="bg-light-surface-container-lowest rounded-lg px-4 py-3 shadow-sm border border-light-outline-variant/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="adminSelectAll" type="checkbox" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
-            <span class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Pilih Semua</span>
-          </label>
-          <span id="adminSelectedCount" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">0 dipilih</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="adminBulkNote" type="text" placeholder="Catatan massal (opsional)..." class="min-h-9 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none w-full sm:w-52">
-          <button type="button" data-bulk-status="Terverifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-success text-on-success font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
-            <span class="material-symbols-outlined text-sm">done_all</span>
-            <span>Verifikasi Terpilih</span>
-          </button>
-          <button type="button" data-bulk-status="Perlu Perbaikan" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-opacity">
-            <span class="material-symbols-outlined text-sm">edit_note</span>
-            <span>Perlu Perbaikan</span>
-          </button>
-          <button type="button" data-bulk-status="Menunggu Verifikasi" disabled class="admin-bulk-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none transition-opacity">
-            <span>Reset</span>
-          </button>
-        </div>
-      </div>
+      <!-- TAB 3: PENGATURAN TAHUN ANGGARAN & TAHAP AKTIF -->
+      <div id="adminTabPengaturan" class="hidden flex flex-col gap-4">
+        <div class="bg-light-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-light-outline-variant/30 flex flex-col gap-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">calendar_month</span>
+                <h2 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahun Anggaran</h2>
+                <span id="adminActiveYearBadge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-mono font-bold text-xs">TA 2026</span>
+              </div>
+              <p class="font-body text-xs text-light-on-surface-variant">
+                Hanya data siswa dan laporan pada Tahun Anggaran &amp; Tahap yang diaktifkan yang akan ditampilkan di Beranda &amp; Rekap, Formulir Pelaporan, dan Verifikasi Admin.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select id="adminYearSelect" aria-label="Pilih Tahun Anggaran" class="min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-sm font-mono font-bold text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
+              <input id="adminCustomYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun lain (mis. 2029)" class="w-40 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+              <button type="button" id="btnSaveActiveYear" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label font-bold text-xs whitespace-nowrap transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+                <span>Aktifkan Tahun</span>
+              </button>
+            </div>
+          </div>
 
-      <!-- Admin Report Cards -->
-      <div id="adminReportList" class="flex flex-col gap-4"></div>
-
-      <!-- Admin Pagination Controls -->
-      <div id="adminPagination" class="hidden bg-light-surface-container-lowest rounded-lg p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 border border-light-outline-variant/30">
-        <span id="adminPaginationInfo" class="text-xs text-light-on-surface-variant font-medium text-center sm:text-left"></span>
-        <div class="flex flex-wrap items-center justify-center gap-1.5" id="adminPaginationButtons"></div>
+          <div class="pt-5 border-t border-light-outline-variant/25 flex flex-col gap-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="material-symbols-outlined text-lg text-teal-700" aria-hidden="true">layers</span>
+                  <h3 class="font-headline font-semibold text-base text-light-on-surface">Pengaturan Tahap Aktif</h3>
+                  <span id="adminActiveTahapBadge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 font-mono font-bold text-xs">Semua Tahap</span>
+                </div>
+                <p class="font-body text-xs text-light-on-surface-variant">
+                  Pilihan Tahap diambil otomatis dari sheet <strong>Database_Siswa</strong>. Centang satu atau beberapa Tahap untuk ditampilkan, atau pilih <strong>Semua Tahap</strong>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <input id="adminCustomTahapInput" type="text" maxlength="30" placeholder="Tambah tahap (mis. Tahap 5)" class="w-48 min-h-10 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs font-body text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+                <button type="button" id="btnSaveActiveTahap" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 font-label font-bold text-xs whitespace-nowrap transition-colors">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                  <span>Aktifkan Tahap</span>
+                </button>
+              </div>
+            </div>
+            <div id="adminTahapCheckboxes" role="group" aria-label="Pilihan Tahap Aktif" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1290,6 +1406,152 @@
       <span class="font-label font-semibold text-[10px]">Admin</span>
     </button>
   </nav>
+
+
+  <!-- Modal Tambah / Edit Data Siswa (Admin CRUD) -->
+  <div id="studentCrudModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="studentCrudModalTitle">
+    <div class="bg-light-surface-container-lowest w-full sm:max-w-2xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-light-primary to-cyan-800 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/15 shrink-0">
+            <span id="studentCrudModalIcon" class="material-symbols-outlined text-xl" aria-hidden="true">person_add</span>
+          </span>
+          <div>
+            <span class="font-label font-bold text-[10px] uppercase tracking-wider text-sky-100">Database_Siswa • Google Spreadsheet</span>
+            <h3 id="studentCrudModalTitle" class="font-headline font-bold text-base sm:text-lg leading-tight">Tambah Data Siswa</h3>
+          </div>
+        </div>
+        <button type="button" id="btnCloseStudentCrudModal" aria-label="Tutup modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="studentCrudForm" class="p-5 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3.5" novalidate>
+        <input type="hidden" id="crudRowIndex">
+        <input type="hidden" id="crudOrigNisn">
+        <input type="hidden" id="crudOrigNama">
+        <input type="hidden" id="crudOrigKelas">
+        <input type="hidden" id="crudOrigTahap">
+        <input type="hidden" id="crudOrigTahun">
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Lengkap Siswa <span class="text-light-error">*</span></span>
+          <input id="crudNama" type="text" required placeholder="Nama lengkap sesuai SK" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NISN</span>
+          <input id="crudNisn" type="text" inputmode="numeric" placeholder="Contoh: 0094821934" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NIK</span>
+          <input id="crudNik" type="text" inputmode="numeric" placeholder="16 digit NIK siswa" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Kelas <span class="text-light-error">*</span></span>
+          <input id="crudKelas" type="text" required placeholder="Contoh: 8A" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin</span>
+          <select id="crudJk" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="L">L (Laki-laki)</option>
+            <option value="P">P (Perempuan)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tahap <span class="text-light-error">*</span></span>
+          <input id="crudTahap" type="text" required list="crudTahapDatalist" placeholder="Contoh: Tahap 1" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <datalist id="crudTahapDatalist"></datalist>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tahun Anggaran <span class="text-light-error">*</span></span>
+          <input id="crudTahun" type="text" inputmode="numeric" maxlength="4" required placeholder="2026" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan (Kategori) <span class="text-light-error">*</span></span>
+          <select id="crudJenis" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="Aktivasi Rekening">Aktivasi Rekening (SK Nominasi)</option>
+            <option value="Pencairan Dana">Pencairan Dana (SK Pemberian)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Orang Tua / Wali</span>
+          <input id="crudOrtu" type="text" placeholder="Nama orang tua / wali" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">No. HP / WhatsApp</span>
+          <input id="crudHp" type="text" inputmode="tel" placeholder="08xxxxxxxxxx" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening SimPel</span>
+          <input id="crudRekening" type="text" inputmode="numeric" placeholder="Nomor rekening BRI SimPel" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">No. Virtual Account (VA)</span>
+          <input id="crudVa" type="text" inputmode="numeric" placeholder="Nomor Virtual Account" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan / Nominasi</span>
+          <input id="crudSk" type="text" placeholder="Contoh: 1582/J5/LP.01.00/2026" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
+          <input id="crudPengusul" type="text" placeholder="Contoh: Dinas Pendidikan Kab. Malang" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <p id="crudFormError" class="sm:col-span-2 hidden text-xs font-semibold text-light-error bg-light-error-container/40 px-3 py-2 rounded-lg"></p>
+
+        <div class="sm:col-span-2 flex items-center justify-end gap-2.5 pt-3 border-t border-light-outline-variant/25">
+          <button type="button" id="btnCancelStudentCrud" class="min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant font-label font-bold text-xs transition-colors">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveStudentCrud" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-5 py-2 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label font-bold text-xs shadow-xs transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+            <span id="btnSaveStudentCrudText">Simpan Data Siswa</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Siswa -->
+  <div id="studentDeleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="studentDeleteModalTitle">
+    <div class="bg-light-surface-container-lowest w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">delete_forever</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="studentDeleteModalTitle" class="font-headline font-bold text-base sm:text-lg text-light-on-surface">Hapus Data Siswa?</h3>
+          <p class="font-body text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
+            Data berikut akan dihapus permanen dari sheet <strong>Database_Siswa</strong> di Google Spreadsheet:
+          </p>
+        </div>
+      </div>
+      <div id="studentDeleteTargetInfo" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/40 p-3.5 text-xs flex flex-col gap-1"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" id="btnCancelDeleteStudent" class="min-h-10 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant font-label font-bold text-xs transition-colors">
+          Batal
+        </button>
+        <button type="button" id="btnConfirmDeleteStudent" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-5 py-2 rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label font-bold text-xs transition-opacity">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">delete</span>
+          <span>Ya, Hapus Siswa</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Export Resmi Modal (PDF / Word dengan Kop Surat) -->
   <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
@@ -1611,7 +1873,14 @@
         suket: { ...DEFAULT_SUKET_SETTINGS },
         suketSelectedStudent: null,
         belumPage: 1,
-        belumPageSize: 15
+        belumPageSize: 15,
+        adminActiveTab: 'verifikasi',
+        adminSiswaSearch: '',
+        adminSiswaKelas: 'Semua',
+        adminSiswaTahap: 'Semua',
+        adminSiswaJenis: 'Semua',
+        adminSiswaPage: 1,
+        adminSiswaPageSize: 12
       };
 
       // DOM Elements
@@ -1698,6 +1967,8 @@
         }
         if (target === 'admin' && state.adminUnlocked) {
           renderAdminList();
+          renderAdminSiswaList();
+          updateAdminTabCounts();
         }
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1920,6 +2191,8 @@
         renderBelumView();
         if (state.adminUnlocked) {
           renderAdminList();
+          renderAdminSiswaList();
+          updateAdminTabCounts();
         }
       }
 
@@ -3149,7 +3422,10 @@
           adminPinInput.value = '';
           adminLoginCard.classList.add('hidden');
           adminPanel.classList.remove('hidden');
+          switchAdminTab(state.adminActiveTab || 'verifikasi');
           renderAdminList();
+          renderAdminSiswaList();
+          updateAdminTabCounts();
           showToast('Berhasil masuk ke Panel Admin.', 'success');
         }
       });
@@ -3331,6 +3607,482 @@
           const newStatus = btn.getAttribute('data-bulk-status');
           handleAdminBulkUpdate(newStatus, btn);
         });
+      });
+
+
+      // =====================================================
+      // ADMIN SUB-TABS & KELOLA DATA SISWA (CRUD SPREADSHEET)
+      // =====================================================
+      function updateAdminTabCounts() {
+        const activeReports = getReportsForActiveYear();
+        const pendingCount = activeReports.filter(r => (r.status || 'Menunggu Verifikasi') === 'Menunggu Verifikasi').length;
+        const verifBadge = document.getElementById('adminTabVerifBadge');
+        if (verifBadge) verifBadge.textContent = pendingCount;
+
+        const activeStudents = getStudentsForActiveYear();
+        const siswaBadge = document.getElementById('adminTabSiswaBadge');
+        if (siswaBadge) siswaBadge.textContent = activeStudents.length;
+      }
+
+      function switchAdminTab(tabName) {
+        state.adminActiveTab = tabName;
+        const panels = {
+          verifikasi: document.getElementById('adminTabVerifikasi'),
+          siswa: document.getElementById('adminTabSiswa'),
+          pengaturan: document.getElementById('adminTabPengaturan')
+        };
+        Object.keys(panels).forEach(k => {
+          if (panels[k]) panels[k].classList.toggle('hidden', k !== tabName);
+        });
+        document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
+          const isActive = btn.getAttribute('data-admin-tab') === tabName;
+          btn.className = isActive
+            ? 'admin-subtab-btn inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm shadow-xs transition-colors'
+            : 'admin-subtab-btn inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label font-bold text-xs sm:text-sm transition-colors';
+          const badge = btn.querySelector('span[id^="adminTab"]');
+          if (badge) {
+            badge.className = isActive
+              ? 'px-2 py-0.5 rounded-full bg-white/20 text-white font-mono text-[11px]'
+              : 'px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-[11px]';
+          }
+        });
+        if (tabName === 'siswa') {
+          renderAdminSiswaList();
+        }
+      }
+
+      document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchAdminTab(btn.getAttribute('data-admin-tab'));
+        });
+      });
+
+      function populateAdminSiswaFilters() {
+        const activeStudents = getStudentsForActiveYear();
+        const kelasSel = document.getElementById('adminSiswaKelasFilter');
+        const tahapSel = document.getElementById('adminSiswaTahapFilter');
+        if (kelasSel) {
+          const prev = state.adminSiswaKelas;
+          const kelasList = Array.from(new Set(activeStudents.map(s => String(s.kelas || '').trim()).filter(Boolean)))
+            .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+          kelasSel.innerHTML = '<option value="Semua">Semua Kelas</option>' +
+            kelasList.map(k => '<option value="' + escapeHtml(k) + '">Kelas ' + escapeHtml(k) + '</option>').join('');
+          kelasSel.value = kelasList.includes(prev) ? prev : 'Semua';
+          state.adminSiswaKelas = kelasSel.value;
+        }
+        if (tahapSel) {
+          const prevT = state.adminSiswaTahap;
+          const tahapList = Array.from(new Set(activeStudents.map(s => String(s.tahap || '').trim()).filter(Boolean)))
+            .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+          tahapSel.innerHTML = '<option value="Semua">Semua Tahap</option>' +
+            tahapList.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('');
+          tahapSel.value = tahapList.includes(prevT) ? prevT : 'Semua';
+          state.adminSiswaTahap = tahapSel.value;
+        }
+      }
+
+      function renderAdminSiswaList() {
+        const tbody = document.getElementById('adminSiswaTableBody');
+        const mobileList = document.getElementById('adminSiswaMobileList');
+        const emptyEl = document.getElementById('adminSiswaEmpty');
+        const pagBox = document.getElementById('adminSiswaPagination');
+        const pagInfo = document.getElementById('adminSiswaPaginationInfo');
+        const pagBtns = document.getElementById('adminSiswaPaginationButtons');
+        const countBadge = document.getElementById('adminSiswaCountBadge');
+        if (!tbody || !mobileList) return;
+
+        populateAdminSiswaFilters();
+        updateAdminTabCounts();
+
+        const activeStudents = getStudentsForActiveYear();
+        const q = state.adminSiswaSearch.trim().toLowerCase();
+        const filtered = activeStudents.filter(s => {
+          if (state.adminSiswaKelas !== 'Semua' && String(s.kelas || '').trim() !== state.adminSiswaKelas) return false;
+          if (state.adminSiswaTahap !== 'Semua' && String(s.tahap || '').trim() !== state.adminSiswaTahap) return false;
+          if (state.adminSiswaJenis !== 'Semua') {
+            const isAkt = String(s.jenis || '').toLowerCase().includes('aktivasi');
+            if (state.adminSiswaJenis === 'Aktivasi Rekening' && !isAkt) return false;
+            if (state.adminSiswaJenis === 'Pencairan Dana' && isAkt) return false;
+          }
+          if (q) {
+            const hay = [s.nama, s.nisn, s.nik, s.kelas, s.rekening, s.va, s.ortu, s.skPenetapan, s.pengusul]
+              .map(v => String(v || '').toLowerCase()).join(' ');
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (countBadge) countBadge.textContent = filtered.length + ' siswa';
+
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.adminSiswaPageSize));
+        if (state.adminSiswaPage > totalPages) state.adminSiswaPage = totalPages;
+        if (state.adminSiswaPage < 1) state.adminSiswaPage = 1;
+        const startIdx = (state.adminSiswaPage - 1) * state.adminSiswaPageSize;
+        const endIdx = Math.min(startIdx + state.adminSiswaPageSize, totalItems);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        emptyEl.classList.toggle('hidden', totalItems > 0);
+        pagBox.classList.toggle('hidden', totalItems === 0);
+
+        const buildActionsHtml = (s, idxGlobal) => {
+          return '<div class="inline-flex items-center gap-1.5">' +
+            '<button type="button" data-crud-edit="' + idxGlobal + '" class="crud-edit-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs transition-colors" title="Edit Data Siswa">' +
+              '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>' +
+              '<span>Edit</span>' +
+            '</button>' +
+            '<button type="button" data-crud-del="' + idxGlobal + '" class="crud-del-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs transition-opacity" title="Hapus Data Siswa">' +
+              '<span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>' +
+            '</button>' +
+          '</div>';
+        };
+
+        window.__adminSiswaFilteredCache = filtered;
+
+        tbody.innerHTML = pageItems.map((s, idx) => {
+          const gIdx = startIdx + idx;
+          return '<tr class="hover:bg-light-surface-container-low/60 transition-colors">' +
+            '<td class="py-3 px-3 align-top">' +
+              '<div class="font-semibold text-light-on-surface">' + escapeHtml(s.nama) + '</div>' +
+              '<div class="font-mono text-xs text-light-on-surface-variant">NISN: ' + escapeHtml(s.nisn || '-') + (s.ortu ? ' • Ortu: ' + escapeHtml(s.ortu) : '') + '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 align-top whitespace-nowrap">' +
+              '<span class="font-semibold text-light-on-surface">' + escapeHtml(s.kelas || '-') + '</span>' +
+              '<span class="ml-1 text-xs text-light-on-surface-variant">(' + escapeHtml(s.jk || '-') + ')</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 align-top whitespace-nowrap">' +
+              '<div class="text-xs font-semibold text-light-on-surface">' + escapeHtml(s.tahap || '-') + '</div>' +
+              '<div class="font-mono text-[11px] text-light-on-surface-variant">TA ' + escapeHtml(s.tahunAnggaran || state.activeYear) + '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 align-top font-mono text-xs">' +
+              '<div class="text-light-on-surface">Rek: ' + escapeHtml(s.rekening || '-') + '</div>' +
+              '<div class="text-light-on-surface-variant">VA: ' + escapeHtml(s.va || '-') + '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 align-top text-xs max-w-[200px]">' +
+              '<div class="font-mono text-light-on-surface truncate" title="' + escapeHtml(s.skPenetapan || '') + '">' + escapeHtml(s.skPenetapan || '-') + '</div>' +
+              '<div class="text-light-on-surface-variant truncate" title="' + escapeHtml(s.pengusul || '') + '">' + escapeHtml(s.pengusul || '-') + '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 align-top whitespace-nowrap">' + jenisBadgeHtml(s.jenis) + '</td>' +
+            '<td class="py-3 px-3 align-top text-right whitespace-nowrap">' + buildActionsHtml(s, gIdx) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        mobileList.innerHTML = pageItems.map((s, idx) => {
+          const gIdx = startIdx + idx;
+          return '<article class="rounded-xl bg-light-surface-container-low/70 border border-light-outline-variant/40 p-3.5 flex flex-col gap-2.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<h4 class="font-title font-bold text-sm text-light-on-surface truncate">' + escapeHtml(s.nama) + '</h4>' +
+                '<p class="font-mono text-xs text-light-on-surface-variant">NISN: ' + escapeHtml(s.nisn || '-') + ' • Kelas ' + escapeHtml(s.kelas || '-') + ' (' + escapeHtml(s.jk || '-') + ')</p>' +
+              '</div>' +
+              jenisBadgeHtml(s.jenis) +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-1.5 text-xs bg-white/80 rounded-lg p-2.5 border border-light-outline-variant/25">' +
+              '<div><span class="text-light-on-surface-variant">Tahap:</span> <strong>' + escapeHtml(s.tahap || '-') + '</strong></div>' +
+              '<div><span class="text-light-on-surface-variant">No. Rek:</span> <span class="font-mono font-semibold">' + escapeHtml(s.rekening || '-') + '</span></div>' +
+              '<div><span class="text-light-on-surface-variant">No. VA:</span> <span class="font-mono">' + escapeHtml(s.va || '-') + '</span></div>' +
+              '<div class="truncate"><span class="text-light-on-surface-variant">SK:</span> <span class="font-mono">' + escapeHtml(s.skPenetapan || '-') + '</span></div>' +
+            '</div>' +
+            '<div class="flex items-center justify-end gap-2 pt-1">' + buildActionsHtml(s, gIdx) + '</div>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('.crud-edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-crud-edit'));
+            const st = (window.__adminSiswaFilteredCache || [])[idx];
+            if (st) openStudentCrudModal('edit', st);
+          });
+        });
+        document.querySelectorAll('.crud-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-crud-del'));
+            const st = (window.__adminSiswaFilteredCache || [])[idx];
+            if (st) openStudentDeleteModal(st);
+          });
+        });
+
+        if (pagInfo && pagBtns && totalItems > 0) {
+          pagInfo.textContent = 'Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + totalItems + ' siswa';
+          const btns = [];
+          btns.push('<button type="button" data-siswa-page="' + (state.adminSiswaPage - 1) + '" ' + (state.adminSiswaPage <= 1 ? 'disabled' : '') + ' class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-xs font-semibold disabled:opacity-40">Sebelumnya</button>');
+          const maxB = 5;
+          let pStart = Math.max(1, state.adminSiswaPage - 2);
+          let pEnd = Math.min(totalPages, pStart + maxB - 1);
+          if (pEnd - pStart + 1 < maxB) pStart = Math.max(1, pEnd - maxB + 1);
+          for (let p = pStart; p <= pEnd; p++) {
+            const act = p === state.adminSiswaPage;
+            btns.push('<button type="button" data-siswa-page="' + p + '" class="w-8 h-8 rounded-full text-xs font-bold ' + (act ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container') + '">' + p + '</button>');
+          }
+          btns.push('<button type="button" data-siswa-page="' + (state.adminSiswaPage + 1) + '" ' + (state.adminSiswaPage >= totalPages ? 'disabled' : '') + ' class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-xs font-semibold disabled:opacity-40">Berikutnya</button>');
+          pagBtns.innerHTML = btns.join('');
+          pagBtns.querySelectorAll('button[data-siswa-page]').forEach(b => {
+            b.addEventListener('click', () => {
+              const p = Number(b.getAttribute('data-siswa-page'));
+              if (p >= 1 && p <= totalPages) {
+                state.adminSiswaPage = p;
+                renderAdminSiswaList();
+              }
+            });
+          });
+        }
+      }
+
+      document.getElementById('adminSiswaSearch')?.addEventListener('input', (e) => {
+        state.adminSiswaSearch = e.target.value;
+        state.adminSiswaPage = 1;
+        renderAdminSiswaList();
+      });
+      document.getElementById('adminSiswaKelasFilter')?.addEventListener('change', (e) => {
+        state.adminSiswaKelas = e.target.value;
+        state.adminSiswaPage = 1;
+        renderAdminSiswaList();
+      });
+      document.getElementById('adminSiswaTahapFilter')?.addEventListener('change', (e) => {
+        state.adminSiswaTahap = e.target.value;
+        state.adminSiswaPage = 1;
+        renderAdminSiswaList();
+      });
+      document.getElementById('adminSiswaJenisFilter')?.addEventListener('change', (e) => {
+        state.adminSiswaJenis = e.target.value;
+        state.adminSiswaPage = 1;
+        renderAdminSiswaList();
+      });
+      document.getElementById('btnAdminRefreshSiswa')?.addEventListener('click', () => {
+        loadDataFromServer(true);
+      });
+
+      // Modal CRUD Create / Update
+      let studentCrudMode = 'add';
+      const studentCrudModal = document.getElementById('studentCrudModal');
+      const studentCrudForm = document.getElementById('studentCrudForm');
+      const crudFormError = document.getElementById('crudFormError');
+
+      function openStudentCrudModal(mode, student) {
+        studentCrudMode = mode;
+        crudFormError.classList.add('hidden');
+        const dl = document.getElementById('crudTahapDatalist');
+        if (dl) {
+          dl.innerHTML = (state.availableTahap || []).map(t => '<option value="' + escapeHtml(t) + '">').join('');
+        }
+        document.getElementById('studentCrudModalTitle').textContent = mode === 'edit' ? 'Edit Data Siswa' : 'Tambah Siswa Baru';
+        document.getElementById('studentCrudModalIcon').textContent = mode === 'edit' ? 'edit_square' : 'person_add';
+        document.getElementById('btnSaveStudentCrudText').textContent = mode === 'edit' ? 'Simpan Perubahan' : 'Tambah ke Spreadsheet';
+
+        if (mode === 'edit' && student) {
+          document.getElementById('crudRowIndex').value = student.rowIndex || '';
+          document.getElementById('crudOrigNisn').value = student.nisn || '';
+          document.getElementById('crudOrigNama').value = student.nama || '';
+          document.getElementById('crudOrigKelas').value = student.kelas || '';
+          document.getElementById('crudOrigTahap').value = student.tahap || '';
+          document.getElementById('crudOrigTahun').value = student.tahunAnggaran || state.activeYear;
+
+          document.getElementById('crudNama').value = student.nama || '';
+          document.getElementById('crudNisn').value = student.nisn || '';
+          document.getElementById('crudNik').value = student.nik || '';
+          document.getElementById('crudKelas').value = student.kelas || '';
+          document.getElementById('crudJk').value = (student.jk || 'L').toUpperCase() === 'P' ? 'P' : 'L';
+          document.getElementById('crudTahap').value = student.tahap || '';
+          document.getElementById('crudTahun').value = student.tahunAnggaran || state.activeYear;
+          document.getElementById('crudJenis').value = String(student.jenis || '').toLowerCase().includes('aktivasi') ? 'Aktivasi Rekening' : 'Pencairan Dana';
+          document.getElementById('crudOrtu').value = student.ortu || '';
+          document.getElementById('crudHp').value = student.hp || '';
+          document.getElementById('crudRekening').value = student.rekening || '';
+          document.getElementById('crudVa').value = student.va || '';
+          document.getElementById('crudSk').value = student.skPenetapan || '';
+          document.getElementById('crudPengusul').value = student.pengusul || '';
+        } else {
+          studentCrudForm.reset();
+          document.getElementById('crudRowIndex').value = '';
+          document.getElementById('crudOrigNisn').value = '';
+          document.getElementById('crudOrigNama').value = '';
+          document.getElementById('crudOrigKelas').value = '';
+          document.getElementById('crudOrigTahap').value = '';
+          document.getElementById('crudOrigTahun').value = '';
+          document.getElementById('crudTahun').value = state.activeYear;
+          if (isActiveTahapFiltered() && state.activeTahapList.length === 1) {
+            document.getElementById('crudTahap').value = state.activeTahapList[0];
+          }
+        }
+        studentCrudModal.classList.remove('hidden');
+      }
+
+      function closeStudentCrudModal() {
+        studentCrudModal.classList.add('hidden');
+      }
+
+      document.getElementById('btnAdminAddStudent')?.addEventListener('click', () => openStudentCrudModal('add'));
+      document.getElementById('btnCloseStudentCrudModal')?.addEventListener('click', closeStudentCrudModal);
+      document.getElementById('btnCancelStudentCrud')?.addEventListener('click', closeStudentCrudModal);
+      studentCrudModal?.addEventListener('click', (e) => {
+        if (e.target === studentCrudModal) closeStudentCrudModal();
+      });
+
+      function refreshAllAfterStudentMutation() {
+        syncActiveYearUI();
+        renderSuketAktivasiPanel();
+        populateKelasDropdown();
+        renderReports();
+        renderBelumView();
+        renderAdminList();
+        renderAdminSiswaList();
+        updateAdminTabCounts();
+      }
+
+      studentCrudForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        crudFormError.classList.add('hidden');
+        const payload = {
+          action: studentCrudMode === 'edit' ? 'updateStudent' : 'addStudent',
+          pin: state.adminPin,
+          rowIndex: document.getElementById('crudRowIndex').value,
+          origNisn: document.getElementById('crudOrigNisn').value,
+          origNama: document.getElementById('crudOrigNama').value,
+          origKelas: document.getElementById('crudOrigKelas').value,
+          origTahap: document.getElementById('crudOrigTahap').value,
+          origTahunAnggaran: document.getElementById('crudOrigTahun').value,
+          nama: document.getElementById('crudNama').value.trim(),
+          nisn: document.getElementById('crudNisn').value.trim(),
+          nik: document.getElementById('crudNik').value.trim(),
+          kelas: document.getElementById('crudKelas').value.trim(),
+          jk: document.getElementById('crudJk').value,
+          tahap: document.getElementById('crudTahap').value.trim(),
+          tahunAnggaran: document.getElementById('crudTahun').value.trim() || state.activeYear,
+          jenis: document.getElementById('crudJenis').value,
+          ortu: document.getElementById('crudOrtu').value.trim(),
+          hp: document.getElementById('crudHp').value.trim(),
+          rekening: document.getElementById('crudRekening').value.trim(),
+          va: document.getElementById('crudVa').value.trim(),
+          skPenetapan: document.getElementById('crudSk').value.trim(),
+          pengusul: document.getElementById('crudPengusul').value.trim()
+        };
+
+        if (!payload.nama || !payload.kelas || !payload.tahap) {
+          crudFormError.textContent = 'Nama Siswa, Kelas, dan Tahap wajib diisi.';
+          crudFormError.classList.remove('hidden');
+          return;
+        }
+
+        const btnSave = document.getElementById('btnSaveStudentCrud');
+        btnSave.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal menyimpan data siswa.');
+            if (Array.isArray(json.students)) {
+              state.students = json.students;
+            } else {
+              await loadDataFromServer();
+            }
+            showToast(json.message || 'Data siswa tersimpan di Spreadsheet.', 'success');
+          } else {
+            const newObj = {
+              rowIndex: payload.rowIndex ? Number(payload.rowIndex) : undefined,
+              nama: payload.nama,
+              kelas: payload.kelas,
+              tahap: payload.tahap,
+              nisn: payload.nisn,
+              jk: payload.jk,
+              nik: payload.nik,
+              ortu: payload.ortu,
+              hp: payload.hp,
+              rekening: payload.rekening,
+              va: payload.va,
+              skPenetapan: payload.skPenetapan,
+              pengusul: payload.pengusul,
+              tahunAnggaran: payload.tahunAnggaran,
+              jenis: payload.jenis
+            };
+            if (studentCrudMode === 'edit') {
+              const idx = state.students.findIndex(s =>
+                (payload.origNisn && s.nisn === payload.origNisn && s.tahap === payload.origTahap) ||
+                (s.nama === payload.origNama && s.kelas === payload.origKelas && s.tahap === payload.origTahap)
+              );
+              if (idx !== -1) state.students[idx] = newObj;
+            } else {
+              state.students.unshift(newObj);
+            }
+            showToast('Data siswa disimpan (Mode Pratinjau).', 'success');
+          }
+          closeStudentCrudModal();
+          refreshAllAfterStudentMutation();
+        } catch (err) {
+          crudFormError.textContent = err.message || 'Terjadi kesalahan saat menyimpan data siswa.';
+          crudFormError.classList.remove('hidden');
+        } finally {
+          btnSave.disabled = false;
+        }
+      });
+
+      // Modal Delete Siswa
+      let pendingDeleteStudent = null;
+      const studentDeleteModal = document.getElementById('studentDeleteModal');
+
+      function openStudentDeleteModal(student) {
+        pendingDeleteStudent = student;
+        const info = document.getElementById('studentDeleteTargetInfo');
+        info.innerHTML =
+          '<div class="font-bold text-sm text-light-on-surface">' + escapeHtml(student.nama) + '</div>' +
+          '<div class="font-mono text-light-on-surface-variant">NISN: ' + escapeHtml(student.nisn || '-') + ' • Kelas ' + escapeHtml(student.kelas || '-') + '</div>' +
+          '<div class="text-light-on-surface-variant">' + escapeHtml(student.tahap || '-') + ' • TA ' + escapeHtml(student.tahunAnggaran || state.activeYear) + ' • ' + escapeHtml(student.jenis || '-') + '</div>';
+        studentDeleteModal.classList.remove('hidden');
+      }
+
+      function closeStudentDeleteModal() {
+        pendingDeleteStudent = null;
+        studentDeleteModal.classList.add('hidden');
+      }
+
+      document.getElementById('btnCancelDeleteStudent')?.addEventListener('click', closeStudentDeleteModal);
+      studentDeleteModal?.addEventListener('click', (e) => {
+        if (e.target === studentDeleteModal) closeStudentDeleteModal();
+      });
+
+      document.getElementById('btnConfirmDeleteStudent')?.addEventListener('click', async () => {
+        if (!pendingDeleteStudent) return;
+        const target = pendingDeleteStudent;
+        const btn = document.getElementById('btnConfirmDeleteStudent');
+        btn.disabled = true;
+        try {
+          if (state.isLive) {
+            const res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'deleteStudent',
+                pin: state.adminPin,
+                rowIndex: target.rowIndex || '',
+                origNisn: target.nisn || '',
+                origNama: target.nama || '',
+                origKelas: target.kelas || '',
+                origTahap: target.tahap || '',
+                origTahunAnggaran: target.tahunAnggaran || state.activeYear
+              })
+            });
+            const json = await res.json();
+            if (json.status !== 'ok') throw new Error(json.message || 'Gagal menghapus data siswa.');
+            if (Array.isArray(json.students)) {
+              state.students = json.students;
+            } else {
+              await loadDataFromServer();
+            }
+            showToast(json.message || 'Data siswa berhasil dihapus.', 'success');
+          } else {
+            state.students = state.students.filter(s => s !== target);
+            showToast('Data siswa dihapus (Mode Pratinjau).', 'success');
+          }
+          closeStudentDeleteModal();
+          refreshAllAfterStudentMutation();
+        } catch (err) {
+          showToast(err.message || 'Gagal menghapus data siswa.', 'error');
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       function renderAdminList() {
@@ -4296,36 +5048,107 @@
           }).join('');
         }
 
-        // Breakdown Per Kelas (seragam tanpa pembeda warna)
+        // Diagram Batang + Legenda Siswa Belum Lapor Per Kelas
         const kelasBox = document.getElementById('belumKelasBreakdown');
-        kelasBox.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
-        const sortedKelasKeys = Array.from(data.kelasBelumStats.keys()).sort();
+        const btnResetKelas = document.getElementById('btnResetBelumKelas');
+        if (btnResetKelas) {
+          btnResetKelas.classList.toggle('hidden', state.belumKelas === 'Semua');
+          btnResetKelas.onclick = () => {
+            state.belumKelas = 'Semua';
+            state.belumPage = 1;
+            renderBelumView();
+          };
+        }
+
+        const sortedKelasKeys = Array.from(data.kelasBelumStats.keys()).sort((a, b) =>
+          a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
+        );
+
         if (!sortedKelasKeys.length) {
-          kelasBox.className = 'flex flex-wrap gap-2';
-          kelasBox.innerHTML = '<p class="text-xs text-emerald-700 font-semibold py-2">Semua kelas sudah 100% melapor pada tahap aktif!</p>';
+          kelasBox.innerHTML = '<div class="flex-1 flex items-center justify-center py-8"><p class="text-xs sm:text-sm text-emerald-700 font-semibold">Semua kelas sudah 100% melapor pada tahap aktif!</p></div>';
         } else {
-          kelasBox.innerHTML = sortedKelasKeys.map(kKey => {
+          let maxVal = 0;
+          let sumAkt = 0;
+          let sumCair = 0;
+          sortedKelasKeys.forEach(kKey => {
+            const ks = data.kelasBelumStats.get(kKey);
+            if (ks.total > maxVal) maxVal = ks.total;
+            sumAkt += ks.aktivasi;
+            sumCair += ks.pencairan;
+          });
+          const scaleMax = Math.max(4, Math.ceil(maxVal / 2) * 2);
+          const midVal = Math.round(scaleMax / 2);
+
+          const legendHtml =
+            '<div class="flex flex-wrap items-center justify-between gap-2 bg-light-surface-container-low/80 border border-light-outline-variant/25 rounded-xl px-3.5 py-2.5">' +
+              '<div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">' +
+                '<div class="inline-flex items-center gap-1.5">' +
+                  '<span class="w-3.5 h-3.5 rounded-sm bg-gradient-to-t from-cyan-700 to-cyan-500 shadow-xs inline-block"></span>' +
+                  '<span class="font-semibold text-light-on-surface">Belum Aktivasi</span>' +
+                  '<span class="px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-mono font-bold text-[10px]">' + sumAkt + '</span>' +
+                '</div>' +
+                '<div class="inline-flex items-center gap-1.5">' +
+                  '<span class="w-3.5 h-3.5 rounded-sm bg-gradient-to-t from-amber-500 to-amber-400 shadow-xs inline-block"></span>' +
+                  '<span class="font-semibold text-light-on-surface">Belum Pencairan</span>' +
+                  '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">' + sumCair + '</span>' +
+                '</div>' +
+              '</div>' +
+              (state.belumKelas !== 'Semua'
+                ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-white font-label font-bold text-[11px]">Filter: Kelas ' + escapeHtml(state.belumKelas) + '</span>'
+                : '<span class="text-[11px] text-light-on-surface-variant font-medium">Total: <strong class="text-light-on-surface">' + (sumAkt + sumCair) + ' siswa</strong></span>') +
+            '</div>';
+
+          const barsHtml = sortedKelasKeys.map(kKey => {
             const ks = data.kelasBelumStats.get(kKey);
             const active = state.belumKelas === kKey;
-            const cardCls = active
-              ? 'bg-light-primary text-light-on-primary border-light-primary shadow-sm ring-2 ring-light-primary/25'
-              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant/40 hover:bg-light-surface-container';
-            const badgeCls = active
-              ? 'bg-white/20 text-white'
-              : 'bg-light-surface-container text-light-on-surface-variant';
+            const aktPct = (ks.aktivasi / scaleMax) * 100;
+            const cairPct = (ks.pencairan / scaleMax) * 100;
+            const totalPct = Math.min(100, aktPct + cairPct);
 
-            const subParts = [];
-            if (ks.aktivasi > 0) subParts.push('<span>Akt: ' + ks.aktivasi + '</span>');
-            if (ks.pencairan > 0) subParts.push('<span>Cair: ' + ks.pencairan + '</span>');
+            const colRing = active
+              ? 'bg-indigo-50/90 ring-2 ring-light-primary rounded-xl'
+              : 'hover:bg-light-surface-container-low/70 rounded-xl';
+            const labelPill = active
+              ? 'bg-light-primary text-white shadow-xs'
+              : 'bg-light-surface-container text-light-on-surface group-hover:bg-indigo-100 group-hover:text-indigo-900';
 
-            return '<button type="button" data-belum-kelas="' + escapeHtml(kKey) + '" class="belum-kelas-chip flex flex-col gap-1.5 p-2.5 rounded-xl border text-left transition-all ' + cardCls + '">' +
-              '<div class="flex items-center justify-between gap-1.5 w-full">' +
-                '<span class="font-title font-bold text-xs sm:text-sm truncate">Kelas ' + escapeHtml(kKey) + '</span>' +
-                '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 ' + badgeCls + '">' + ks.total + '</span>' +
+            const tipText = 'Kelas ' + kKey + ': ' + ks.aktivasi + ' Belum Aktivasi, ' + ks.pencairan + ' Belum Pencairan (Total ' + ks.total + ')';
+
+            return '<button type="button" data-belum-kelas="' + escapeHtml(kKey) + '" title="' + escapeHtml(tipText) + '" class="belum-kelas-chip group relative flex-1 min-w-[44px] sm:min-w-[52px] max-w-[78px] flex flex-col items-center justify-end gap-1.5 px-1 py-1.5 transition-all cursor-pointer ' + colRing + '">' +
+              '<div class="w-full h-44 sm:h-48 flex flex-col justify-end items-center relative z-10">' +
+                '<span class="font-mono font-bold text-[11px] text-light-on-surface mb-1 tabular-nums">' + ks.total + '</span>' +
+                '<div class="w-7 sm:w-9 flex flex-col justify-end rounded-t-lg overflow-hidden shadow-xs transition-transform duration-200 group-hover:-translate-y-0.5" style="height:' + Math.max(totalPct, 6) + '%">' +
+                  (ks.pencairan > 0
+                    ? '<div class="w-full bg-gradient-to-t from-amber-500 to-amber-400 flex items-center justify-center text-[10px] font-mono font-bold text-amber-950" style="height:' + (ks.total > 0 ? (ks.pencairan / ks.total) * 100 : 0) + '%">' + (cairPct >= 14 ? ks.pencairan : '') + '</div>'
+                    : '') +
+                  (ks.aktivasi > 0
+                    ? '<div class="w-full bg-gradient-to-t from-cyan-700 to-cyan-500 flex items-center justify-center text-[10px] font-mono font-bold text-white" style="height:' + (ks.total > 0 ? (ks.aktivasi / ks.total) * 100 : 0) + '%">' + (aktPct >= 14 ? ks.aktivasi : '') + '</div>'
+                    : '') +
+                '</div>' +
               '</div>' +
-              '<div class="flex items-center gap-2 text-[10px] opacity-80">' + subParts.join(' <span>•</span> ') + '</div>' +
+              '<span class="px-2 py-0.5 rounded-full font-title font-bold text-[11px] transition-colors whitespace-nowrap ' + labelPill + '">' + escapeHtml(kKey) + '</span>' +
             '</button>';
           }).join('');
+
+          kelasBox.innerHTML =
+            legendHtml +
+            '<div class="relative flex items-stretch gap-2 pt-2">' +
+              '<div class="h-44 sm:h-48 flex flex-col justify-between items-end pr-1.5 pb-0.5 text-[10px] font-mono text-light-on-surface-variant/80 select-none shrink-0">' +
+                '<span>' + scaleMax + '</span>' +
+                '<span>' + midVal + '</span>' +
+                '<span>0</span>' +
+              '</div>' +
+              '<div class="relative flex-1 overflow-x-auto pb-1">' +
+                '<div class="relative min-w-full inline-flex items-end justify-around gap-1.5 sm:gap-2 px-1">' +
+                  '<div class="pointer-events-none absolute inset-x-0 top-1.5 h-44 sm:h-48 flex flex-col justify-between">' +
+                    '<div class="w-full border-t border-dashed border-light-outline-variant/45"></div>' +
+                    '<div class="w-full border-t border-dashed border-light-outline-variant/45"></div>' +
+                    '<div class="w-full border-t border-light-outline-variant/70"></div>' +
+                  '</div>' +
+                  barsHtml +
+                '</div>' +
+              '</div>' +
+            '</div>';
 
           kelasBox.querySelectorAll('.belum-kelas-chip').forEach(btn => {
             btn.addEventListener('click', () => {
