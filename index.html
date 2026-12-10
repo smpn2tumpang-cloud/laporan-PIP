@@ -845,7 +845,7 @@
     </section>
 
     <!-- 4 KPI Cards + Progress Bar -->
-    <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <section aria-label="Ringkasan Statistik Siswa" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       <!-- Total Target (Indigo) -->
       <article class="card-depth relative overflow-hidden bg-gradient-to-br from-indigo-50/90 to-white rounded-xl p-4 sm:p-5 border border-indigo-200/80 border-l-4 border-l-indigo-600 flex flex-col justify-between gap-3">
         <span class="material-symbols-outlined text-7xl text-indigo-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">groups</span>
@@ -887,6 +887,29 @@
         </div>
       </article>
 
+      <!-- Belum Lapor (Merah Muda / Magenta) -->
+      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-rose-50/95 via-pink-50/70 to-white rounded-xl p-4 sm:p-5 border border-rose-200/80 border-l-4 border-l-rose-500 flex flex-col justify-between gap-3">
+        <span class="material-symbols-outlined text-7xl text-rose-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">pending_actions</span>
+        <div class="flex items-start justify-between gap-2 relative z-10">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label font-bold text-xs text-rose-800">Belum Lapor</span>
+            <span id="belumStatBelumTotal" class="font-headline font-bold text-2xl sm:text-3xl text-rose-950 tabular-nums">0</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-100 text-rose-700 shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">pending_actions</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-1.5 pt-1 relative z-10">
+          <div class="flex items-center justify-between text-xs">
+            <span id="belumStatBelumTotalSub" class="text-rose-800/80 font-medium truncate">Dari 0 siswa target</span>
+            <span id="belumStatBelumTotalPct" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono font-bold text-[11px] shrink-0">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-rose-100 overflow-hidden">
+            <div id="belumTotalBar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </article>
+
       <!-- Belum Aktivasi (Cyan) -->
       <article class="card-depth relative overflow-hidden bg-gradient-to-br from-cyan-50/90 to-white rounded-xl p-4 sm:p-5 border border-cyan-200/80 border-l-4 border-l-cyan-600 flex flex-col justify-between gap-3">
         <span class="material-symbols-outlined text-7xl text-cyan-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">credit_card</span>
@@ -911,7 +934,7 @@
       </article>
 
       <!-- Belum Pencairan (Amber) -->
-      <article class="card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-4 sm:p-5 border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-3">
+      <article class="col-span-2 sm:col-span-1 card-depth relative overflow-hidden bg-gradient-to-br from-amber-50/90 to-white rounded-xl p-4 sm:p-5 border border-amber-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between gap-3">
         <span class="material-symbols-outlined text-7xl text-amber-900/[0.06] absolute -right-2 -bottom-3 pointer-events-none select-none" aria-hidden="true">payments</span>
         <div class="flex items-start justify-between gap-2 relative z-10">
           <div class="flex flex-col gap-0.5">
@@ -5383,7 +5406,9 @@
         const data = computeBelumTracking();
         populateBelumFilters();
 
+        const belumTotalCount = data.belumList.length;
         const pctSudah = data.totalStudents > 0 ? Math.round((data.sudahLaporCount / data.totalStudents) * 100) : 0;
+        const pctBelumTotal = data.totalStudents > 0 ? Math.round((belumTotalCount / data.totalStudents) * 100) : 0;
         const pctAktivasi = data.targetAktivasiCount > 0 ? Math.round((data.belumAktivasiCount / data.targetAktivasiCount) * 100) : 0;
         const pctPencairan = data.targetPencairanCount > 0 ? Math.round((data.belumPencairanCount / data.targetPencairanCount) * 100) : 0;
 
@@ -5391,6 +5416,15 @@
         document.getElementById('belumStatSudah').textContent = data.sudahLaporCount;
         document.getElementById('belumStatSudahPct').textContent = pctSudah + '%';
         document.getElementById('belumProgressBar').style.width = pctSudah + '%';
+
+        const belumTotalEl = document.getElementById('belumStatBelumTotal');
+        if (belumTotalEl) belumTotalEl.textContent = belumTotalCount;
+        const belumTotalPctEl = document.getElementById('belumStatBelumTotalPct');
+        if (belumTotalPctEl) belumTotalPctEl.textContent = pctBelumTotal + '%';
+        const belumTotalSubEl = document.getElementById('belumStatBelumTotalSub');
+        if (belumTotalSubEl) belumTotalSubEl.textContent = 'Dari ' + data.totalStudents + ' siswa target';
+        const belumTotalBarEl = document.getElementById('belumTotalBar');
+        if (belumTotalBarEl) belumTotalBarEl.style.width = pctBelumTotal + '%';
         document.getElementById('belumStatAktivasi').textContent = data.belumAktivasiCount;
         document.getElementById('belumStatAktivasiPct').textContent = pctAktivasi + '%';
         document.getElementById('belumStatAktivasiSub').textContent = 'Dari ' + data.targetAktivasiCount + ' siswa aktivasi';
@@ -5406,6 +5440,8 @@
           totalStudents: data.totalStudents,
           sudahLaporCount: data.sudahLaporCount,
           pctSudah,
+          belumTotalCount,
+          pctBelumTotal,
           belumAktivasiCount: data.belumAktivasiCount,
           targetAktivasiCount: data.targetAktivasiCount,
           pctAktivasi,
@@ -6012,10 +6048,15 @@
         ctx.textAlign = 'center';
         ctx.fillText(dateTxt, W - padX - 24 - dateW / 2, headerY + 59);
 
-        // 2. 4 KPI Cards (Grid 2x2 rapi untuk Portrait)
-        const kpiW = (innerW - kpiGap) / 2;
+        // 2. 5 KPI Cards (Baris 1: 3 kartu, Baris 2: 2 kartu rapi untuk Portrait)
+        const kpiWRow1 = (innerW - kpiGap * 2) / 3;
+        const kpiWRow2 = (innerW - kpiGap) / 2;
+        const belumTot = dash.belumTotalCount !== undefined ? dash.belumTotalCount : (dash.belumAktivasiCount + dash.belumPencairanCount);
+        const pctBelumTot = dash.pctBelumTotal !== undefined ? dash.pctBelumTotal : (dash.totalStudents > 0 ? Math.round((belumTot / dash.totalStudents) * 100) : 0);
+
         const kpiDefs = [
           {
+            row: 0, col: 0, w: kpiWRow1,
             title: 'Total Siswa Target',
             val: String(dash.totalStudents),
             sub: 'Sesuai TA & Tahap aktif',
@@ -6030,6 +6071,7 @@
             hasBar: false
           },
           {
+            row: 0, col: 1, w: kpiWRow1,
             title: 'Sudah Melapor',
             val: String(dash.sudahLaporCount),
             sub: 'Progres selesai',
@@ -6044,6 +6086,22 @@
             hasBar: true
           },
           {
+            row: 0, col: 2, w: kpiWRow1,
+            title: 'Belum Lapor',
+            val: String(belumTot),
+            sub: 'Dari ' + dash.totalStudents + ' siswa target',
+            pctText: pctBelumTot + '%',
+            pctNum: pctBelumTot,
+            bg: '#FFF1F2',
+            border: '#FECDD3',
+            accent: '#E11D48',
+            textDark: '#881337',
+            pillBg: '#FFE4E6',
+            pillText: '#9F1239',
+            hasBar: true
+          },
+          {
+            row: 1, col: 0, w: kpiWRow2,
             title: 'Belum Aktivasi',
             val: String(dash.belumAktivasiCount),
             sub: 'Dari ' + dash.targetAktivasiCount + ' siswa aktivasi',
@@ -6058,6 +6116,7 @@
             hasBar: true
           },
           {
+            row: 1, col: 1, w: kpiWRow2,
             title: 'Belum Pencairan',
             val: String(dash.belumPencairanCount),
             sub: 'Dari ' + dash.targetPencairanCount + ' siswa pencairan',
@@ -6073,11 +6132,10 @@
           }
         ];
 
-        kpiDefs.forEach((k, idx) => {
-          const col = idx % 2;
-          const row = Math.floor(idx / 2);
-          const x = padX + col * (kpiW + kpiGap);
-          const y = kpiY + row * (kpiRowH + kpiGap);
+        kpiDefs.forEach((k) => {
+          const kpiW = k.w;
+          const x = padX + k.col * (kpiW + kpiGap);
+          const y = kpiY + k.row * (kpiRowH + kpiGap);
 
           ctx.fillStyle = k.bg;
           ctx.strokeStyle = k.border;
