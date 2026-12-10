@@ -3662,7 +3662,7 @@
 
         const [logoData, stempelData, ttdData] = await Promise.all([
           loadImageAsset('./logo.png', 320),
-          loadImageAsset('./stempel.png', 360),
+          loadImageAsset('./stempel.png', 480),
           loadImageAsset('./ttd.png', 420)
         ]);
 
@@ -3768,7 +3768,7 @@
 
         const sigImgY = y + 1;
         if (stempelData) {
-          addImageProportional(doc, stempelData, sigX - 18, sigImgY - 3, 33, 33);
+          addImageProportional(doc, stempelData, sigX - 20, sigImgY - 6, 40, 40);
         }
         if (ttdData) {
           addImageProportional(doc, ttdData, sigX + 2, sigImgY + 2, 42, 23);
