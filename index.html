@@ -828,7 +828,15 @@
           Menampilkan progres pelaporan dan daftar siswa dari Database_Siswa yang belum melapor, otomatis mengikuti Tahun Anggaran dan Tahap Aktif dari pengaturan Admin.
         </p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="btnExportBelumStatPng" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 hover:bg-cyan-100 font-label font-bold text-xs sm:text-sm transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">image</span>
+          <span>Export Statistik (PNG)</span>
+        </button>
+        <button type="button" id="btnExportBelumStatPdf" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 font-label font-bold text-xs sm:text-sm transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+          <span>Export Statistik (PDF)</span>
+        </button>
         <button type="button" id="btnBelumExportCsv" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-xs sm:text-sm hover:bg-light-primary-container transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
           <span>Export CSV</span>
@@ -5394,6 +5402,25 @@
         const penBar = document.getElementById('belumPencairanBar');
         if (penBar) penBar.style.width = pctPencairan + '%';
 
+        window.__belumFullDashboardData = {
+          totalStudents: data.totalStudents,
+          sudahLaporCount: data.sudahLaporCount,
+          pctSudah,
+          belumAktivasiCount: data.belumAktivasiCount,
+          targetAktivasiCount: data.targetAktivasiCount,
+          pctAktivasi,
+          belumPencairanCount: data.belumPencairanCount,
+          targetPencairanCount: data.targetPencairanCount,
+          pctPencairan,
+          tahapItems: Array.from(data.tahapStats.keys()).sort().map(tKey => {
+            const st = data.tahapStats.get(tKey);
+            const pct = st.total > 0 ? Math.round((st.sudah / st.total) * 100) : 0;
+            const tLower = tKey.toLowerCase();
+            const isAkt = tLower.includes('aktivasi') || tLower.includes('nominasi') || (!tLower.includes('pencairan') && !tLower.includes('pemberian') && st.belumAktivasi > 0 && st.belumPencairan === 0);
+            return { tKey, st, pct, isAkt };
+          })
+        };
+
         // Breakdown Per Tahap (hanya 2 warna pembeda: Aktivasi vs Pencairan)
         const tahapBox = document.getElementById('belumTahapBreakdown');
         const sortedTahapKeys = Array.from(data.tahapStats.keys()).sort();
@@ -5903,6 +5930,476 @@
 
         return canvas;
       }
+
+
+      function buildBelumFullDashboardCanvas() {
+        const dash = window.__belumFullDashboardData;
+        const chartData = window.__belumChartExportData;
+        if (!dash) return null;
+
+        const keys = (chartData && chartData.keys) ? chartData.keys : [];
+        const statsMap = (chartData && chartData.statsMap) ? chartData.statsMap : new Map();
+        const sumAkt = chartData ? chartData.sumAkt : dash.belumAktivasiCount;
+        const sumCair = chartData ? chartData.sumCair : dash.belumPencairanCount;
+        const scaleMax = chartData ? chartData.scaleMax : 4;
+
+        const W = Math.max(1620, 760 + keys.length * 64);
+        const tahapCount = Math.max(1, dash.tahapItems.length);
+        const tahapListH = tahapCount * 104 + 24;
+        const bodyPanelH = Math.max(520, tahapListH + 92);
+        const H = 310 + bodyPanelH + 74;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Header Card
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
+        drawRoundedRectPath(ctx, 28, 24, W - 56, 114, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Accent top stripe on Header Card
+        const topGrad = ctx.createLinearGradient(28, 0, W - 28, 0);
+        topGrad.addColorStop(0, '#1E3A8A');
+        topGrad.addColorStop(0.5, '#0891B2');
+        topGrad.addColorStop(1, '#0F766E');
+        ctx.fillStyle = topGrad;
+        drawRoundedRectPath(ctx, 28, 24, W - 56, 8, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 28px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Statistik & Data Siswa Belum Aktivasi / Belum Pencairan PIP', 56, 74);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '16px Arial, sans-serif';
+        ctx.fillText('SMP Negeri 2 Tumpang  •  Tahun Anggaran ' + state.activeYear + '  •  ' + getActiveTahapLabel(), 56, 108);
+
+        const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        ctx.font = 'bold 14px Arial, sans-serif';
+        const dateTxt = 'Dicetak: ' + nowStr;
+        const dateW = ctx.measureText(dateTxt).width + 32;
+        ctx.fillStyle = '#EEF2FF';
+        ctx.strokeStyle = '#C7D2FE';
+        drawRoundedRectPath(ctx, W - 56 - dateW, 56, dateW, 38, 19);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#1E3A8A';
+        ctx.textAlign = 'center';
+        ctx.fillText(dateTxt, W - 56 - dateW / 2, 80);
+
+        // 4 KPI Cards
+        const kpiY = 158;
+        const kpiH = 130;
+        const kpiGap = 18;
+        const kpiW = (W - 56 - kpiGap * 3) / 4;
+
+        const kpiDefs = [
+          {
+            title: 'Total Siswa Target',
+            val: String(dash.totalStudents),
+            sub: 'Sesuai TA & Tahap aktif',
+            pctText: '100%',
+            pctNum: 100,
+            bg: '#EEF2FF',
+            border: '#C7D2FE',
+            accent: '#4F46E5',
+            textDark: '#1E1B4B',
+            pillBg: '#E0E7FF',
+            pillText: '#3730A3',
+            hasBar: false
+          },
+          {
+            title: 'Sudah Melapor',
+            val: String(dash.sudahLaporCount),
+            sub: 'Progres selesai',
+            pctText: dash.pctSudah + '%',
+            pctNum: dash.pctSudah,
+            bg: '#ECFDF5',
+            border: '#A7F3D0',
+            accent: '#059669',
+            textDark: '#064E3B',
+            pillBg: '#D1FAE5',
+            pillText: '#065F46',
+            hasBar: true
+          },
+          {
+            title: 'Belum Aktivasi',
+            val: String(dash.belumAktivasiCount),
+            sub: 'Dari ' + dash.targetAktivasiCount + ' siswa aktivasi',
+            pctText: dash.pctAktivasi + '%',
+            pctNum: dash.pctAktivasi,
+            bg: '#ECFEFF',
+            border: '#A5F3FC',
+            accent: '#0891B2',
+            textDark: '#164E63',
+            pillBg: '#CFFAFE',
+            pillText: '#155E75',
+            hasBar: true
+          },
+          {
+            title: 'Belum Pencairan',
+            val: String(dash.belumPencairanCount),
+            sub: 'Dari ' + dash.targetPencairanCount + ' siswa pencairan',
+            pctText: dash.pctPencairan + '%',
+            pctNum: dash.pctPencairan,
+            bg: '#FFFBEB',
+            border: '#FDE68A',
+            accent: '#F59E0B',
+            textDark: '#78350F',
+            pillBg: '#FEF3C7',
+            pillText: '#92400E',
+            hasBar: true
+          }
+        ];
+
+        kpiDefs.forEach((k, idx) => {
+          const x = 28 + idx * (kpiW + kpiGap);
+          ctx.fillStyle = k.bg;
+          ctx.strokeStyle = k.border;
+          ctx.lineWidth = 1.5;
+          drawRoundedRectPath(ctx, x, kpiY, kpiW, kpiH, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          // Left thick accent bar
+          ctx.fillStyle = k.accent;
+          drawRoundedRectPath(ctx, x, kpiY + 8, 6, kpiH - 16, 3);
+          ctx.fill();
+
+          ctx.fillStyle = k.pillText;
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(k.title, x + 22, kpiY + 30);
+
+          ctx.fillStyle = k.textDark;
+          ctx.font = 'bold 34px Arial, sans-serif';
+          ctx.fillText(k.val, x + 22, kpiY + 72);
+
+          ctx.fillStyle = k.pillText;
+          ctx.font = '13px Arial, sans-serif';
+          ctx.fillText(k.sub, x + 22, kpiY + 100);
+
+          // Pct pill
+          ctx.font = 'bold 13px Arial, sans-serif';
+          const pw = ctx.measureText(k.pctText).width + 18;
+          ctx.fillStyle = k.pillBg;
+          drawRoundedRectPath(ctx, x + kpiW - 18 - pw, kpiY + 82, pw, 24, 12);
+          ctx.fill();
+          ctx.fillStyle = k.pillText;
+          ctx.textAlign = 'center';
+          ctx.fillText(k.pctText, x + kpiW - 18 - pw / 2, kpiY + 99);
+
+          if (k.hasBar) {
+            ctx.fillStyle = k.pillBg;
+            drawRoundedRectPath(ctx, x + 22, kpiY + 112, kpiW - 40, 8, 4);
+            ctx.fill();
+            if (k.pctNum > 0) {
+              ctx.fillStyle = k.accent;
+              drawRoundedRectPath(ctx, x + 22, kpiY + 112, Math.max(8, ((kpiW - 40) * k.pctNum) / 100), 8, 4);
+              ctx.fill();
+            }
+          }
+        });
+
+        // Row 2: Left (Progres Per Tahap Aktif) + Right (Diagram Batang Per Kelas)
+        const bodyY = 308;
+        const leftW = Math.round((W - 56 - 20) * 0.42);
+        const rightX = 28 + leftW + 20;
+        const rightW = W - 28 - rightX;
+
+        // Left Card
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1.5;
+        drawRoundedRectPath(ctx, 28, bodyY, leftW, bodyPanelH, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Progres Per Tahap Aktif', 50, bodyY + 38);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Sesuai pengaturan', 28 + leftW - 22, bodyY + 38);
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.beginPath();
+        ctx.moveTo(50, bodyY + 54);
+        ctx.lineTo(28 + leftW - 22, bodyY + 54);
+        ctx.stroke();
+
+        if (!dash.tahapItems.length) {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '14px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Belum ada data siswa pada TA & Tahap aktif.', 50, bodyY + 90);
+        } else {
+          dash.tahapItems.forEach((item, idx) => {
+            const iy = bodyY + 70 + idx * 104;
+            const iw = leftW - 44;
+            const ih = 92;
+
+            ctx.fillStyle = item.isAkt ? '#ECFEFF' : '#FFFBEB';
+            ctx.strokeStyle = item.isAkt ? '#A5F3FC' : '#FDE68A';
+            ctx.lineWidth = 1.5;
+            drawRoundedRectPath(ctx, 50, iy, iw, ih, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = item.isAkt ? '#0891B2' : '#F59E0B';
+            drawRoundedRectPath(ctx, 50, iy + 6, 5, ih - 12, 2.5);
+            ctx.fill();
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = 'bold 15px Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(item.tKey, 68, iy + 26);
+
+            const tWidth = ctx.measureText(item.tKey).width;
+            const bLabel = item.isAkt ? 'Aktivasi' : 'Pencairan';
+            ctx.font = 'bold 11px Arial, sans-serif';
+            const bw = ctx.measureText(bLabel).width + 16;
+            ctx.fillStyle = item.isAkt ? '#CFFAFE' : '#FEF3C7';
+            drawRoundedRectPath(ctx, 68 + tWidth + 10, iy + 12, bw, 20, 10);
+            ctx.fill();
+            ctx.fillStyle = item.isAkt ? '#155E75' : '#92400E';
+            ctx.textAlign = 'center';
+            ctx.fillText(bLabel, 68 + tWidth + 10 + bw / 2, iy + 26);
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = 'bold 13px Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(item.st.sudah + '/' + item.st.total + ' sudah (' + item.pct + '%)', 50 + iw - 14, iy + 26);
+
+            // Progress bar
+            ctx.fillStyle = item.isAkt ? '#CFFAFE' : '#FEF3C7';
+            drawRoundedRectPath(ctx, 68, iy + 42, iw - 32, 9, 4.5);
+            ctx.fill();
+            if (item.pct > 0) {
+              ctx.fillStyle = item.isAkt ? '#0891B2' : '#F59E0B';
+              drawRoundedRectPath(ctx, 68, iy + 42, Math.max(9, ((iw - 32) * item.pct) / 100), 9, 4.5);
+              ctx.fill();
+            }
+
+            // Subtext
+            ctx.fillStyle = '#475569';
+            ctx.font = '12px Arial, sans-serif';
+            ctx.textAlign = 'left';
+            const subLine = item.st.belumTotal === 0
+              ? 'Semua siswa sudah melapor'
+              : 'Belum Aktivasi: ' + item.st.belumAktivasi + '  •  Belum Pencairan: ' + item.st.belumPencairan + '  •  Total Belum: ' + item.st.belumTotal;
+            ctx.fillText(subLine, 68, iy + 74);
+          });
+        }
+
+        // Right Card (Diagram Batang + Legenda)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1.5;
+        drawRoundedRectPath(ctx, rightX, bodyY, rightW, bodyPanelH, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Diagram Batang Belum Lapor Per Kelas', rightX + 24, bodyY + 38);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Total Belum Lapor: ' + (sumAkt + sumCair) + ' siswa', rightX + rightW - 24, bodyY + 38);
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.beginPath();
+        ctx.moveTo(rightX + 24, bodyY + 54);
+        ctx.lineTo(rightX + rightW - 24, bodyY + 54);
+        ctx.stroke();
+
+        // Legend Strip
+        const legX = rightX + 24;
+        const legY = bodyY + 70;
+        const legW = rightW - 48;
+        const legH = 46;
+        ctx.fillStyle = '#F8FAFC';
+        ctx.strokeStyle = '#E2E8F0';
+        drawRoundedRectPath(ctx, legX, legY, legW, legH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0891B2';
+        drawRoundedRectPath(ctx, legX + 16, legY + 14, 18, 18, 4);
+        ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 14px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Belum Aktivasi (' + sumAkt + ')', legX + 42, legY + 28);
+
+        ctx.fillStyle = '#F59E0B';
+        drawRoundedRectPath(ctx, legX + 230, legY + 14, 18, 18, 4);
+        ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText('Belum Pencairan (' + sumCair + ')', legX + 256, legY + 28);
+
+        // Plot Area inside Right Card
+        if (!keys.length) {
+          ctx.fillStyle = '#047857';
+          ctx.font = 'bold 16px Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Semua kelas sudah 100% melapor pada tahap aktif!', rightX + rightW / 2, bodyY + bodyPanelH / 2 + 20);
+        } else {
+          const plotLeft = rightX + 64;
+          const plotRight = rightX + rightW - 28;
+          const plotTop = legY + legH + 42;
+          const plotBottom = bodyY + bodyPanelH - 64;
+          const plotW = plotRight - plotLeft;
+          const plotH = plotBottom - plotTop;
+
+          const steps = 4;
+          ctx.font = 'bold 12px Arial, sans-serif';
+          ctx.textAlign = 'right';
+          for (let s = 0; s <= steps; s++) {
+            const val = Math.round((scaleMax / steps) * s);
+            const yPos = plotBottom - (plotH * (s / steps));
+            ctx.strokeStyle = s === 0 ? '#94A3B8' : '#E2E8F0';
+            ctx.lineWidth = s === 0 ? 1.5 : 1;
+            ctx.setLineDash(s === 0 ? [] : [5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(plotLeft, yPos);
+            ctx.lineTo(plotRight, yPos);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#64748B';
+            ctx.fillText(String(val), plotLeft - 10, yPos + 4);
+          }
+
+          const colW = plotW / keys.length;
+          const barW = Math.min(50, Math.max(22, colW * 0.56));
+          keys.forEach((kKey, idx) => {
+            const ks = statsMap.get(kKey);
+            const cx = plotLeft + colW * idx + colW / 2;
+            const bx = cx - barW / 2;
+            const aktH = (ks.aktivasi / scaleMax) * plotH;
+            const cairH = (ks.pencairan / scaleMax) * plotH;
+            const topY = plotBottom - aktH - cairH;
+
+            if (ks.aktivasi > 0) {
+              const ay = plotBottom - aktH;
+              const cGrad = ctx.createLinearGradient(0, plotBottom, 0, ay);
+              cGrad.addColorStop(0, '#0E7490');
+              cGrad.addColorStop(1, '#06B6D4');
+              ctx.fillStyle = cGrad;
+              if (ks.pencairan === 0) {
+                drawRoundedRectPath(ctx, bx, ay, barW, aktH, 7);
+                ctx.fill();
+              } else {
+                ctx.fillRect(bx, ay, barW, aktH);
+              }
+              if (aktH >= 20) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(ks.aktivasi), cx, ay + aktH / 2 + 4);
+              }
+            }
+
+            if (ks.pencairan > 0) {
+              const cy = plotBottom - aktH - cairH;
+              const aGrad = ctx.createLinearGradient(0, cy + cairH, 0, cy);
+              aGrad.addColorStop(0, '#D97706');
+              aGrad.addColorStop(1, '#FBBF24');
+              ctx.fillStyle = aGrad;
+              drawRoundedRectPath(ctx, bx, cy, barW, cairH, 7);
+              ctx.fill();
+              if (ks.aktivasi > 0 && cairH > 6) {
+                ctx.fillRect(bx, cy + cairH - 5, barW, 5);
+              }
+              if (cairH >= 20) {
+                ctx.fillStyle = '#451A03';
+                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(ks.pencairan), cx, cy + cairH / 2 + 4);
+              }
+            }
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = 'bold 14px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(ks.total), cx, topY - 8);
+
+            const pillW = Math.min(colW - 6, Math.max(38, ctx.measureText(kKey).width + 16));
+            ctx.fillStyle = '#F1F5F9';
+            drawRoundedRectPath(ctx, cx - pillW / 2, plotBottom + 12, pillW, 26, 13);
+            ctx.fill();
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 12px Arial, sans-serif';
+            ctx.fillText(kKey, cx, plotBottom + 29);
+          });
+        }
+
+        // Footer
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Sumber Data: LaporPIP SMP Negeri 2 Tumpang  •  Otomatis mengikuti Tahun Anggaran & Tahap Aktif', 28, H - 24);
+
+        return canvas;
+      }
+
+      document.getElementById('btnExportBelumStatPng')?.addEventListener('click', () => {
+        const canvas = buildBelumFullDashboardCanvas();
+        if (!canvas) {
+          showToast('Data statistik belum tersedia untuk diekspor.', 'error');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Statistik lengkap (PNG) berhasil diunduh.', 'success');
+      });
+
+      document.getElementById('btnExportBelumStatPdf')?.addEventListener('click', () => {
+        const canvas = buildBelumFullDashboardCanvas();
+        if (!canvas) {
+          showToast('Data statistik belum tersedia untuk diekspor.', 'error');
+          return;
+        }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Library PDF belum termuat, silakan coba lagi.', 'error');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 8;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const drawW = canvas.width * ratio;
+        const drawH = canvas.height * ratio;
+        const x = (pageW - drawW) / 2;
+        const y = (pageH - drawH) / 2;
+        doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, drawW, drawH);
+        doc.save('Statistik_Belum_Lapor_PIP_TA_' + state.activeYear + '.pdf');
+        showToast('Statistik lengkap (PDF) berhasil diunduh.', 'success');
+      });
 
       document.getElementById('btnExportBelumChartPng')?.addEventListener('click', () => {
         const canvas = buildBelumChartCanvas();
