@@ -2639,17 +2639,7 @@
                 '</div>' +
                 '<span class="font-mono text-xs text-light-on-surface-variant tabular-nums">NISN ' + escapeHtml(r.nisn) + '</span>' +
               '</div>' +
-              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-                statusBadgeHtml(r.status) +
-                '<button type="button" data-admin-edit-report="' + escapeHtml(r.id) + '" class="admin-edit-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs transition-colors" title="Edit Data Laporan">' +
-                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>' +
-                  '<span>Edit</span>' +
-                '</button>' +
-                '<button type="button" data-admin-del-report="' + escapeHtml(r.id) + '" class="admin-del-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs transition-opacity" title="Hapus Laporan">' +
-                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>' +
-                  '<span>Hapus</span>' +
-                '</button>' +
-              '</div>' +
+              statusBadgeHtml(r.status) +
             '</div>' +
             '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/30 text-xs gap-2">' +
               '<div class="flex flex-wrap items-center gap-1.5">' + jenisBadgeHtml(r.jenis) + '<span class="text-light-on-surface-variant">' + escapeHtml(r.tanggal || '—') + '</span></div>' +
@@ -4498,7 +4488,17 @@
                   '</div>' : '') +
                 '</div>' +
               '</div>' +
-              statusBadgeHtml(r.status) +
+              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                statusBadgeHtml(r.status) +
+                '<button type="button" data-admin-edit-report="' + escapeHtml(r.id) + '" class="admin-edit-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant font-label font-bold text-xs transition-colors" title="Edit Data Laporan">' +
+                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>' +
+                  '<span>Edit</span>' +
+                '</button>' +
+                '<button type="button" data-admin-del-report="' + escapeHtml(r.id) + '" class="admin-del-report-btn inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label font-bold text-xs transition-opacity" title="Hapus Laporan">' +
+                  '<span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>' +
+                  '<span>Hapus</span>' +
+                '</button>' +
+              '</div>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2">' + berkasRow + '</div>' +
             '<div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pt-3 border-t border-light-outline-variant/30">' +
