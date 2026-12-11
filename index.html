@@ -1970,6 +1970,7 @@
             <tr><td class="w-36 sm:w-44 py-0.5">Nama Siswa</td><td class="w-3">:</td><td id="vSiswaNama" class="font-bold">-</td></tr>
             <tr><td class="py-0.5">Jenis Kelamin</td><td>:</td><td id="vSiswaJk">-</td></tr>
             <tr><td class="py-0.5">Kelas</td><td>:</td><td id="vSiswaKelas">-</td></tr>
+            <tr><td class="py-0.5">Nama Ibu Kandung</td><td>:</td><td id="vSiswaIbu">-</td></tr>
             <tr><td class="py-0.5">Nomor Virtual Account</td><td>:</td><td id="vSiswaVa" class="font-mono">-</td></tr>
             <tr><td class="py-0.5">Nomor Rekening</td><td>:</td><td id="vSiswaRek" class="font-mono">-</td></tr>
             <tr><td class="py-0.5">Nomor SK Nominasi</td><td>:</td><td id="vSiswaSk" class="font-mono">-</td></tr>
@@ -5078,6 +5079,7 @@
         drawKvRow('Nama Siswa', student.nama || '-', true);
         drawKvRow('Jenis Kelamin', formatJenisKelaminLengkap(student.jk), false);
         drawKvRow('Kelas', student.kelas || '-', false);
+        drawKvRow('Nama Ibu Kandung', student.ortu || '-', false);
         drawKvRow('Nomor Virtual Account', student.va || '-', false);
         drawKvRow('Nomor Rekening', student.rekening || '-', false);
         drawKvRow('Nomor SK Nominasi', student.skPenetapan || '-', false);
@@ -7282,6 +7284,7 @@
         document.getElementById('vSiswaNama').textContent = student.nama || '-';
         document.getElementById('vSiswaJk').textContent = formatJenisKelaminLengkap(student.jk);
         document.getElementById('vSiswaKelas').textContent = student.kelas || '-';
+        document.getElementById('vSiswaIbu').textContent = student.ortu || '-';
         document.getElementById('vSiswaVa').textContent = student.va || '-';
         document.getElementById('vSiswaRek').textContent = student.rekening || '-';
         document.getElementById('vSiswaSk').textContent = student.skPenetapan || '-';
