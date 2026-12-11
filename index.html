@@ -2605,6 +2605,10 @@
           const hay = (r.nama + ' ' + r.nisn + ' ' + r.kelas + ' ' + (r.tahap || '') + ' ' + r.rekening).toLowerCase();
           const matchQ = !q || hay.includes(q);
           return matchStatus && matchKelas && matchTahap && matchQ;
+        }).sort((a, b) => {
+          const aPerlu = String(a.status || '').trim() === 'Perlu Perbaikan' ? 0 : 1;
+          const bPerlu = String(b.status || '').trim() === 'Perlu Perbaikan' ? 0 : 1;
+          return aPerlu - bPerlu;
         });
       }
 
