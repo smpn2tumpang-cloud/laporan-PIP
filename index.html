@@ -1251,6 +1251,10 @@
               <span class="font-label font-bold text-xs sm:text-sm text-light-on-surface">Pilih Semua</span>
             </label>
             <span id="adminSelectedCount" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label font-bold text-xs">0 dipilih</span>
+            <label class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 cursor-pointer select-none" title="Kirim notifikasi WhatsApp satu per satu secara otomatis saat menekan tombol Verifikasi atau Perlu Perbaikan">
+              <input id="adminAutoWaToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500">
+              <span class="font-label font-bold text-[11px] sm:text-xs text-emerald-800">Kirim WA otomatis saat verifikasi</span>
+            </label>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="adminBulkNote" type="text" placeholder="Catatan massal (opsional)..." class="min-h-9 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none w-full sm:w-52">
@@ -4537,6 +4541,7 @@
                   '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-light-on-surface-variant font-mono">' +
                     '<span>NISN: ' + escapeHtml(r.nisn) + '</span>' +
                     '<span>Rek: ' + escapeHtml(r.rekening || '—') + '</span>' +
+                    '<span>WA: ' + escapeHtml(r.hp || (state.students.find(s => (r.nisn && s.nisn === r.nisn) || (s.nama || '').toLowerCase() === (r.nama || '').toLowerCase()) || {}).hp || '—') + '</span>' +
                     jenisBadgeHtml(r.jenis) +
                     '<span>' + escapeHtml(r.tanggal || '—') + ' • ' + formatNominal(r.nominal) + '</span>' +
                   '</div>' +
@@ -4565,6 +4570,9 @@
                 '<button type="button" data-verify-id="' + escapeHtml(r.id) + '" data-new-status="Terverifikasi" class="admin-action-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-success text-on-success font-label font-bold text-xs hover:opacity-90"><span class="material-symbols-outlined text-sm">check_circle</span><span>Verifikasi</span></button>' +
                 '<button type="button" data-verify-id="' + escapeHtml(r.id) + '" data-new-status="Perlu Perbaikan" class="admin-action-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label font-bold text-xs hover:opacity-90"><span class="material-symbols-outlined text-sm">edit_note</span><span>Perlu Perbaikan</span></button>' +
                 '<button type="button" data-verify-id="' + escapeHtml(r.id) + '" data-new-status="Menunggu Verifikasi" class="admin-action-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label font-semibold text-xs hover:bg-light-surface-container"><span>Reset</span></button>' +
+                ((r.status === 'Terverifikasi' || r.status === 'Perlu Perbaikan')
+                  ? '<button type="button" data-send-wa-id="' + escapeHtml(r.id) + '" class="admin-send-wa-btn inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-label font-bold text-xs hover:bg-emerald-700 transition-colors" title="Kirim atau kirim ulang notifikasi WhatsApp untuk siswa ini"><span class="material-symbols-outlined text-sm">send</span><span>Kirim WA</span></button>'
+                  : '') +
               '</div>' +
             '</div>' +
           '</article>';
@@ -4593,6 +4601,15 @@
             const noteInput = adminReportList.querySelector('.admin-note-input[data-note-id="' + CSS.escape(id) + '"]');
             const catatan = noteInput ? noteInput.value.trim() : '';
             handleAdminUpdateStatus(id, newStatus, catatan, btn);
+          });
+        });
+
+        adminReportList.querySelectorAll('.admin-send-wa-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-send-wa-id');
+            const noteInput = adminReportList.querySelector('.admin-note-input[data-note-id="' + CSS.escape(id) + '"]');
+            const catatan = noteInput ? noteInput.value.trim() : '';
+            handleAdminSendWa(id, catatan, btn);
           });
         });
 
@@ -4712,6 +4729,9 @@
 
       async function handleAdminUpdateStatus(id, newStatus, catatan, btn) {
         btn.disabled = true;
+        const autoWaEl = document.getElementById('adminAutoWaToggle');
+        const sendWa = autoWaEl ? autoWaEl.checked : true;
+        let waResult = null;
         try {
           try {
             const res = await fetch(GAS_URL, {
@@ -4722,11 +4742,13 @@
                 pin: state.adminPin,
                 id: id,
                 newStatus: newStatus,
-                catatan: catatan
+                catatan: catatan,
+                sendWa: sendWa
               })
             });
             const json = await res.json();
             if (json.status !== 'ok') throw new Error(json.message || 'Gagal memperbarui');
+            waResult = json.waResult || null;
           } catch (netErr) {
             if (!state.isLive) {
               // Mode pratinjau lokal tetap update state
@@ -4746,11 +4768,47 @@
           }
           renderReports();
           renderAdminList();
-          showToast('Status diubah menjadi ' + newStatus + '.', 'success');
+          if (waResult && waResult.sent) {
+            showToast('Status diubah menjadi ' + newStatus + ' & WA terkirim ke ' + waResult.target + '.', 'success');
+          } else if (sendWa && (newStatus === 'Terverifikasi' || newStatus === 'Perlu Perbaikan') && waResult && !waResult.skipped && waResult.reason) {
+            showToast('Status diubah menjadi ' + newStatus + ', namun WA gagal: ' + waResult.reason, 'error');
+          } else {
+            showToast('Status diubah menjadi ' + newStatus + '.', 'success');
+          }
         } catch (err) {
           showToast(err.message || 'Gagal memperbarui status.', 'error');
         } finally {
           btn.disabled = false;
+        }
+      }
+
+      async function handleAdminSendWa(id, catatan, btn) {
+        if (!state.isLive) {
+          showToast('Pengiriman WA Fonnte hanya aktif saat terhubung ke server Apps Script.', 'error');
+          return;
+        }
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span><span>Mengirim...</span>';
+        try {
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'sendWaNotification',
+              pin: state.adminPin,
+              id: id,
+              catatan: catatan
+            })
+          });
+          const json = await res.json();
+          if (json.status !== 'ok') throw new Error(json.message || 'Gagal mengirim WA');
+          showToast(json.message || 'Notifikasi WA berhasil dikirim.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal mengirim notifikasi WA.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
         }
       }
 
