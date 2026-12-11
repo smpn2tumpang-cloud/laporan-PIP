@@ -1969,6 +1969,8 @@
           <table class="w-full max-w-xl text-xs sm:text-sm ml-2 sm:ml-4">
             <tr><td class="w-36 sm:w-44 py-0.5">Nama Siswa</td><td class="w-3">:</td><td id="vSiswaNama" class="font-bold">-</td></tr>
             <tr><td class="py-0.5">Jenis Kelamin</td><td>:</td><td id="vSiswaJk">-</td></tr>
+            <tr><td class="py-0.5">NISN</td><td>:</td><td id="vSiswaNisn" class="font-mono">-</td></tr>
+            <tr><td class="py-0.5">NIK</td><td>:</td><td id="vSiswaNik" class="font-mono">-</td></tr>
             <tr><td class="py-0.5">Kelas</td><td>:</td><td id="vSiswaKelas">-</td></tr>
             <tr><td class="py-0.5">Nama Ibu Kandung</td><td>:</td><td id="vSiswaIbu">-</td></tr>
             <tr><td class="py-0.5">Nomor Virtual Account</td><td>:</td><td id="vSiswaVa" class="font-mono">-</td></tr>
@@ -5004,32 +5006,32 @@
         const marginR = 16;
         const contentW = pageW - marginL - marginR;
 
-        // 1. Kop Surat (Skala ~110%)
+        // 1. Kop Surat (Margin atas ringkas & font proporsional agar margin bawah lega)
         if (logoData) {
-          addImageProportional(doc, logoData, marginL, 13, 24, 25);
+          addImageProportional(doc, logoData, marginL, 8.5, 22, 23);
         }
 
         const headerCenterX = logoData ? 115 : pageW / 2;
         doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('PEMERINTAH KABUPATEN MALANG', headerCenterX, 13, { align: 'center' });
+        doc.text('DINAS PENDIDIKAN', headerCenterX, 18, { align: 'center' });
         doc.setFontSize(14.5);
-        doc.text('PEMERINTAH KABUPATEN MALANG', headerCenterX, 18, { align: 'center' });
-        doc.text('DINAS PENDIDIKAN', headerCenterX, 24, { align: 'center' });
-        doc.setFontSize(17.5);
-        doc.text('SMP NEGERI 2 TUMPANG', headerCenterX, 31, { align: 'center' });
+        doc.text('SMP NEGERI 2 TUMPANG', headerCenterX, 24, { align: 'center' });
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10.5);
-        doc.text('Jl. Pulungdowo RT. 7 RW. 1 Desa Pulungdowo Kecamatan Tumpang Kabupaten Malang 65156', headerCenterX, 36.5, { align: 'center' });
-        doc.text('Pos El: espero_tumpang@yahoo.co.id', headerCenterX, 41, { align: 'center' });
+        doc.setFontSize(9.5);
+        doc.text('Jl. Pulungdowo RT. 7 RW. 1 Desa Pulungdowo Kecamatan Tumpang Kabupaten Malang 65156', headerCenterX, 29, { align: 'center' });
+        doc.text('Pos El: espero_tumpang@yahoo.co.id', headerCenterX, 33, { align: 'center' });
 
         // Garis pemisah ganda kop surat
         doc.setLineWidth(0.55);
-        doc.line(marginL, 43.8, pageW - marginR, 43.8);
+        doc.line(marginL, 35.5, pageW - marginR, 35.5);
         doc.setLineWidth(0.2);
-        doc.line(marginL, 44.9, pageW - marginR, 44.9);
+        doc.line(marginL, 36.5, pageW - marginR, 36.5);
 
         // 2. Judul & Nomor Surat
-        let y = 56;
+        let y = 45;
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(13);
         doc.text('SURAT KETERANGAN', pageW / 2, y, { align: 'center' });
@@ -5043,7 +5045,7 @@
         doc.text('Nomor : ' + (suket.nomorSurat || '-'), pageW / 2, y, { align: 'center' });
 
         // 3. Identitas Penanda Tangan
-        y += 13;
+        y += 10;
         doc.text('Yang bertanda tangan di bawah ini:', marginL, y);
         y += 7.5;
 
@@ -5078,6 +5080,8 @@
 
         drawKvRow('Nama Siswa', student.nama || '-', true);
         drawKvRow('Jenis Kelamin', formatJenisKelaminLengkap(student.jk), false);
+        drawKvRow('NISN', student.nisn || '-', false);
+        drawKvRow('NIK', student.nik || '-', false);
         drawKvRow('Kelas', student.kelas || '-', false);
         drawKvRow('Nama Ibu Kandung', student.ortu || '-', false);
         drawKvRow('Nomor Virtual Account', student.va || '-', false);
@@ -5092,12 +5096,12 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(12);
         doc.text(p1Lines, marginL, y);
-        y += p1Lines.length * 6.4 + 4.5;
+        y += p1Lines.length * 5.8 + 5.8;
 
         const p2 = 'Demikian surat keterangan ini dibuat untuk digunakan sebagai salah satu persyaratan untuk melakukan aktivasi rekening tabungan SimPel PIP di bank penyalur (Bank BRI).';
         const p2Lines = doc.splitTextToSize(p2, contentW);
         doc.text(p2Lines, marginL, y);
-        y += p2Lines.length * 6.4 + 13;
+        y += p2Lines.length * 5.8 + 10;
 
         // 6. Blok Tanda Tangan & Stempel (stempel tetap 40mm = 4 cm resmi)
         const sigX = 118;
@@ -7283,6 +7287,8 @@
 
         document.getElementById('vSiswaNama').textContent = student.nama || '-';
         document.getElementById('vSiswaJk').textContent = formatJenisKelaminLengkap(student.jk);
+        document.getElementById('vSiswaNisn').textContent = student.nisn || '-';
+        document.getElementById('vSiswaNik').textContent = student.nik || '-';
         document.getElementById('vSiswaKelas').textContent = student.kelas || '-';
         document.getElementById('vSiswaIbu').textContent = student.ortu || '-';
         document.getElementById('vSiswaVa').textContent = student.va || '-';
