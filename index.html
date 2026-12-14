@@ -774,26 +774,34 @@
             </div>
           </div>
 
-          <label class="flex flex-col gap-2 cursor-pointer">
+          <label class="flex flex-col gap-2 cursor-pointer group">
             <span class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Buku Rekening Tabungan</span>
-            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+            <div class="rounded-xl border-2 border-dashed border-light-primary/40 bg-light-surface-container-low group-hover:bg-light-surface-container group-hover:border-light-primary p-5 flex flex-col items-center justify-center text-center gap-2.5 min-h-36 transition-colors">
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
                 <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
               </span>
-              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary">Foto Buku Rekening Tabungan</span>
+              <span id="labelFileRekening" class="font-label font-semibold text-xs text-light-primary break-all">Foto Buku Rekening Tabungan</span>
               <span class="font-body text-xs text-light-on-surface-variant">Halaman identitas &amp; nomor rekening SimPel</span>
+              <span class="mt-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary group-hover:bg-light-primary-container font-label font-bold text-xs shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">upload_file</span>
+                <span>Upload Foto / PDF</span>
+              </span>
               <input id="fFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
             </div>
           </label>
 
-          <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer">
+          <label id="uploadPencairanGroup" class="flex flex-col gap-2 cursor-pointer group">
             <span id="labelUploadPencairanTitle" class="font-label font-semibold text-xs text-light-on-surface">Upload Foto/Dokumen Bukti Pencairan</span>
-            <div class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-5 flex flex-col items-center justify-center text-center gap-2 min-h-32 transition-colors">
+            <div class="rounded-xl border-2 border-dashed border-teal-500/40 bg-light-surface-container-low group-hover:bg-light-surface-container group-hover:border-teal-600 p-5 flex flex-col items-center justify-center text-center gap-2.5 min-h-36 transition-colors">
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-container text-on-accent-container">
                 <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
               </span>
-              <span id="labelFilePencairan" class="font-label font-semibold text-xs text-light-primary">Foto Bukti Pencairan</span>
+              <span id="labelFilePencairan" class="font-label font-semibold text-xs text-light-primary break-all">Foto Bukti Pencairan</span>
               <span class="font-body text-xs text-light-on-surface-variant">Struk ATM, slip penarikan, atau mutasi buku</span>
+              <span class="mt-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-4 py-1.5 rounded-full bg-teal-700 text-white group-hover:bg-teal-800 font-label font-bold text-xs shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">upload_file</span>
+                <span>Upload Foto / PDF</span>
+              </span>
               <input id="fFilePencairan" type="file" accept="image/*,.pdf" class="sr-only">
             </div>
           </label>
