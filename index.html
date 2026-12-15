@@ -1645,9 +1645,23 @@
       <form id="reportCrudForm" class="p-5 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3.5" novalidate>
         <input type="hidden" id="repCrudId">
 
-        <div class="sm:col-span-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/30 text-xs">
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/30 text-xs">
           <span class="text-light-on-surface-variant">ID Laporan: <strong id="repCrudIdLabel" class="font-mono text-light-on-surface">-</strong></span>
           <span class="text-light-on-surface-variant">Waktu Lapor: <strong id="repCrudWaktuLabel" class="font-mono text-light-on-surface">-</strong></span>
+        </div>
+
+        <!-- Jenis Pelaporan -->
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan <span class="text-light-error">*</span></span>
+          <select id="repCrudJenis" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="Aktivasi Rekening">Aktivasi Rekening</option>
+            <option value="Pencairan Dana">Pencairan Dana</option>
+          </select>
+        </label>
+
+        <!-- 1. Identitas Siswa -->
+        <div class="sm:col-span-2 pt-2 border-t border-light-outline-variant/25">
+          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-light-primary">1. Identitas Siswa</span>
         </div>
 
         <label class="sm:col-span-2 flex flex-col gap-1">
@@ -1656,26 +1670,8 @@
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">NISN</span>
-          <input id="repCrudNisn" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">NIK</span>
-          <input id="repCrudNik" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-        </label>
-
-        <label class="flex flex-col gap-1">
           <span class="font-label font-semibold text-xs text-light-on-surface">Kelas <span class="text-light-error">*</span></span>
           <input id="repCrudKelas" type="text" required class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin</span>
-          <select id="repCrudJk" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-            <option value="L">L (Laki-laki)</option>
-            <option value="P">P (Perempuan)</option>
-          </select>
         </label>
 
         <label class="flex flex-col gap-1">
@@ -1689,30 +1685,31 @@
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Pelaporan <span class="text-light-error">*</span></span>
-          <select id="repCrudJenis" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-            <option value="Aktivasi Rekening">Aktivasi Rekening</option>
-            <option value="Pencairan Dana">Pencairan Dana</option>
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
+          <input id="repCrudSk" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
+          <input id="repCrudPengusul" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NISN</span>
+          <input id="repCrudNisn" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Jenis Kelamin</span>
+          <select id="repCrudJk" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="L">L (Laki-laki)</option>
+            <option value="P">P (Perempuan)</option>
           </select>
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Status Verifikasi <span class="text-light-error">*</span></span>
-          <select id="repCrudStatus" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-            <option value="Terverifikasi">Terverifikasi</option>
-            <option value="Perlu Perbaikan">Perlu Perbaikan</option>
-          </select>
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Tanggal Transaksi</span>
-          <input id="repCrudTanggal" type="date" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Nominal Pencairan</span>
-          <input id="repCrudNominal" type="text" placeholder="Contoh: 750.000 atau -" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <span class="font-label font-semibold text-xs text-light-on-surface">NIK</span>
+          <input id="repCrudNik" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
         <label class="flex flex-col gap-1">
@@ -1720,34 +1717,88 @@
           <input id="repCrudOrtu" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
-        <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">No. HP / WhatsApp</span>
-          <input id="repCrudHp" type="text" inputmode="tel" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor HP / WhatsApp Aktif</span>
+          <input id="repCrudHp" type="tel" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
+        <!-- 2. Detail Rekening & Transaksi -->
+        <div class="sm:col-span-2 pt-2 border-t border-light-outline-variant/25">
+          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-light-primary">2. Detail Rekening &amp; Transaksi</span>
+        </div>
+
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening</span>
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Rekening Bank</span>
           <input id="repCrudRekening" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">No. Virtual Account</span>
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor Virtual Account (VA)</span>
           <input id="repCrudVa" type="text" inputmode="numeric" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Nomor SK Penetapan</span>
-          <input id="repCrudSk" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Tanggal Transaksi / Aktivasi</span>
+          <input id="repCrudTanggal" type="date" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label font-semibold text-xs text-light-on-surface">Nama Pengusul</span>
-          <input id="repCrudPengusul" type="text" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Nominal Pencairan (Rp)</span>
+          <input id="repCrudNominal" type="text" placeholder="Contoh: 750.000 atau -" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-mono text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+        </label>
+
+        <!-- 3. Upload / Ganti Berkas Dokumen -->
+        <div class="sm:col-span-2 pt-2 border-t border-light-outline-variant/25">
+          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-light-primary">3. Berkas Dokumen Foto / PDF</span>
+        </div>
+
+        <label class="flex flex-col gap-1.5 cursor-pointer group">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Foto/Dokumen Buku Rekening</span>
+            <a id="repCrudLinkRekening" href="#" target="_blank" rel="noopener" class="hidden text-[11px] font-bold text-light-primary hover:underline">Lihat berkas lama</a>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-light-primary/40 bg-light-surface-container-low group-hover:bg-light-surface-container group-hover:border-light-primary p-3.5 flex flex-col items-center justify-center text-center gap-1.5 transition-colors">
+            <span id="repCrudLabelFileRekening" class="font-label font-semibold text-[11px] text-light-primary break-all">Foto Buku Rekening Tabungan</span>
+            <span class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label font-bold text-[11px] shadow-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">upload_file</span>
+              <span>Upload / Ganti Foto</span>
+            </span>
+            <input id="repCrudFileRekening" type="file" accept="image/*,.pdf" class="sr-only">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5 cursor-pointer group">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label font-semibold text-xs text-light-on-surface">Foto/Dokumen Bukti Pencairan</span>
+            <a id="repCrudLinkPencairan" href="#" target="_blank" rel="noopener" class="hidden text-[11px] font-bold text-teal-700 hover:underline">Lihat berkas lama</a>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-teal-500/40 bg-light-surface-container-low group-hover:bg-light-surface-container group-hover:border-teal-600 p-3.5 flex flex-col items-center justify-center text-center gap-1.5 transition-colors">
+            <span id="repCrudLabelFilePencairan" class="font-label font-semibold text-[11px] text-light-primary break-all">Foto Bukti Pencairan</span>
+            <span class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-teal-700 text-white font-label font-bold text-[11px] shadow-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">upload_file</span>
+              <span>Upload / Ganti Foto</span>
+            </span>
+            <input id="repCrudFilePencairan" type="file" accept="image/*,.pdf" class="sr-only">
+          </div>
+        </label>
+
+        <!-- 4. Status Verifikasi & Catatan Admin -->
+        <div class="sm:col-span-2 pt-2 border-t border-light-outline-variant/25">
+          <span class="font-label font-bold text-[11px] uppercase tracking-wider text-light-primary">4. Status Verifikasi &amp; Catatan Admin</span>
+        </div>
+
+        <label class="sm:col-span-2 flex flex-col gap-1">
+          <span class="font-label font-semibold text-xs text-light-on-surface">Status Laporan <span class="text-light-error">*</span></span>
+          <select id="repCrudStatus" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm font-semibold text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            <option value="Terverifikasi">Terverifikasi (Laporan Diterima)</option>
+            <option value="Perlu Perbaikan">Perlu Perbaikan (Revisi Siswa)</option>
+          </select>
         </label>
 
         <label class="sm:col-span-2 flex flex-col gap-1">
           <span class="font-label font-semibold text-xs text-light-on-surface">Keterangan / Catatan Verifikasi</span>
-          <input id="repCrudKeterangan" type="text" placeholder="Catatan admin atau keterangan laporan" class="w-full min-h-10 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none">
+          <textarea id="repCrudKeterangan" rows="2" placeholder="Otomatis 'Laporan Diterima' jika Terverifikasi, atau tulis alasan perbaikan..." class="w-full px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface focus:border-light-primary focus:bg-white focus:outline-none"></textarea>
         </label>
 
         <p id="repCrudError" class="sm:col-span-2 hidden text-xs font-semibold text-light-error bg-light-error-container/40 px-3 py-2 rounded-lg"></p>
@@ -3092,19 +3143,17 @@
         showToast('File Word (.doc) resmi berhasil diunduh.', 'success');
       });
 
-      // Cek apakah siswa sudah melapor untuk kategori (aktivasi/pencairan), tahap, dan tahun yang sama
-      function findExistingReportForStudent(student, targetJenis) {
+      // Cek apakah siswa sudah memiliki laporan (Aktivasi atau Pencairan) pada tahap dan tahun yang sama (maks 1 laporan per siswa)
+      function findExistingReportForStudent(student) {
         if (!student) return null;
         const targetYear = String(student.tahunAnggaran || state.activeYear).trim();
         const targetTahap = String(student.tahap || '').trim().toLowerCase();
         const targetNisn = String(student.nisn || '').trim();
         const targetNama = String(student.nama || '').trim().toLowerCase();
-        const targetJenisKey = targetJenis === 'aktivasi' ? 'aktivasi' : 'pencairan';
 
         return state.reports.find(r => {
           const rYear = String(r.tahunAnggaran || state.activeYear).trim();
           const rTahap = String(r.tahap || '').trim().toLowerCase();
-          const rJenisKey = String(r.jenis || '').toLowerCase().includes('aktivasi') ? 'aktivasi' : 'pencairan';
           const rNisn = String(r.nisn || '').trim();
           const rNama = String(r.nama || '').trim().toLowerCase();
 
@@ -3112,7 +3161,7 @@
             ? (rNisn === targetNisn)
             : (targetNama && rNama === targetNama);
 
-          return sameStudent && rYear === targetYear && rTahap === targetTahap && rJenisKey === targetJenisKey;
+          return sameStudent && rYear === targetYear && rTahap === targetTahap;
         }) || null;
       }
 
@@ -3402,6 +3451,8 @@
       }
       bindFilePreview('fFileRekening', 'labelFileRekening', 'Foto Buku Rekening');
       bindFilePreview('fFilePencairan', 'labelFilePencairan', 'Foto Bukti Pencairan');
+      bindFilePreview('repCrudFileRekening', 'repCrudLabelFileRekening', 'Foto Buku Rekening Tabungan');
+      bindFilePreview('repCrudFilePencairan', 'repCrudLabelFilePencairan', 'Foto Bukti Pencairan');
 
       async function fileToBase64Obj(fileInput) {
         if (!fileInput) return null;
@@ -3505,10 +3556,10 @@
             tahunAnggaran: document.getElementById('fTahunAnggaran').value.trim() || state.activeYear
           }, state.jenis);
           if (dup) {
-            const jenisTxt = state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana';
+            const existingJenisTxt = dup.jenis || (state.jenis === 'aktivasi' ? 'Aktivasi Rekening' : 'Pencairan Dana');
             const msg = dup.status === 'Perlu Perbaikan'
-              ? 'Siswa ini sudah memiliki laporan ' + jenisTxt + ' pada ' + tahap + ' berstatus "Perlu Perbaikan". Silakan gunakan tombol Edit Laporan di Beranda.'
-              : 'Siswa ini sudah melaporkan ' + jenisTxt + ' pada ' + tahap + ' (' + (dup.status || 'Menunggu Verifikasi') + '). Maksimal 1 kali laporan per kategori pada tahap dan tahun yang sama.';
+              ? 'Siswa ini sudah memiliki laporan ' + existingJenisTxt + ' pada ' + tahap + ' berstatus "Perlu Perbaikan". Silakan gunakan tombol Edit Laporan di Beranda.'
+              : 'Siswa ini sudah memiliki laporan ' + existingJenisTxt + ' pada ' + tahap + ' (' + (dup.status || 'Menunggu Verifikasi') + '). 1 siswa hanya dapat mengisi 1 laporan; jika ada kesalahan pada input pertama, silakan edit laporan tersebut.';
             const errBanner = document.getElementById('submitErrorBanner');
             document.getElementById('errorDetailText').textContent = msg;
             errBanner.classList.remove('hidden');
@@ -4368,8 +4419,42 @@
         document.getElementById('repCrudPengusul').value = r.pengusul || '';
         document.getElementById('repCrudKeterangan').value = r.keterangan || '';
 
+        delete preparedFiles['repCrudFileRekening'];
+        delete preparedFiles['repCrudFilePencairan'];
+        const repFileRek = document.getElementById('repCrudFileRekening');
+        const repFilePen = document.getElementById('repCrudFilePencairan');
+        if (repFileRek) repFileRek.value = '';
+        if (repFilePen) repFilePen.value = '';
+        document.getElementById('repCrudLabelFileRekening').textContent = r.linkRekening
+          ? 'Berkas lama tersimpan (pilih jika ingin ganti)'
+          : 'Foto Buku Rekening Tabungan';
+        document.getElementById('repCrudLabelFilePencairan').textContent = r.linkPencairan
+          ? 'Berkas lama tersimpan (pilih jika ingin ganti)'
+          : 'Foto Bukti Pencairan';
+        const linkRekEl = document.getElementById('repCrudLinkRekening');
+        if (linkRekEl) {
+          if (r.linkRekening) { linkRekEl.href = r.linkRekening; linkRekEl.classList.remove('hidden'); }
+          else { linkRekEl.href = '#'; linkRekEl.classList.add('hidden'); }
+        }
+        const linkPenEl = document.getElementById('repCrudLinkPencairan');
+        if (linkPenEl) {
+          if (r.linkPencairan) { linkPenEl.href = r.linkPencairan; linkPenEl.classList.remove('hidden'); }
+          else { linkPenEl.href = '#'; linkPenEl.classList.add('hidden'); }
+        }
+
         reportCrudModal.classList.remove('hidden');
       }
+
+      document.getElementById('repCrudStatus')?.addEventListener('change', (e) => {
+        const ketEl = document.getElementById('repCrudKeterangan');
+        if (!ketEl) return;
+        if (e.target.value === 'Terverifikasi' && !ketEl.value.trim()) {
+          ketEl.value = 'Laporan Diterima';
+        } else if (e.target.value === 'Perlu Perbaikan' && ketEl.value.trim() === 'Laporan Diterima') {
+          ketEl.value = '';
+          ketEl.focus();
+        }
+      });
 
       function closeReportCrudModal() {
         reportCrudModal.classList.add('hidden');
@@ -4425,6 +4510,13 @@
         const btnSave = document.getElementById('btnSaveReportCrud');
         btnSave.disabled = true;
         try {
+          const fileRekening = await fileToBase64Obj(document.getElementById('repCrudFileRekening'));
+          const filePencairan = await fileToBase64Obj(document.getElementById('repCrudFilePencairan'));
+          if (fileRekening) payload.fileRekening = fileRekening;
+          if (filePencairan) payload.filePencairan = filePencairan;
+          if (payload.status === 'Terverifikasi' && !payload.keterangan) {
+            payload.keterangan = 'Laporan Diterima';
+          }
           if (state.isLive) {
             const res = await fetch(GAS_URL, {
               method: 'POST',
@@ -5320,8 +5412,9 @@
           if (needsAktivasi) targetAktivasiCount++;
           if (needsPencairan) targetPencairanCount++;
 
-          const missAktivasi = needsAktivasi && !hasAktivasi;
-          const missPencairan = needsPencairan && !hasPencairan;
+          const hasAnyReport = matched.length > 0;
+          const missAktivasi = needsAktivasi && !hasAnyReport;
+          const missPencairan = needsPencairan && !hasAnyReport;
 
           let isMissing = false;
           let missingType = '';
@@ -5332,7 +5425,7 @@
             isMissing = missAktivasi;
             missingType = 'aktivasi';
           } else {
-            isMissing = !hasAktivasi && !hasPencairan;
+            isMissing = !hasAnyReport;
             missingType = 'keduanya';
           }
 
